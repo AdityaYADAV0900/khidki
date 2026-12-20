@@ -1,0 +1,1168 @@
+openapi: 3.1.0
+info:
+  title: Khidki (Angithi Alert) API
+  version: 1.0.0
+  description: >
+    Canonical HTTP API v1 contracts for Khidki (Angithi Alert) synthetic winter safety check-ins.
+    Khidki is not a carbon monoxide detector and never verifies household safety.
+servers:
+  - url: https://{api_id}.execute-api.ap-south-1.amazonaws.com
+    description: Provisional AWS API Gateway HTTP API v2 (ap-south-1)
+    variables:
+      api_id:
+        default: example-api-id
+tags:
+  - name: OperatorAuth
+  - name: Triggers
+  - name: CheckIns
+  - name: Dashboard
+
+paths:
+  /api/v1/operator/login:
+    post:
+      tags: [OperatorAuth]
+      summary: Authenticate an operator session (Option B MVP)
+      operationId: operatorLogin
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OperatorLoginRequest'
+            example:
+              username: operator-ward07
+              password: synthetic-demo-password
+      responses:
+        '200':
+          description: Operator session issued (short-lived Bearer token)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperatorSessionResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/Throttled'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/operator/logout:
+    post:
+      tags: [OperatorAuth]
+      summary: Revoke active operator session
+      operationId: operatorLogout
+      security:
+        - OperatorBearerAuth: []
+      responses:
+        '200':
+          description: Operator session revoked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperatorLogoutResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/Throttled'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/triggers/cold-wave:
+    post:
+      tags: [Triggers]
+      summary: Trigger simulated cold-wave check-ins for synthetic ward households (Operator-only)
+      operationId: triggerColdWave
+      security:
+        - OperatorBearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKeyHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ColdWaveTriggerRequest'
+            example:
+              ward_id: ward-07
+              simulated_temp_c: 4.2
+              household_ids:
+                - hh-synth-ward07-001
+      responses:
+        '201':
+          description: Check-ins created with scoped household tokens
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ColdWaveTriggerResponse'
+        '200':
+          description: Idempotent replay returning previously created trigger batch
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ColdWaveTriggerResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/Throttled'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/checkins/{checkin_id}/upload-url:
+    post:
+      tags: [CheckIns]
+      summary: Issue conditional S3 pre-signed PUT URL for browser Hindi voice upload
+      operationId: createCheckinUploadUrl
+      security:
+        - HouseholdBearerAuth: []
+        - OperatorBearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/CheckinIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UploadUrlRequest'
+            example:
+              content_type: audio/webm
+              content_length: 124500
+              duration_seconds: 14.5
+      responses:
+        '200':
+          description: "Conditional pre-signed S3 PUT URL issued (requires If-None-Match: *)"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadUrlResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '429':
+          $ref: '#/components/responses/Throttled'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/checkins/{checkin_id}/respond:
+    post:
+      tags: [CheckIns]
+      summary: Submit Hindi text (sync 200) or uploaded voice attempt (async 202)
+      operationId: submitCheckinResponse
+      security:
+        - HouseholdBearerAuth: []
+        - OperatorBearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/CheckinIdPath'
+        - $ref: '#/components/parameters/IdempotencyKeyHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - $ref: '#/components/schemas/RespondTextRequest'
+                - $ref: '#/components/schemas/RespondVoiceRequest'
+            examples:
+              text_input:
+                value:
+                  input_mode: text
+                  text: अंगीठी अंदर जल रही है, खिड़की खुली है पर चक्कर आ रहा है
+              voice_input:
+                value:
+                  input_mode: voice
+                  upload_attempt_id: att-01jh000000000001
+      responses:
+        '200':
+          description: Synchronous text assessment or idempotent replay completed (role-projected)
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/HouseholdCheckInView'
+                  - $ref: '#/components/schemas/CheckInRecord'
+        '202':
+          description: Asynchronous voice processing accepted; poll GET /checkins/{checkin_id}
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RespondAsyncAcceptedResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '412':
+          $ref: '#/components/responses/PreconditionFailed'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '429':
+          $ref: '#/components/responses/Throttled'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/checkins/{checkin_id}:
+    get:
+      tags: [CheckIns]
+      summary: Poll or retrieve authoritative check-in assessment and dispatch status (role-projected)
+      operationId: getCheckin
+      security:
+        - HouseholdBearerAuth: []
+        - OperatorBearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/CheckinIdPath'
+      responses:
+        '200':
+          description: Current authoritative check-in state (HouseholdCheckInView for household tokens; CheckInRecord for operators)
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/HouseholdCheckInView'
+                  - $ref: '#/components/schemas/CheckInRecord'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/Throttled'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/dashboard/wards:
+    get:
+      tags: [Dashboard]
+      summary: Retrieve ward-level check-in summary and active emergencies (Operator-only)
+      operationId: getWardDashboard
+      security:
+        - OperatorBearerAuth: []
+      parameters:
+        - name: ward_id
+          in: query
+          required: false
+          schema:
+            type: string
+            pattern: '^ward-[a-z0-9-]{1,24}$'
+          description: Filter by synthetic ward ID (e.g. ward-07).
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+        - name: cursor
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Ward dashboard summary and check-ins
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WardDashboardResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/Throttled'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+components:
+  securitySchemes:
+    OperatorBearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: HMAC-Token
+      description: Short-lived revocable operator session token (never embedded in React source).
+    HouseholdBearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: HMAC-Token
+      description: Scoped short-lived household token bound to (household_id, checkin_id, exp).
+
+  parameters:
+    CheckinIdPath:
+      name: checkin_id
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: '^chk-[a-z0-9-]{6,40}$'
+    IdempotencyKeyHeader:
+      name: Idempotency-Key
+      in: header
+      required: false
+      schema:
+        type: string
+        minLength: 8
+        maxLength: 128
+
+  responses:
+    BadRequest:
+      description: Invalid request syntax, constraints, or schema
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Unauthorized:
+      description: Missing, expired, revoked, or invalid authentication token
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Forbidden:
+      description: Authenticated caller lacks role or resource ownership scope
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotFound:
+      description: Target check-in, ward, or uploaded object not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Conflict:
+      description: Invalid state transition or idempotency parameter mismatch
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    PreconditionFailed:
+      description: Conditional upload or state precondition failed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    PayloadTooLarge:
+      description: Audio exceeds 5 MB (5242880 bytes) or text exceeds maximum length
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Throttled:
+      description: API Gateway rate/burst throttle exceeded
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    InternalError:
+      description: Unexpected server error (sanitized, no stack trace or secrets)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    ServiceUnavailable:
+      description: Downstream dependency temporarily unavailable
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  schemas:
+    UtcTimestamp:
+      type: string
+      format: date-time
+      pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$'
+    ProcessingState:
+      type: string
+      enum:
+        - PENDING_RESPONSE
+        - UPLOAD_READY
+        - TRANSCRIBING
+        - ASSESSED
+        - FAILED_INVALID_AUDIO
+        - FAILED_TRANSCRIPTION
+        - FAILED_ASYNC_PROCESSING
+        - FAILED_TIMEOUT
+        - FAILED_EXTRACTION
+    RiskClassification:
+      type: string
+      enum:
+        - EMERGENCY_PATHWAY
+        - HIGH_RISK
+        - NEEDS_CLARIFICATION_CAUTION
+        - LOW_REPORTED_RISK_UNVERIFIED
+    NotificationState:
+      type: string
+      enum:
+        - NOT_REQUIRED
+        - DISPATCH_PENDING
+        - DISPATCH_IN_PROGRESS
+        - DISPATCH_ATTEMPTED
+        - DISPATCH_FAILED
+        - DISPATCH_UNKNOWN
+    MessageApprovalStatus:
+      type: string
+      enum:
+        - APPROVED
+        - PENDING_REVIEW
+        - BLOCKED
+    StaticEmergencyHelp:
+      type: object
+      additionalProperties: false
+      required: [title, evacuation_instruction, helpline_numbers, always_available]
+      properties:
+        title:
+          type: string
+          minLength: 1
+        evacuation_instruction:
+          type: string
+          minLength: 1
+        helpline_numbers:
+          type: array
+          minItems: 1
+          items:
+            type: string
+            minLength: 1
+        always_available:
+          type: boolean
+          const: true
+    ParsedExtraction:
+      type: object
+      additionalProperties: false
+      required:
+        - household_id
+        - combustion_source
+        - indoor_use
+        - ventilation_reported
+        - occupants_at_risk
+        - symptoms_reported
+        - confidence
+        - uncertain_fields
+        - extraction_status
+        - flags
+      properties:
+        household_id:
+          type: string
+          minLength: 1
+        combustion_source:
+          type: string
+          enum: [coal_brazier, wood_fire, charcoal, other_combustion, electric_heater, none, unknown]
+        indoor_use:
+          type: ['boolean', 'null']
+        ventilation_reported:
+          type: string
+          enum: [open, closed, unknown]
+        occupants_at_risk:
+          type: ['boolean', 'null']
+        symptoms_reported:
+          type: ['boolean', 'null']
+        confidence:
+          type: number
+          minimum: 0.0
+          maximum: 1.0
+        uncertain_fields:
+          type: array
+          items:
+            type: string
+            enum: [combustion_source, indoor_use, ventilation_reported, occupants_at_risk, symptoms_reported]
+        extraction_status:
+          type: string
+          enum: [complete, partial, failed]
+        flags:
+          type: array
+          items:
+            type: string
+            enum: [contradiction, unsupported_request, myth_belief, no_response, unintelligible, dialect]
+        transcript:
+          type: string
+    RiskAssessmentResult:
+      type: object
+      additionalProperties: false
+      required:
+        - risk_classification
+        - emergency_flag
+        - matched_rule_ids
+        - rule_version
+        - safety_message_id
+        - source_references
+        - message_approval_status
+        - safety_message_text
+        - emergency_help
+        - non_detector_disclaimer
+        - assessed_at
+      properties:
+        risk_classification:
+          $ref: '#/components/schemas/RiskClassification'
+        emergency_flag:
+          type: boolean
+        matched_rule_ids:
+          type: array
+          minItems: 1
+          items:
+            type: string
+            pattern: '^[A-Z]{2,6}-\d{3}$'
+        rule_version:
+          type: string
+          minLength: 1
+        safety_message_id:
+          type: string
+          minLength: 1
+          pattern: '^[A-Z]{2,6}-\d{3}$'
+        source_references:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        message_approval_status:
+          $ref: '#/components/schemas/MessageApprovalStatus'
+        safety_message_text:
+          anyOf:
+            - type: string
+              minLength: 1
+            - type: 'null'
+        emergency_help:
+          $ref: '#/components/schemas/StaticEmergencyHelp'
+        non_detector_disclaimer:
+          type: string
+          minLength: 1
+        assessed_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+      allOf:
+        - if:
+            required: [risk_classification]
+            properties:
+              risk_classification:
+                const: EMERGENCY_PATHWAY
+          then:
+            required: [emergency_flag]
+            properties:
+              emergency_flag:
+                const: true
+        - if:
+            required: [emergency_flag]
+            properties:
+              emergency_flag:
+                const: true
+          then:
+            required: [risk_classification]
+            properties:
+              risk_classification:
+                const: EMERGENCY_PATHWAY
+        - if:
+            required: [message_approval_status]
+            properties:
+              message_approval_status:
+                enum: [PENDING_REVIEW, BLOCKED]
+          then:
+            required: [safety_message_text]
+            properties:
+              safety_message_text:
+                type: 'null'
+        - if:
+            required: [message_approval_status]
+            properties:
+              message_approval_status:
+                const: APPROVED
+          then:
+            required: [safety_message_text, safety_message_id, source_references]
+            properties:
+              safety_message_text:
+                type: string
+                minLength: 1
+              safety_message_id:
+                type: string
+                minLength: 1
+                pattern: '^[A-Z]{2,6}-\d{3}$'
+              source_references:
+                type: array
+                minItems: 1
+                items:
+                  type: string
+                  minLength: 1
+    CheckInRecord:
+      type: object
+      additionalProperties: false
+      required:
+        - checkin_id
+        - household_id
+        - ward_id
+        - trigger_source
+        - processing_state
+        - notification_state
+        - emergency_help
+        - non_detector_disclaimer
+        - created_at
+        - updated_at
+      properties:
+        checkin_id:
+          type: string
+          pattern: '^chk-[a-z0-9-]{6,40}$'
+        household_id:
+          type: string
+          pattern: '^hh-synth-[a-z0-9-]{3,32}$'
+        ward_id:
+          type: string
+          pattern: '^ward-[a-z0-9-]{1,24}$'
+        trigger_source:
+          type: string
+          enum: [manual_sim]
+        processing_state:
+          $ref: '#/components/schemas/ProcessingState'
+        input_mode:
+          type: ['string', 'null']
+          enum: [text, voice, null]
+        active_attempt_id:
+          type: ['string', 'null']
+        upload_state:
+          type: ['string', 'null']
+          enum: [NONE, URL_ISSUED, SUBMITTED, VALIDATED, REJECTED, null]
+        audio_s3_key:
+          type: ['string', 'null']
+        transcribe_job_name:
+          type: ['string', 'null']
+        processing_deadline_at:
+          anyOf:
+            - $ref: '#/components/schemas/UtcTimestamp'
+            - type: 'null'
+        extracted_facts:
+          anyOf:
+            - $ref: '#/components/schemas/ParsedExtraction'
+            - type: 'null'
+        assessment:
+          anyOf:
+            - $ref: '#/components/schemas/RiskAssessmentResult'
+            - type: 'null'
+        notification_state:
+          $ref: '#/components/schemas/NotificationState'
+        sns_lock_expires_at:
+          anyOf:
+            - $ref: '#/components/schemas/UtcTimestamp'
+            - type: 'null'
+        sns_message_id:
+          type: ['string', 'null']
+        failure_reason:
+          type: ['string', 'null']
+        emergency_help:
+          $ref: '#/components/schemas/StaticEmergencyHelp'
+        non_detector_disclaimer:
+          type: string
+          minLength: 1
+        created_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+        updated_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+      allOf:
+        - if:
+            required: [processing_state]
+            properties:
+              processing_state:
+                const: ASSESSED
+          then:
+            required: [assessment]
+            properties:
+              assessment:
+                $ref: '#/components/schemas/RiskAssessmentResult'
+        - if:
+            required: [assessment]
+            properties:
+              assessment:
+                type: object
+                required: [risk_classification]
+                properties:
+                  risk_classification:
+                    enum: [EMERGENCY_PATHWAY, HIGH_RISK]
+          then:
+            required: [notification_state]
+            properties:
+              notification_state:
+                not:
+                  const: NOT_REQUIRED
+        - if:
+            required: [processing_state, extracted_facts]
+            properties:
+              processing_state:
+                const: ASSESSED
+              extracted_facts:
+                type: object
+                required: [symptoms_reported]
+                properties:
+                  symptoms_reported:
+                    const: true
+          then:
+            required: [assessment]
+            properties:
+              assessment:
+                type: object
+                required: [risk_classification, emergency_flag]
+                properties:
+                  risk_classification:
+                    const: EMERGENCY_PATHWAY
+                  emergency_flag:
+                    const: true
+        - if:
+            required: [assessment]
+            properties:
+              assessment:
+                type: object
+                required: [risk_classification]
+                properties:
+                  risk_classification:
+                    const: LOW_REPORTED_RISK_UNVERIFIED
+          then:
+            required: [extracted_facts]
+            properties:
+              extracted_facts:
+                allOf:
+                  - $ref: '#/components/schemas/ParsedExtraction'
+                  - properties:
+                      extraction_status:
+                        const: complete
+                      symptoms_reported:
+                        const: false
+                      combustion_source:
+                        not:
+                          const: unknown
+                      indoor_use:
+                        type: boolean
+                      uncertain_fields:
+                        maxItems: 0
+                      flags:
+                        items:
+                          not:
+                            enum: [contradiction, unintelligible, no_response]
+                    not:
+                      required: [combustion_source, indoor_use]
+                      properties:
+                        combustion_source:
+                          enum: [coal_brazier, wood_fire, charcoal, other_combustion]
+                        indoor_use:
+                          const: true
+    HouseholdCheckInView:
+      type: object
+      additionalProperties: false
+      required:
+        - checkin_id
+        - household_id
+        - ward_id
+        - processing_state
+        - notification_state
+        - emergency_help
+        - non_detector_disclaimer
+        - created_at
+        - updated_at
+      properties:
+        checkin_id:
+          type: string
+          pattern: '^chk-[a-z0-9-]{6,40}$'
+        household_id:
+          type: string
+          pattern: '^hh-synth-[a-z0-9-]{3,32}$'
+        ward_id:
+          type: string
+          pattern: '^ward-[a-z0-9-]{1,24}$'
+        processing_state:
+          $ref: '#/components/schemas/ProcessingState'
+        input_mode:
+          type: ['string', 'null']
+          enum: [text, voice, null]
+        assessment:
+          anyOf:
+            - $ref: '#/components/schemas/RiskAssessmentResult'
+            - type: 'null'
+        notification_state:
+          $ref: '#/components/schemas/NotificationState'
+        user_retry_guidance:
+          type: ['string', 'null']
+        emergency_help:
+          $ref: '#/components/schemas/StaticEmergencyHelp'
+        non_detector_disclaimer:
+          type: string
+          minLength: 1
+        created_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+        updated_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+      allOf:
+        - if:
+            required: [processing_state]
+            properties:
+              processing_state:
+                const: ASSESSED
+          then:
+            required: [assessment]
+            properties:
+              assessment:
+                $ref: '#/components/schemas/RiskAssessmentResult'
+        - if:
+            required: [assessment]
+            properties:
+              assessment:
+                type: object
+                required: [risk_classification]
+                properties:
+                  risk_classification:
+                    enum: [EMERGENCY_PATHWAY, HIGH_RISK]
+          then:
+            required: [notification_state]
+            properties:
+              notification_state:
+                not:
+                  const: NOT_REQUIRED
+    OperatorLoginRequest:
+      type: object
+      additionalProperties: false
+      required: [username, password]
+      properties:
+        username:
+          type: string
+          minLength: 3
+          maxLength: 64
+        password:
+          type: string
+          minLength: 8
+          maxLength: 128
+    OperatorSessionResponse:
+      type: object
+      additionalProperties: false
+      required: [session_id, operator_id, role, access_token, token_type, expires_at]
+      properties:
+        session_id:
+          type: string
+          minLength: 8
+        operator_id:
+          type: string
+          minLength: 1
+        role:
+          type: string
+          const: OPERATOR
+        access_token:
+          type: string
+          minLength: 16
+        token_type:
+          type: string
+          const: Bearer
+        expires_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+    OperatorLogoutResponse:
+      type: object
+      additionalProperties: false
+      required: [revoked, session_id, revoked_at]
+      properties:
+        revoked:
+          type: boolean
+          const: true
+        session_id:
+          type: string
+          minLength: 8
+        revoked_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+    ColdWaveTriggerRequest:
+      type: object
+      additionalProperties: false
+      required: [ward_id, simulated_temp_c]
+      properties:
+        ward_id:
+          type: string
+          pattern: '^ward-[a-z0-9-]{1,24}$'
+        simulated_temp_c:
+          type: number
+          minimum: -15.0
+          maximum: 25.0
+        household_ids:
+          type: array
+          minItems: 1
+          maxItems: 50
+          items:
+            type: string
+            pattern: '^hh-synth-[a-z0-9-]{3,32}$'
+    TriggeredCheckInItem:
+      type: object
+      additionalProperties: false
+      required: [checkin_id, household_id, processing_state, household_token, token_expires_at]
+      properties:
+        checkin_id:
+          type: string
+          pattern: '^chk-[a-z0-9-]{6,40}$'
+        household_id:
+          type: string
+          pattern: '^hh-synth-[a-z0-9-]{3,32}$'
+        processing_state:
+          $ref: '#/components/schemas/ProcessingState'
+        household_token:
+          type: string
+          minLength: 16
+        token_expires_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+    ColdWaveTriggerResponse:
+      type: object
+      additionalProperties: false
+      required: [ward_id, simulated_temp_c, trigger_id, created_checkins, triggered_at]
+      properties:
+        ward_id:
+          type: string
+          pattern: '^ward-[a-z0-9-]{1,24}$'
+        simulated_temp_c:
+          type: number
+        trigger_id:
+          type: string
+          minLength: 6
+        created_checkins:
+          type: array
+          items:
+            $ref: '#/components/schemas/TriggeredCheckInItem'
+        triggered_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+    UploadUrlRequest:
+      type: object
+      additionalProperties: false
+      required: [content_type, content_length, duration_seconds]
+      properties:
+        content_type:
+          type: string
+          enum: [audio/webm, audio/ogg, audio/wav, audio/mp4]
+        content_length:
+          type: integer
+          minimum: 1
+          maximum: 5242880
+        duration_seconds:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 30
+    UploadUrlResponse:
+      type: object
+      additionalProperties: false
+      required: [checkin_id, upload_attempt_id, upload_url, method, required_headers, expires_in_seconds, expires_at]
+      properties:
+        checkin_id:
+          type: string
+          pattern: '^chk-[a-z0-9-]{6,40}$'
+        upload_attempt_id:
+          type: string
+          pattern: '^att-[a-z0-9-]{6,40}$'
+        upload_url:
+          type: string
+          format: uri
+        method:
+          type: string
+          const: PUT
+        required_headers:
+          type: object
+          additionalProperties: false
+          required: [Content-Type, If-None-Match]
+          properties:
+            Content-Type:
+              type: string
+              enum: [audio/webm, audio/ogg, audio/wav, audio/mp4]
+            If-None-Match:
+              type: string
+              const: '*'
+        expires_in_seconds:
+          type: integer
+          const: 300
+        expires_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+    RespondTextRequest:
+      type: object
+      additionalProperties: false
+      required: [input_mode, text]
+      properties:
+        input_mode:
+          type: string
+          const: text
+        text:
+          type: string
+          minLength: 1
+          maxLength: 2000
+    RespondVoiceRequest:
+      type: object
+      additionalProperties: false
+      required: [input_mode, upload_attempt_id]
+      properties:
+        input_mode:
+          type: string
+          const: voice
+        upload_attempt_id:
+          type: string
+          pattern: '^att-[a-z0-9-]{6,40}$'
+    RespondAsyncAcceptedResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - checkin_id
+        - upload_attempt_id
+        - processing_state
+        - processing_deadline_at
+        - poll_after_seconds
+        - max_poll_seconds
+        - emergency_help
+        - non_detector_disclaimer
+      properties:
+        checkin_id:
+          type: string
+          pattern: '^chk-[a-z0-9-]{6,40}$'
+        upload_attempt_id:
+          type: string
+          pattern: '^att-[a-z0-9-]{6,40}$'
+        processing_state:
+          type: string
+          const: TRANSCRIBING
+        processing_deadline_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+        poll_after_seconds:
+          type: integer
+          const: 3
+        max_poll_seconds:
+          type: integer
+          const: 90
+        emergency_help:
+          $ref: '#/components/schemas/StaticEmergencyHelp'
+        non_detector_disclaimer:
+          type: string
+          minLength: 1
+    WardDashboardResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - ward_id
+        - risk_counts
+        - notification_counts
+        - active_emergencies
+        - recent_checkins
+        - generated_at
+        - non_detector_disclaimer
+      properties:
+        ward_id:
+          type: string
+          minLength: 1
+          pattern: '^(?:all|ward-[a-z0-9-]{1,24})$'
+        risk_counts:
+          type: object
+          additionalProperties: false
+          required:
+            - EMERGENCY_PATHWAY
+            - HIGH_RISK
+            - NEEDS_CLARIFICATION_CAUTION
+            - LOW_REPORTED_RISK_UNVERIFIED
+            - PENDING_OR_FAILED
+          properties:
+            EMERGENCY_PATHWAY:
+              type: integer
+              minimum: 0
+            HIGH_RISK:
+              type: integer
+              minimum: 0
+            NEEDS_CLARIFICATION_CAUTION:
+              type: integer
+              minimum: 0
+            LOW_REPORTED_RISK_UNVERIFIED:
+              type: integer
+              minimum: 0
+            PENDING_OR_FAILED:
+              type: integer
+              minimum: 0
+        notification_counts:
+          type: object
+          additionalProperties: false
+          required:
+            - NOT_REQUIRED
+            - DISPATCH_PENDING
+            - DISPATCH_IN_PROGRESS
+            - DISPATCH_ATTEMPTED
+            - DISPATCH_FAILED
+            - DISPATCH_UNKNOWN
+          properties:
+            NOT_REQUIRED:
+              type: integer
+              minimum: 0
+            DISPATCH_PENDING:
+              type: integer
+              minimum: 0
+            DISPATCH_IN_PROGRESS:
+              type: integer
+              minimum: 0
+            DISPATCH_ATTEMPTED:
+              type: integer
+              minimum: 0
+            DISPATCH_FAILED:
+              type: integer
+              minimum: 0
+            DISPATCH_UNKNOWN:
+              type: integer
+              minimum: 0
+        active_emergencies:
+          type: array
+          items:
+            $ref: '#/components/schemas/CheckInRecord'
+        recent_checkins:
+          type: array
+          items:
+            $ref: '#/components/schemas/CheckInRecord'
+        next_cursor:
+          type: ['string', 'null']
+        generated_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+        non_detector_disclaimer:
+          type: string
+          minLength: 1
+    ErrorDetail:
+      type: object
+      additionalProperties: false
+      required: [field, issue]
+      properties:
+        field:
+          type: string
+          minLength: 1
+        issue:
+          type: string
+          minLength: 1
+    ErrorResponse:
+      type: object
+      additionalProperties: false
+      required: [error_code, message, request_id, retryable, timestamp]
+      properties:
+        error_code:
+          type: string
+          pattern: '^[A-Z][A-Z0-9_]{2,63}$'
+        message:
+          type: string
+          minLength: 1
+        request_id:
+          type: string
+          minLength: 1
+        retryable:
+          type: boolean
+        timestamp:
+          $ref: '#/components/schemas/UtcTimestamp'
+        details:
+          type: array
+          items:
+            $ref: '#/components/schemas/ErrorDetail'

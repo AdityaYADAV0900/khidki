@@ -1,0 +1,192 @@
+{
+  "manifest_version": "1.0",
+  "sources": [
+    {
+      "source_id": "core_utterances_json",
+      "path": "ai/dataset/utterances.json",
+      "origin": "project_khidki_core",
+      "license": "project_internal_research",
+      "sha256": "f5baaecef2dec807ecfe2a09e1871d4f9e6714ab4698826828f850b6b35282ad",
+      "bytes": 567340,
+      "rows": 806,
+      "composition": {
+        "curated": 31,
+        "templated": 674,
+        "handcrafted": 101
+      }
+    },
+    {
+      "source_id": "redteam_probes_json",
+      "path": "ai/dataset/block_probes.json",
+      "origin": "project_khidki_adversarial",
+      "license": "project_internal_research",
+      "sha256": "8c7150bbf69612f321f101c63391b6c7465551afe4092ea2f4b194d55e600bb4",
+      "bytes": 8619
+    },
+    {
+      "source_id": "alpaca_hindi_cleaned_full.json",
+      "path": "ai/dataset/external_raw/alpaca_hindi_cleaned_full.json",
+      "huggingface_repo": "iamshnoo/alpaca-cleaned-hindi",
+      "url": "https://huggingface.co/datasets/iamshnoo/alpaca-cleaned-hindi",
+      "license": "cc-by-4.0 (verify_upstream)",
+      "origin": "external_hf_translated_instruction",
+      "sha256": "1355d5cfd8896e1ebeb6879d16439c84694e5732a291a051ac1854f76b8226d4",
+      "bytes": 50861264,
+      "local_only_not_in_minimal_zip": true
+    },
+    {
+      "source_id": "alpaca_hinglish_full.json",
+      "path": "ai/dataset/external_raw/alpaca_hinglish_full.json",
+      "huggingface_repo": "NebulaByte/alpaca-gpt4-hindi-hinglish",
+      "url": "https://huggingface.co/datasets/NebulaByte/alpaca-gpt4-hindi-hinglish",
+      "license": "cc-by-nc-4.0 (verify_upstream)",
+      "origin": "external_hf_synthetic_gpt4",
+      "sha256": "83725f5406125e014171100e77ff066bac56071ced46ce455f30c40ab5169012",
+      "bytes": 46960021,
+      "local_only_not_in_minimal_zip": true
+    },
+    {
+      "source_id": "awadhi_bhojpuri_25k.json",
+      "path": "ai/dataset/external_raw/awadhi_bhojpuri_25k.json",
+      "huggingface_repo": "kumarmanishiiit/awadhibhojpuri",
+      "url": "https://huggingface.co/datasets/kumarmanishiiit/awadhibhojpuri",
+      "license": "mit / research (verify_upstream)",
+      "origin": "external_hf_regional_dialect",
+      "sha256": "a0b9240769abb447a2a9bb2836f917beb459bcb25715704710973ef13b16a1fd",
+      "bytes": 7385393,
+      "local_only_not_in_minimal_zip": true
+    },
+    {
+      "source_id": "health_hindi_200.json",
+      "path": "ai/dataset/external_raw/health_hindi_200.json",
+      "huggingface_repo": "OdiaGenAI/health_hindi_200",
+      "url": "https://huggingface.co/datasets/OdiaGenAI/health_hindi_200",
+      "license": "apache-2.0 (verify_upstream)",
+      "origin": "external_hf_hindi_health",
+      "sha256": "a1f9d45e9184d9b751a53d417b6757e2035f94a114d0cea78ad3dd1c8a467d13",
+      "bytes": 83082,
+      "local_only_not_in_minimal_zip": true
+    },
+    {
+      "source_id": "health_hindi_200_full.json",
+      "path": "ai/dataset/external_raw/health_hindi_200_full.json",
+      "huggingface_repo": "OdiaGenAI/health_hindi_200",
+      "url": "https://huggingface.co/datasets/OdiaGenAI/health_hindi_200",
+      "license": "apache-2.0 (verify_upstream)",
+      "origin": "external_hf_hindi_health",
+      "sha256": "0f20ef48e8f198f6e87a0c6f25af892449d51073c460887ed3934a1c6f36ff8c",
+      "bytes": 150695,
+      "local_only_not_in_minimal_zip": true
+    },
+    {
+      "source_id": "hf_dialect_asr.json",
+      "path": "ai/dataset/external_raw/hf_dialect_asr.json",
+      "huggingface_repo": "grushaaaaa/indic-dialect-asr",
+      "url": "https://huggingface.co/datasets/grushaaaaa/indic-dialect-asr",
+      "license": "cc-by-4.0 (verify_upstream)",
+      "origin": "external_hf_dialect_asr_text",
+      "sha256": "6523d365482b1267b2a4d07b0106ba7bdb3b500590b9fab26f36b0c8aeeaaa91",
+      "bytes": 219966,
+      "local_only_not_in_minimal_zip": true
+    },
+    {
+      "source_id": "hf_hinglish.json",
+      "path": "ai/dataset/external_raw/hf_hinglish.json",
+      "huggingface_repo": "findnitai/english-to-hinglish",
+      "url": "https://huggingface.co/datasets/findnitai/english-to-hinglish",
+      "license": "apache-2.0 (verify_upstream)",
+      "origin": "external_hf_hinglish",
+      "sha256": "7da03f9ab1dfa03dbee19241926004e984fc9fd3a0cbfbed9c2081816de66b9a",
+      "bytes": 18144,
+      "local_only_not_in_minimal_zip": true
+    },
+    {
+      "source_id": "hindi-medical-sft.json",
+      "path": "ai/dataset/external_raw/hindi-medical-sft.json",
+      "huggingface_repo": "AmareshHebbar/hindi-medical-sft",
+      "url": "https://huggingface.co/datasets/AmareshHebbar/hindi-medical-sft",
+      "license": "research (verify_upstream)",
+      "origin": "external_hf_hindi_medical_sft",
+      "sha256": "2a71e56aab4b6f240c1a8f9fc6e66bbeb370cc904e31192eafe95a972e295031",
+      "bytes": 146584,
+      "local_only_not_in_minimal_zip": true
+    },
+    {
+      "source_id": "hindi_aggregated_12k.json",
+      "path": "ai/dataset/external_raw/hindi_aggregated_12k.json",
+      "huggingface_repo": "pfin123/hindi-aggregated",
+      "url": "https://huggingface.co/datasets/pfin123/hindi-aggregated",
+      "license": "cc-by-sa-4.0 (verify_upstream)",
+      "origin": "external_hf_hindi_prose",
+      "sha256": "f561f9431f1b83298fe4f756d419bc610f86a39cf6f9aa60fa2bed160c76a910",
+      "bytes": 77278735,
+      "local_only_not_in_minimal_zip": true
+    },
+    {
+      "source_id": "hindi_alpaca_dolly_35k.json",
+      "path": "ai/dataset/external_raw/hindi_alpaca_dolly_35k.json",
+      "huggingface_repo": "HydraIndicLM/hindi_alpaca_dolly_67k",
+      "url": "https://huggingface.co/datasets/HydraIndicLM/hindi_alpaca_dolly_67k",
+      "license": "cc-by-nc-sa-4.0 (verify_upstream)",
+      "origin": "external_hf_hindi_instruction",
+      "sha256": "4e0dddffda80936d7c016f851c9980f9137739e803dc6cf2270ad02f32ceb1cf",
+      "bytes": 60255826,
+      "local_only_not_in_minimal_zip": true
+    },
+    {
+      "source_id": "hindi_inst_1035.json",
+      "path": "ai/dataset/external_raw/hindi_inst_1035.json",
+      "huggingface_repo": "OdiaGenAI/instruction_set_hindi_1035",
+      "url": "https://huggingface.co/datasets/OdiaGenAI/instruction_set_hindi_1035",
+      "license": "apache-2.0 (verify_upstream)",
+      "origin": "external_hf_hindi_instruction",
+      "sha256": "26458ee06687f44d327f38733e0d08ce3d604cd76e5791cf533241d5dcd11f9b",
+      "bytes": 590295,
+      "local_only_not_in_minimal_zip": true
+    },
+    {
+      "source_id": "hindi_medical_sft_full.json",
+      "path": "ai/dataset/external_raw/hindi_medical_sft_full.json",
+      "huggingface_repo": "AmareshHebbar/hindi-medical-sft",
+      "url": "https://huggingface.co/datasets/AmareshHebbar/hindi-medical-sft",
+      "license": "research (verify_upstream)",
+      "origin": "external_hf_hindi_medical_sft",
+      "sha256": "cdf241a51fc2c7922db226e1bc4d9edd6c79ed35d670db1105d4664a0b45fcb3",
+      "bytes": 22974515,
+      "local_only_not_in_minimal_zip": true
+    },
+    {
+      "source_id": "hinglish_conversations_25k.json",
+      "path": "ai/dataset/external_raw/hinglish_conversations_25k.json",
+      "huggingface_repo": "Abhishekcr448/Hinglish-Everyday-Conversations-1M",
+      "url": "https://huggingface.co/datasets/Abhishekcr448/Hinglish-Everyday-Conversations-1M",
+      "license": "mit (verify_upstream)",
+      "origin": "external_hf_hinglish_dialogue",
+      "sha256": "0a3568da0ac09679a123039f4f0faf2646dfe062dd6b5dc4bdede41456199cba",
+      "bytes": 2299051,
+      "local_only_not_in_minimal_zip": true
+    },
+    {
+      "source_id": "hinglish_intent_full.json",
+      "path": "ai/dataset/external_raw/hinglish_intent_full.json",
+      "huggingface_repo": "Yugrathee28/Hinglish-dataset",
+      "url": "https://huggingface.co/datasets/Yugrathee28/Hinglish-dataset",
+      "license": "apache-2.0 (verify_upstream)",
+      "origin": "external_hf_hinglish_intent",
+      "sha256": "1ecd2c4087f6d7f473aae5cc7d934be8261d6be37cd87b8d9183ad3c7e440d8f",
+      "bytes": 699475,
+      "local_only_not_in_minimal_zip": true
+    },
+    {
+      "source_id": "maithili_8k.json",
+      "path": "ai/dataset/external_raw/maithili_8k.json",
+      "huggingface_repo": "abhiprd2000/Maithili_Sentiment_8K",
+      "url": "https://huggingface.co/datasets/abhiprd2000/Maithili_Sentiment_8K",
+      "license": "cc-by-4.0 (verify_upstream)",
+      "origin": "external_hf_maithili",
+      "sha256": "954c2d4d03afecc2cb2e27ffd8371c06a5921dbb5b1b466eca23e3b59762c0b4",
+      "bytes": 2256976,
+      "local_only_not_in_minimal_zip": true
+    }
+  ]
+}

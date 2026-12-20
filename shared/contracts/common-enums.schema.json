@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://khidki.local/schemas/common-enums.schema.json",
+  "title": "KhidkiCommonDefinitions",
+  "description": "Canonical enumerations, timestamps, safety metadata, and error envelope shared across Khidki contracts.",
+  "$defs": {
+    "UtcTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$",
+      "description": "UTC ISO 8601 timestamp ending in Z."
+    },
+    "ProcessingState": {
+      "type": "string",
+      "enum": [
+        "PENDING_RESPONSE",
+        "UPLOAD_READY",
+        "TRANSCRIBING",
+        "ASSESSED",
+        "FAILED_INVALID_AUDIO",
+        "FAILED_TRANSCRIPTION",
+        "FAILED_ASYNC_PROCESSING",
+        "FAILED_TIMEOUT",
+        "FAILED_EXTRACTION"
+      ]
+    },
+    "RiskClassification": {
+      "type": "string",
+      "enum": [
+        "EMERGENCY_PATHWAY",
+        "HIGH_RISK",
+        "NEEDS_CLARIFICATION_CAUTION",
+        "LOW_REPORTED_RISK_UNVERIFIED"
+      ]
+    },
+    "NotificationState": {
+      "type": "string",
+      "enum": [
+        "NOT_REQUIRED",
+        "DISPATCH_PENDING",
+        "DISPATCH_IN_PROGRESS",
+        "DISPATCH_ATTEMPTED",
+        "DISPATCH_FAILED",
+        "DISPATCH_UNKNOWN"
+      ]
+    },
+    "MessageApprovalStatus": {
+      "type": "string",
+      "enum": [
+        "APPROVED",
+        "PENDING_REVIEW",
+        "BLOCKED"
+      ]
+    },
+    "StaticEmergencyHelp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "evacuation_instruction",
+        "helpline_numbers",
+        "always_available"
+      ],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "evacuation_instruction": { "type": "string", "minLength": 1 },
+        "helpline_numbers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "always_available": { "type": "boolean", "const": true }
+      }
+    },
+    "ErrorDetail": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field", "issue"],
+      "properties": {
+        "field": { "type": "string", "minLength": 1 },
+        "issue": { "type": "string", "minLength": 1 }
+      }
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "error_code",
+        "message",
+        "request_id",
+        "retryable",
+        "timestamp"
+      ],
+      "properties": {
+        "error_code": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+        },
+        "message": { "type": "string", "minLength": 1 },
+        "request_id": { "type": "string", "minLength": 1 },
+        "retryable": { "type": "boolean" },
+        "timestamp": { "$ref": "#/$defs/UtcTimestamp" },
+        "details": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ErrorDetail" }
+        }
+      }
+    }
+  }
+}

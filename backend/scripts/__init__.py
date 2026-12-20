@@ -1,0 +1,1 @@
+# Khidki backend scripts package

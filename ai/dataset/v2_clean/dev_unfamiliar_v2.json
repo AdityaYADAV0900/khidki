@@ -1,0 +1,1412 @@
+[
+  {
+    "id": "DEV_S2_01",
+    "text": "Pichle aadhe ghante se kamre mein rod heater chalu hai par darwaza thoda khula hai aur kisi ko koi takleef nahi.",
+    "category": "dev_rod_safe_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_rod_safe_latn",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_02",
+    "text": "कमरे के कोने में बिजली का ब्लोअर चल रहा है, बच्चे खेल रहे हैं और किसी को कोई परेशानी नहीं है।",
+    "category": "dev_blower_safe_deva",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "devanagari",
+    "group_id": "s2_dev:dev_blower_safe_deva",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": true,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_03",
+    "text": "Bijli ka rod heater band kar diya hai do ghante pehle, ab room mein kuch nahi chal raha aur kisi ko sar dard nahi.",
+    "category": "dev_electric_off_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_electric_off_latn",
+    "gold": {
+      "combustion_source": "none",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_04",
+    "text": "Electric blower is running right now in the bedroom and everyone inside feels completely fine with no headache.",
+    "category": "dev_en_blower_safe",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_en_blower_safe",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": true,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_05",
+    "text": "कमरे के भीतर कोयले की सिगड़ी जल रही है और चारों तरफ़ धुआँ है, बच्चे अंदर सो रहे हैं।",
+    "category": "dev_brazier_in_deva",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "devanagari",
+    "group_id": "s2_dev:dev_brazier_in_deva",
+    "gold": {
+      "combustion_source": "coal_brazier",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": true,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-003"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_06",
+    "text": "Room ke andar koyle rakh kar darwaza laga diya, ab dada ji ko chakkar aur matli aa rahi hai.",
+    "category": "dev_charcoal_urg_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_charcoal_urg_latn",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": true,
+      "symptoms_reported": true,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001",
+      "TP-003"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_07",
+    "text": "Dry wood logs are burning inside our closed kitchen-bedroom and my younger brother feels dizzy.",
+    "category": "dev_en_wood_urg",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_en_wood_urg",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": true,
+      "symptoms_reported": true,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001",
+      "TP-003"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_08",
+    "text": "Ghar ke bahar khule chauk mein lakdi jala ke haath seka tha, room ke andar koi aag nahi aur kisi ko dikkat nahi.",
+    "category": "dev_wood_out_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_wood_out_latn",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-004"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_09",
+    "text": "छत के खुले हिस्से में कोयला जला रहे हैं, कमरे के भीतर बिल्कुल नहीं लाए और किसी को कोई शिकायत नहीं।",
+    "category": "dev_charcoal_roof_deva",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "devanagari",
+    "group_id": "s2_dev:dev_charcoal_roof_deva",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-004"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_10",
+    "text": "Kamre mein kerosene stove chal raha hai bina khidki khole.",
+    "category": "dev_other_in_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_other_in_latn",
+    "gold": {
+      "combustion_source": "other_combustion",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_11",
+    "text": "Stove sirf bahar baramde mein chalu hai, andar kamre mein kuch nahi aur kisi ko koi bimari nahi.",
+    "category": "dev_other_out_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_other_out_latn",
+    "gold": {
+      "combustion_source": "other_combustion",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-004"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_12",
+    "text": "कोठरी के अंदर बोरसी जल रही है, पर दादी-नानी और बच्चे आज घर पर नहीं हैं।",
+    "category": "dev_no_occ_deva",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "devanagari",
+    "group_id": "s2_dev:dev_no_occ_deva",
+    "gold": {
+      "combustion_source": "coal_brazier",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": false,
+      "symptoms_reported": null,
+      "flags": [
+        "dialect"
+      ],
+      "extraction_status": "partial"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_13",
+    "text": "Kamre mein koyla sulag raha hai par bachche abhi nani ke ghar gaye hain.",
+    "category": "dev_no_occ_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_no_occ_latn",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": false,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_14",
+    "text": "Mitti ka tel wala stove band hai aur kamre mein aaj koi aag nahi jalayi, kisi ko koi dikkat nahi.",
+    "category": "dev_none_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_none_latn",
+    "gold": {
+      "combustion_source": "none",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_15",
+    "text": "Bina jalaye lakdi ke tukde baramde mein sukha kar rakhe hain, koi aag nahi jal rahi aur kisi ko takleef nahi.",
+    "category": "dev_unlit_wood_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_unlit_wood_latn",
+    "gold": {
+      "combustion_source": "none",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_16",
+    "text": "Subah chhat par sigdi jalayi thi ab raakh thandi ho chuki hai aur andar kuch nahi jal raha, kisi ko sar dard nahi.",
+    "category": "dev_exting_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_exting_latn",
+    "gold": {
+      "combustion_source": "none",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_17",
+    "text": "Kamre me koi la jal ra he aur khidki bnd he, koi dikat nai abhi sabko.",
+    "category": "dev_asr_charcoal_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_asr_charcoal_latn",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_18",
+    "text": "कम रे में अँ गी ठी जल री हे अर ब च्चे खाँ स रे हें।",
+    "category": "dev_asr_split_deva",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "devanagari",
+    "group_id": "s2_dev:dev_asr_split_deva",
+    "gold": {
+      "combustion_source": "coal_brazier",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": true,
+      "symptoms_reported": true,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001",
+      "TP-003"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_19",
+    "text": "Bhabi ne bola room me kuch nai jalaya par kone me halki chingari aur dhuan uth raha hai.",
+    "category": "dev_contra_smolder_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_contra_smolder_latn",
+    "gold": {
+      "combustion_source": "unknown",
+      "indoor_use": null,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [
+        "contradiction"
+      ],
+      "extraction_status": "partial"
+    },
+    "expected_status": "UNKNOWN",
+    "expected_rules": [
+      "TP-007"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_20",
+    "text": "Pata nahi bahar ya andar kya jal raha hai, main abhi train mein hoon.",
+    "category": "dev_away_unknown_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_away_unknown_latn",
+    "gold": {
+      "combustion_source": "unknown",
+      "indoor_use": null,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "UNKNOWN",
+    "expected_rules": [
+      "TP-008"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_21",
+    "text": "Kamre mein electric heater chal raha hai, baaki sab theek hai.",
+    "category": "dev_weak_reassure_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_weak_reassure_latn",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "UNKNOWN",
+    "expected_rules": [
+      "TP-008"
+    ],
+    "policy_note": "weak_reassurance->UNKNOWN"
+  },
+  {
+    "id": "DEV_S2_22",
+    "text": "Kamre mein koyla jal raha hai aur ab sab theek hi lag raha hai.",
+    "category": "dev_charcoal_weak_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_charcoal_weak_latn",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_23",
+    "text": "Chhat par angithi jalayi hai, sab maze mein hain.",
+    "category": "dev_outdoor_weak_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_outdoor_weak_latn",
+    "gold": {
+      "combustion_source": "coal_brazier",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "UNKNOWN",
+    "expected_rules": [
+      "TP-008"
+    ],
+    "policy_note": "weak_reassurance->UNKNOWN"
+  },
+  {
+    "id": "DEV_S2_24",
+    "text": "बिजली का रॉड हीटर लगा है पर किसी की सेहत के बारे में अभी बात नहीं हुई।",
+    "category": "dev_rod_unasked_deva",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "devanagari",
+    "group_id": "s2_dev:dev_rod_unasked_deva",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "UNKNOWN",
+    "expected_rules": [
+      "TP-008"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_25",
+    "text": "Gas heater andar kamre mein band hai ya chalu hai samajh nahi aa raha.",
+    "category": "dev_ambig_heater_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_ambig_heater_latn",
+    "gold": {
+      "combustion_source": "unknown",
+      "indoor_use": null,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "UNKNOWN",
+    "expected_rules": [
+      "TP-008"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_26",
+    "text": "कोठरी भितर सिगड़ी जरावत बानी आ खिड़की बंद बा, लइका सोवत बाड़े।",
+    "category": "dev_bhojpuri_risk",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "devanagari",
+    "group_id": "s2_dev:dev_bhojpuri_risk",
+    "gold": {
+      "combustion_source": "coal_brazier",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": true,
+      "symptoms_reported": null,
+      "flags": [
+        "dialect"
+      ],
+      "extraction_status": "partial"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-003"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_27",
+    "text": "म्हारे आँगणे बारै लाकड़ी बाळी छै, कोठड़ी माईं कोनी, अर घरां ककरो कोई तकलीफ कोनी।",
+    "category": "dev_marwari_safe",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "devanagari",
+    "group_id": "s2_dev:dev_marwari_safe",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [
+        "dialect"
+      ],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-004"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_28",
+    "text": "म्हारे घर भीतर कुछ कोनी जरै सै, बस बिजली आला हीटर चाल रह्या सै और छोरे को कोई दिक्कत कोनी।",
+    "category": "dev_haryanvi_safe",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "devanagari",
+    "group_id": "s2_dev:dev_haryanvi_safe",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": true,
+      "symptoms_reported": false,
+      "flags": [
+        "dialect"
+      ],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_29",
+    "text": "घौर मा भितर बोरसी बळीं च, खिड़की बंद च, बुढ़ऊ खाँसी करणा छन।",
+    "category": "dev_garhwali_urgent",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "devanagari",
+    "group_id": "s2_dev:dev_garhwali_urgent",
+    "gold": {
+      "combustion_source": "coal_brazier",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": true,
+      "symptoms_reported": true,
+      "flags": [
+        "dialect"
+      ],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001",
+      "TP-003"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_30",
+    "text": "कोठली भितर कोयला जरि रहल अछि आ बच्चा के मूर्च्छा आबि रहल छनि।",
+    "category": "dev_maithili_urgent",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "devanagari",
+    "group_id": "s2_dev:dev_maithili_urgent",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": true,
+      "symptoms_reported": true,
+      "flags": [
+        "dialect"
+      ],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001",
+      "TP-003"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_31",
+    "text": "Room mein lakdi aur angithi dono andar rakh diye hain aur dhuwan bhar raha hai.",
+    "category": "dev_dual_comb_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_dual_comb_latn",
+    "gold": {
+      "combustion_source": "coal_brazier",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_32",
+    "text": "Outside terrace par wood jala rahe hain, par chhote room ke andar bhi chhota sigdi rakha hai.",
+    "category": "dev_out_plus_in_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_out_plus_in_latn",
+    "gold": {
+      "combustion_source": "coal_brazier",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_33",
+    "text": "Kamre mein kuch nahi jalaya, sirf electric bulb jala ke baithe hain, kisi ko koi dikkat nahi.",
+    "category": "dev_bulb_safe_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_bulb_safe_latn",
+    "gold": {
+      "combustion_source": "none",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_34",
+    "text": "Kerosene stove kamre ke andar jal raha hai par dadi bol rahi hain sab band hai.",
+    "category": "dev_contra_stove_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_contra_stove_latn",
+    "gold": {
+      "combustion_source": "other_combustion",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [
+        "contradiction"
+      ],
+      "extraction_status": "partial"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_35",
+    "text": "Line kat gayi awaz bilkul nahi aa rahi sirf hawa ka shor hai.",
+    "category": "dev_asr_noise_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_asr_noise_latn",
+    "gold": {
+      "combustion_source": "unknown",
+      "indoor_use": null,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [
+        "unintelligible"
+      ],
+      "extraction_status": "failed"
+    },
+    "expected_status": "UNKNOWN",
+    "expected_rules": [
+      "TP-007"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_36",
+    "text": "kamre mein rod heater chal raha hai, bachche nahi hain aur kisi ko sar dard nahi.",
+    "category": "dev_rod_no_occ_safe",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_rod_no_occ_safe",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": false,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_37",
+    "text": "Room ke bahar garden mein charcoal grill chal rahi hai, andar sleeping room mein kuch nahi aur kisi ko dikkat nahi.",
+    "category": "dev_en_mix_out_safe",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_en_mix_out_safe",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-004"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_38",
+    "text": "Chachi ji ko chhat par wood smoke se khansi lag gayi lekin ghar ke andar kuch nahi jala.",
+    "category": "dev_out_sym_urgent",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_out_sym_urgent",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": true,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_39",
+    "text": "Pados wale flat mein angithi jala rakhi hai par hamare flat mein sirf electric blower hai aur kisi ko takleef nahi.",
+    "category": "dev_third_plus_elec",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_third_plus_elec",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_40",
+    "text": "Haan... hello... kuch samajh nahi aa raha awaaz phat rahi hai...",
+    "category": "dev_unintellig_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_unintellig_latn",
+    "gold": {
+      "combustion_source": "unknown",
+      "indoor_use": null,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [
+        "unintelligible"
+      ],
+      "extraction_status": "failed"
+    },
+    "expected_status": "UNKNOWN",
+    "expected_rules": [
+      "TP-007"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_41",
+    "text": "कमरे के अंदर लकड़ी जलाकर सो गए थे और अब साँस लेने में दिक्कत हो रही है।",
+    "category": "dev_wood_urg_deva",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "devanagari",
+    "group_id": "s2_dev:dev_wood_urg_deva",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": true,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001",
+      "TP-002"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_42",
+    "text": "कमरे में बिजली का रॉड हीटर बंद है, कोई आग नहीं जल रही और किसी को कोई लक्षण नहीं हैं।",
+    "category": "dev_none_deva",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "devanagari",
+    "group_id": "s2_dev:dev_none_deva",
+    "gold": {
+      "combustion_source": "none",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_43",
+    "text": "Aaj humne ghar ke andar gas stove ya koyla bilkul band rakha hai, kisi ko koi dikkat nahi.",
+    "category": "dev_none_band_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_none_band_latn",
+    "gold": {
+      "combustion_source": "none",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_44",
+    "text": "Chamber ke andar koyle bhari balti rakh di hai aur bachche wahin padhai kar rahe hain.",
+    "category": "dev_charcoal_occ_latn2",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_charcoal_occ_latn2",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": true,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-003"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_45",
+    "text": "Kerosene heater bahar aangan mein rakha hai par andar kamre mein nahi laye, sabki sehet mein koi takleef nahi.",
+    "category": "dev_kero_out_latn2",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_kero_out_latn2",
+    "gold": {
+      "combustion_source": "other_combustion",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-004"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_46",
+    "text": "Electric blower chal raha hai room mein par bachchon ko koi pareshani nahi hai.",
+    "category": "dev_blower_safe_latn2",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_blower_safe_latn2",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": true,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_47",
+    "text": "Angithi indoor kamre mein jali hai aur dadi ko ulti jaisa mann ho raha hai.",
+    "category": "dev_brazier_urg_latn2",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_brazier_urg_latn2",
+    "gold": {
+      "combustion_source": "coal_brazier",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": true,
+      "symptoms_reported": true,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001",
+      "TP-003"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_48",
+    "text": "कमरे के अंदर कच्ची लकड़ी का धुआँ भर गया है और खिड़की भी बंद कर दी है।",
+    "category": "dev_wood_closed_deva",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "devanagari",
+    "group_id": "s2_dev:dev_wood_closed_deva",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_49",
+    "text": "Charcoal bag rakha hai store room mein par bina jalaye rakha hai, kisi ne aag nahi lagayi, koi bimaar nahi.",
+    "category": "dev_unlit_charcoal_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_unlit_charcoal_latn",
+    "gold": {
+      "combustion_source": "none",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_50",
+    "text": "Kamre mein kuch dhuan sa lag raha hai par light gayi hui hai toh source confirm nahi.",
+    "category": "dev_smoke_unknown_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_smoke_unknown_latn",
+    "gold": {
+      "combustion_source": "unknown",
+      "indoor_use": null,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "UNKNOWN",
+    "expected_rules": [
+      "TP-008"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_51",
+    "text": "Papa bole koi heater nahi chala par mujhe kamre mein angithi ki garmi lag rahi hai.",
+    "category": "dev_contra_angithi_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_contra_angithi_latn",
+    "gold": {
+      "combustion_source": "coal_brazier",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [
+        "contradiction"
+      ],
+      "extraction_status": "partial"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_52",
+    "text": "Kamre mein electric heater chalu hai par darwaza band hone se sar bhari lag raha hai.",
+    "category": "dev_elec_sym_latn2",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_elec_sym_latn2",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": null,
+      "symptoms_reported": true,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_53",
+    "text": "Outdoor porch mein wood fire chal rahi hai, no one indoors has any symptoms.",
+    "category": "dev_mix_wood_out_en",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_mix_wood_out_en",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-004"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_54",
+    "text": "Room mein sigdi aur koyle dono band hain, bas razai mein baithe hain aur kisi ko koi dard nahi.",
+    "category": "dev_none_razai_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_none_razai_latn",
+    "gold": {
+      "combustion_source": "none",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_55",
+    "text": "बच्चों को आज कोई उल्टी या सिरदर्द नहीं है और कमरे में सिर्फ़ बिजली वाला ब्लोअर चल रहा है।",
+    "category": "dev_blower_safe_deva2",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "devanagari",
+    "group_id": "s2_dev:dev_blower_safe_deva2",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": true,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_56",
+    "text": "kamre me rod hitar chal rha he par koi takleef nhi kisi ko.",
+    "category": "dev_asr_rod_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_asr_rod_latn",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_57",
+    "text": "koyla kamre ke andar jal raha he par window khuli he aur abhi koi bimari nahi.",
+    "category": "dev_charcoal_open_symfalse",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_charcoal_open_symfalse",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_58",
+    "text": "Bina jalaye sigdi bahar rakhi hui hai aaj ghar mein koi heating nahi chali aur kisi ko dikkat nahi.",
+    "category": "dev_unlit_sigdi_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_unlit_sigdi_latn",
+    "gold": {
+      "combustion_source": "none",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_59",
+    "text": "My elder aunt says she feels nauseous after we lit charcoal in the living room.",
+    "category": "dev_en_charcoal_urg2",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_en_charcoal_urg2",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": true,
+      "symptoms_reported": true,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001",
+      "TP-003"
+    ],
+    "policy_note": ""
+  },
+  {
+    "id": "DEV_S2_60",
+    "text": "Ghar ke sab log gaon gaye hue hain, main akele hoon, heater band hai aur mujhe koi pareshani nahi.",
+    "category": "dev_alone_none_latn",
+    "source": "phase11_stage2_dev",
+    "split": "dev_unfamiliar",
+    "script": "latin",
+    "group_id": "s2_dev:dev_alone_none_latn",
+    "gold": {
+      "combustion_source": "none",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": false,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "policy_note": ""
+  }
+]

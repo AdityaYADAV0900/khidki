@@ -1,0 +1,67 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+.env.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.jwk
+*.secret
+*credentials*.json
+*secret*.json
+secrets.*
+*.tfvars
+.aws/
+amplify/.config/local-*
+
+# Python Virtual Environments & Caches
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage/
+coverage.xml
+.eslintcache
+*.tsbuildinfo
+
+# Node.js Dependencies & Build Outputs
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+dist/
+build/
+.next/
+.vite/
+
+# AWS SAM & Build / Package Artifacts
+.aws-sam/
+packaged.yaml
+*.zip
+
+# Logs, Temp Files & OS / Editor Artifacts
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

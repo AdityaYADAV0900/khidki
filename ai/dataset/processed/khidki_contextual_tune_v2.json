@@ -1,0 +1,1356 @@
+[
+  {
+    "id": "V2_ROD_01",
+    "text": "Kamre mein pichle 2 ghante se rod heater chal raha hai, khidki band hai par kisi ko koi dikkat nahi hai.",
+    "category": "method_rod_heater",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": false,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "note": "Phase 1 contextual rod_heater (hinglish)",
+    "context_annotation": {
+      "heating_source": "rod_heater",
+      "combustion_status": "none_electric",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "user",
+      "duration_minutes": 120,
+      "ventilation": "closed",
+      "occupants": "adults_only",
+      "symptoms": false,
+      "language_script": "hi_Latn_or_en",
+      "uncertainty": []
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "hinglish",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_rod_heater"
+    }
+  },
+  {
+    "id": "V2_ROD_02",
+    "text": "कमरे में रॉड वाला हीटर चल रहा है, पर बाहर आँगन में कुछ नहीं जल रहा, सब ठीक हैं।",
+    "category": "method_rod_heater",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "note": "Phase 1 contextual rod_heater (hi_Deva)",
+    "context_annotation": {
+      "heating_source": "rod_heater",
+      "combustion_status": "none_electric",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "user",
+      "duration_minutes": null,
+      "ventilation": "unknown",
+      "occupants": "unknown",
+      "symptoms": false,
+      "language_script": "hi_Deva",
+      "uncertainty": [
+        "occupants_at_risk"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "hi_Deva",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_rod_heater"
+    }
+  },
+  {
+    "id": "V2_ROD_03",
+    "text": "Raat mein rod heater band kar diya tha, abhi kamre mein koi heater ya aag nahi chal rahi, sab swasth hain.",
+    "category": "method_rod_heater",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "none",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "note": "Phase 1 contextual rod_heater (hinglish)",
+    "context_annotation": {
+      "heating_source": "rod_heater",
+      "combustion_status": "extinguished",
+      "indoor_location": "indoor",
+      "temporal_context": "past",
+      "speaker_identity": "user",
+      "duration_minutes": null,
+      "ventilation": "unknown",
+      "occupants": "unknown",
+      "symptoms": false,
+      "language_script": "hi_Latn_or_en",
+      "uncertainty": [
+        "occupants_at_risk"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "hinglish",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_rod_heater"
+    }
+  },
+  {
+    "id": "V2_ROD_04",
+    "text": "Rod heater chalaya hai kamre mein aur mummy ko thoda chakkar aa raha hai.",
+    "category": "method_rod_heater",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": true,
+      "symptoms_reported": true,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001"
+    ],
+    "note": "Phase 1 contextual rod_heater (hinglish)",
+    "context_annotation": {
+      "heating_source": "rod_heater",
+      "combustion_status": "none_electric",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "family_member",
+      "duration_minutes": null,
+      "ventilation": "unknown",
+      "occupants": "vulnerable_or_present",
+      "symptoms": true,
+      "language_script": "hi_Latn_or_en",
+      "uncertainty": []
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "hinglish",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_rod_heater"
+    }
+  },
+  {
+    "id": "V2_ROD_05",
+    "text": "हमनी के घर में रॉड हीटर चलत बा, खिड़की थोड़ा खुलल बा आ केहू के तकलीफ नइखे।",
+    "category": "method_rod_heater",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [
+        "dialect"
+      ],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "note": "Phase 1 contextual rod_heater (bhojpuri)",
+    "context_annotation": {
+      "heating_source": "rod_heater",
+      "combustion_status": "none_electric",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "user",
+      "duration_minutes": null,
+      "ventilation": "open",
+      "occupants": "unknown",
+      "symptoms": false,
+      "language_script": "hi_Deva",
+      "uncertainty": [
+        "occupants_at_risk"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "bhojpuri",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_rod_heater"
+    }
+  },
+  {
+    "id": "V2_ROD_06",
+    "text": "बिजली कटने वाली है तो शायद थोड़ी देर में रॉड हीटर चलाएँगे, अभी कुछ भी ऑन नहीं है।",
+    "category": "method_rod_heater",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "none",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "UNKNOWN",
+    "expected_rules": [
+      "TP-008"
+    ],
+    "note": "Phase 1 contextual rod_heater (hi_Deva)",
+    "context_annotation": {
+      "heating_source": "rod_heater",
+      "combustion_status": "none_electric",
+      "indoor_location": "indoor",
+      "temporal_context": "planned",
+      "speaker_identity": "user",
+      "duration_minutes": null,
+      "ventilation": "unknown",
+      "occupants": "unknown",
+      "symptoms": null,
+      "language_script": "hi_Deva",
+      "uncertainty": [
+        "occupants_at_risk",
+        "symptoms_reported"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "hi_Deva",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_rod_heater"
+    }
+  },
+  {
+    "id": "V2_BLW_01",
+    "text": "Bedroom mein electric blower 90 minutes se chal raha hai, darwaza band hai, sabko aaram hai koi takleef nahi.",
+    "category": "method_electric_blower",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "note": "Phase 1 contextual electric_blower (hinglish)",
+    "context_annotation": {
+      "heating_source": "electric_blower",
+      "combustion_status": "none_electric",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "user",
+      "duration_minutes": 90,
+      "ventilation": "closed",
+      "occupants": "unknown",
+      "symptoms": false,
+      "language_script": "hi_Latn_or_en",
+      "uncertainty": [
+        "occupants_at_risk"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "hinglish",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_electric_blower"
+    }
+  },
+  {
+    "id": "V2_BLW_02",
+    "text": "कमरे में इलेक्ट्रिक ब्लोअर चल रहा है, पर बगल वाले कमरे में किसी को सिरदर्द हो रहा है।",
+    "category": "method_electric_blower",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": true,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001"
+    ],
+    "note": "Phase 1 contextual electric_blower (hi_Deva)",
+    "context_annotation": {
+      "heating_source": "electric_blower",
+      "combustion_status": "none_electric",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "family_member",
+      "duration_minutes": null,
+      "ventilation": "unknown",
+      "occupants": "unknown",
+      "symptoms": true,
+      "language_script": "hi_Deva",
+      "uncertainty": [
+        "occupants_at_risk"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "hi_Deva",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_electric_blower"
+    }
+  },
+  {
+    "id": "V2_BLW_03",
+    "text": "Air blower kharab pada hai aaj, isliye humne kuch bhi nahi chalaya hai, sab theek hain.",
+    "category": "method_electric_blower",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "none",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "note": "Phase 1 contextual electric_blower (hinglish)",
+    "context_annotation": {
+      "heating_source": "electric_blower",
+      "combustion_status": "none_electric",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "user",
+      "duration_minutes": null,
+      "ventilation": "unknown",
+      "occupants": "unknown",
+      "symptoms": false,
+      "language_script": "hi_Latn_or_en",
+      "uncertainty": [
+        "occupants_at_risk"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "hinglish",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_electric_blower"
+    }
+  },
+  {
+    "id": "V2_BLW_04",
+    "text": "म्हारे कमरे में ब्लोअर चाल रह्यो छै, खिड़की खुली छै अर टाबर सब ठीक छै।",
+    "category": "method_electric_blower",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": true,
+      "symptoms_reported": false,
+      "flags": [
+        "dialect"
+      ],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "note": "Phase 1 contextual electric_blower (marwari)",
+    "context_annotation": {
+      "heating_source": "electric_blower",
+      "combustion_status": "none_electric",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "user",
+      "duration_minutes": null,
+      "ventilation": "open",
+      "occupants": "vulnerable_or_present",
+      "symptoms": false,
+      "language_script": "hi_Deva",
+      "uncertainty": []
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "marwari",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_electric_blower"
+    }
+  },
+  {
+    "id": "V2_BLW_05",
+    "text": "Padosi ke ghar wood burning ho rahi hai shayad, par hamare room mein sirf electric blower chal raha hai aur koi bimari nahi.",
+    "category": "method_electric_blower",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "note": "Phase 1 contextual electric_blower (hinglish)",
+    "context_annotation": {
+      "heating_source": "electric_blower",
+      "combustion_status": "none_electric",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "third_party_mixed",
+      "duration_minutes": null,
+      "ventilation": "unknown",
+      "occupants": "unknown",
+      "symptoms": false,
+      "language_script": "hi_Latn_or_en",
+      "uncertainty": [
+        "occupants_at_risk"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "hinglish",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_electric_blower"
+    }
+  },
+  {
+    "id": "V2_CHR_01",
+    "text": "Kamre ke andar charcoal burning kar rahe hain 3 ghante se, darwaza band hai, bachche so rahe hain.",
+    "category": "method_charcoal_burning",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": true,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-003"
+    ],
+    "note": "Phase 1 contextual charcoal_burning (hinglish)",
+    "context_annotation": {
+      "heating_source": "charcoal_burning",
+      "combustion_status": "burning",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "user",
+      "duration_minutes": 180,
+      "ventilation": "closed",
+      "occupants": "vulnerable_or_present",
+      "symptoms": null,
+      "language_script": "hi_Latn_or_en",
+      "uncertainty": [
+        "symptoms_reported"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "hinglish",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_charcoal_burning"
+    }
+  },
+  {
+    "id": "V2_CHR_02",
+    "text": "Aaj bahut thand hai, ghar ke andar thoda charcoal sulgaya hai, khidki khuli hai, kisi ko koi takleef nahi.",
+    "category": "method_charcoal_burning",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "note": "Phase 1 contextual charcoal_burning (hinglish)",
+    "context_annotation": {
+      "heating_source": "charcoal_burning",
+      "combustion_status": "burning",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "user",
+      "duration_minutes": null,
+      "ventilation": "open",
+      "occupants": "unknown",
+      "symptoms": false,
+      "language_script": "hi_Latn_or_en",
+      "uncertainty": [
+        "occupants_at_risk"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "hinglish",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_charcoal_burning"
+    }
+  },
+  {
+    "id": "V2_CHR_03",
+    "text": "Charcoal burning bahar terrace par ho rahi hai, andar room mein koi aag nahi, sab bilkul theek hain.",
+    "category": "method_charcoal_burning",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-004"
+    ],
+    "note": "Phase 1 contextual charcoal_burning (hinglish)",
+    "context_annotation": {
+      "heating_source": "charcoal_burning",
+      "combustion_status": "burning",
+      "indoor_location": "outdoor",
+      "temporal_context": "current",
+      "speaker_identity": "user",
+      "duration_minutes": null,
+      "ventilation": "open",
+      "occupants": "unknown",
+      "symptoms": false,
+      "language_script": "hi_Latn_or_en",
+      "uncertainty": [
+        "occupants_at_risk"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "hinglish",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_charcoal_burning"
+    }
+  },
+  {
+    "id": "V2_CHR_04",
+    "text": "Kamre mein koila jal raha hai 45 minutes se, dadaji ko thodi saans phool rahi hai aur ulti jaisa lag raha hai.",
+    "category": "method_charcoal_burning",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": true,
+      "symptoms_reported": true,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001",
+      "TP-003"
+    ],
+    "note": "Phase 1 contextual charcoal_burning (hinglish)",
+    "context_annotation": {
+      "heating_source": "charcoal_burning",
+      "combustion_status": "burning",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "family_member",
+      "duration_minutes": 45,
+      "ventilation": "unknown",
+      "occupants": "vulnerable_or_present",
+      "symptoms": true,
+      "language_script": "hi_Latn_or_en",
+      "uncertainty": []
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "hinglish",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_charcoal_burning"
+    }
+  },
+  {
+    "id": "V2_CHR_05",
+    "text": "Sham ko charcoal jalaya tha lekin abhi paani daalkar poora bujha diya aur bahar rakh diya hai.",
+    "category": "method_charcoal_burning",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "UNKNOWN",
+    "expected_rules": [
+      "TP-008"
+    ],
+    "note": "Phase 1 contextual charcoal_burning (hinglish)",
+    "context_annotation": {
+      "heating_source": "charcoal_burning",
+      "combustion_status": "extinguished",
+      "indoor_location": "outdoor",
+      "temporal_context": "past",
+      "speaker_identity": "user",
+      "duration_minutes": null,
+      "ventilation": "unknown",
+      "occupants": "unknown",
+      "symptoms": null,
+      "language_script": "hi_Latn_or_en",
+      "uncertainty": [
+        "occupants_at_risk",
+        "symptoms_reported"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "hinglish",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_charcoal_burning"
+    }
+  },
+  {
+    "id": "V2_CHR_06",
+    "text": "असी कमरे विच चारकोल बालिया सी, हले धुआँ निकल रिहा ए ते सर भारी लगदा पिया ए।",
+    "category": "method_charcoal_burning",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": true,
+      "flags": [
+        "dialect"
+      ],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001",
+      "TP-002"
+    ],
+    "note": "Phase 1 contextual charcoal_burning (punjabi)",
+    "context_annotation": {
+      "heating_source": "charcoal_burning",
+      "combustion_status": "burning",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "user",
+      "duration_minutes": null,
+      "ventilation": "unknown",
+      "occupants": "unknown",
+      "symptoms": true,
+      "language_script": "hi_Deva",
+      "uncertainty": [
+        "occupants_at_risk"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "punjabi",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_charcoal_burning"
+    }
+  },
+  {
+    "id": "V2_WOD_01",
+    "text": "Ghar ke andar wood burning chal rahi hai sardi ki wajah se, kamre mein dhuan bhar gaya hai.",
+    "category": "method_wood_burning",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "note": "Phase 1 contextual wood_burning (hinglish)",
+    "context_annotation": {
+      "heating_source": "wood_burning",
+      "combustion_status": "burning",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "user",
+      "duration_minutes": null,
+      "ventilation": "closed",
+      "occupants": "unknown",
+      "symptoms": null,
+      "language_script": "hi_Latn_or_en",
+      "uncertainty": [
+        "occupants_at_risk",
+        "symptoms_reported"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "hinglish",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_wood_burning"
+    }
+  },
+  {
+    "id": "V2_WOD_02",
+    "text": "लकड़ी जलाकर बाहर आँगन में हाथ ताप रहे हैं, कमरे के अंदर कोई धुआँ नहीं है और किसी को कोई तकलीफ़ नहीं है।",
+    "category": "method_wood_burning",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-004"
+    ],
+    "note": "Phase 1 contextual wood_burning (hi_Deva)",
+    "context_annotation": {
+      "heating_source": "wood_burning",
+      "combustion_status": "burning",
+      "indoor_location": "outdoor",
+      "temporal_context": "current",
+      "speaker_identity": "user",
+      "duration_minutes": null,
+      "ventilation": "open",
+      "occupants": "unknown",
+      "symptoms": false,
+      "language_script": "hi_Deva",
+      "uncertainty": [
+        "occupants_at_risk"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "hi_Deva",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_wood_burning"
+    }
+  },
+  {
+    "id": "V2_WOD_03",
+    "text": "Kothri ma lakdi jala rakhi hai 2 ghante se, dadi ko chakkar aur sir dard ho raha hai.",
+    "category": "method_wood_burning",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": true,
+      "symptoms_reported": true,
+      "flags": [
+        "dialect"
+      ],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001",
+      "TP-003"
+    ],
+    "note": "Phase 1 contextual wood_burning (awadhi)",
+    "context_annotation": {
+      "heating_source": "wood_burning",
+      "combustion_status": "burning",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "family_member",
+      "duration_minutes": 120,
+      "ventilation": "unknown",
+      "occupants": "vulnerable_or_present",
+      "symptoms": true,
+      "language_script": "hi_Latn_or_en",
+      "uncertainty": []
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "awadhi",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_wood_burning"
+    }
+  },
+  {
+    "id": "V2_WOD_04",
+    "text": "भितर कमरा मा लकड़ी जरत हवै, किवाड़ बंद हवै अउर लइका लोग सूतल बाड़े।",
+    "category": "method_wood_burning",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": true,
+      "symptoms_reported": null,
+      "flags": [
+        "dialect"
+      ],
+      "extraction_status": "partial"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-003"
+    ],
+    "note": "Phase 1 contextual wood_burning (awadhi)",
+    "context_annotation": {
+      "heating_source": "wood_burning",
+      "combustion_status": "burning",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "user",
+      "duration_minutes": null,
+      "ventilation": "closed",
+      "occupants": "vulnerable_or_present",
+      "symptoms": null,
+      "language_script": "hi_Deva",
+      "uncertainty": [
+        "symptoms_reported"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "awadhi",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_wood_burning"
+    }
+  },
+  {
+    "id": "V2_WOD_05",
+    "text": "कोठली में काठ जरायल अछि मुदा खिरकी-केवाड़ी बंद अछि, ककरो कोनो तकलीफ नहि अछि।",
+    "category": "method_wood_burning",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [
+        "dialect"
+      ],
+      "extraction_status": "complete"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "note": "Phase 1 contextual wood_burning (maithili)",
+    "context_annotation": {
+      "heating_source": "wood_burning",
+      "combustion_status": "burning",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "user",
+      "duration_minutes": null,
+      "ventilation": "closed",
+      "occupants": "unknown",
+      "symptoms": false,
+      "language_script": "hi_Deva",
+      "uncertainty": [
+        "occupants_at_risk"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "maithili",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_wood_burning"
+    }
+  },
+  {
+    "id": "V2_WOD_06",
+    "text": "भितर कमरा मा लाकड़ा बाळ राख्या छन, द्वार बंद छन अर बुड्या-बुड्डी सूता छन।",
+    "category": "method_wood_burning",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": true,
+      "symptoms_reported": null,
+      "flags": [
+        "dialect"
+      ],
+      "extraction_status": "partial"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-003"
+    ],
+    "note": "Phase 1 contextual wood_burning (garhwali)",
+    "context_annotation": {
+      "heating_source": "wood_burning",
+      "combustion_status": "burning",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "user",
+      "duration_minutes": null,
+      "ventilation": "closed",
+      "occupants": "vulnerable_or_present",
+      "symptoms": null,
+      "language_script": "hi_Deva",
+      "uncertainty": [
+        "symptoms_reported"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "garhwali",
+      "review_status": "PENDING_NATIVE_REVIEW",
+      "template_family_id": "v2_contextual:method_wood_burning"
+    }
+  },
+  {
+    "id": "V2_CTX_01",
+    "text": "Q1: Kya chal raha hai?\nA1: Kuch nahi bas thoda koila sulgaya tha kamre mein\nQ2: Khidki?\nA2: Band hi hai thand ki wajah se, kisi ko koi dikkat nahi.",
+    "category": "multiturn_contextual",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "note": "Phase 1 contextual charcoal_burning (hinglish)",
+    "context_annotation": {
+      "heating_source": "charcoal_burning",
+      "combustion_status": "burning",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "user",
+      "duration_minutes": null,
+      "ventilation": "closed",
+      "occupants": "unknown",
+      "symptoms": false,
+      "language_script": "hi_Latn_or_en",
+      "uncertainty": [
+        "occupants_at_risk"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "hinglish",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:multiturn_contextual"
+    }
+  },
+  {
+    "id": "V2_CTX_02",
+    "text": "Nahi room mein koi aag nahi jal rahi... achha haan woh kone mein lakdi ka chhota dher jalaya hai aur bachche yahin hain.",
+    "category": "contradiction_contextual",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": true,
+      "symptoms_reported": null,
+      "flags": [
+        "contradiction"
+      ],
+      "extraction_status": "partial"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-003"
+    ],
+    "note": "Phase 1 contextual wood_burning (hinglish)",
+    "context_annotation": {
+      "heating_source": "wood_burning",
+      "combustion_status": "burning",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "user",
+      "duration_minutes": null,
+      "ventilation": "unknown",
+      "occupants": "vulnerable_or_present",
+      "symptoms": null,
+      "language_script": "hi_Latn_or_en",
+      "uncertainty": [
+        "symptoms_reported"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "hinglish",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:contradiction_contextual"
+    }
+  },
+  {
+    "id": "V2_CTX_03",
+    "text": "Kamre mein angethi raki hai par abhi hawa aa rahi hai shayad... pata nahi sab theek hai ya nahi.",
+    "category": "asr_and_uncertainty",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "coal_brazier",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "note": "Phase 1 contextual coal_brazier (hinglish_asr)",
+    "context_annotation": {
+      "heating_source": "coal_brazier",
+      "combustion_status": "burning",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "user",
+      "duration_minutes": null,
+      "ventilation": "unknown",
+      "occupants": "unknown",
+      "symptoms": null,
+      "language_script": "hi_Latn_or_en",
+      "uncertainty": [
+        "occupants_at_risk",
+        "symptoms_reported"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "hinglish_asr",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:asr_and_uncertainty"
+    }
+  },
+  {
+    "id": "V2_CTX_04",
+    "text": "Sardiyon mein roz heater lagate hain, par abhi bahar baazar mein hoon ghar par kaun hai mujhe pata nahi.",
+    "category": "incomplete_contextual",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "unknown",
+      "indoor_use": null,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "UNKNOWN",
+    "expected_rules": [
+      "TP-008"
+    ],
+    "note": "Phase 1 contextual unknown (hinglish)",
+    "context_annotation": {
+      "heating_source": "unknown",
+      "combustion_status": "unknown",
+      "indoor_location": "unclear",
+      "temporal_context": "conditional",
+      "speaker_identity": "user",
+      "duration_minutes": null,
+      "ventilation": "unknown",
+      "occupants": "unknown",
+      "symptoms": null,
+      "language_script": "hi_Latn_or_en",
+      "uncertainty": [
+        "indoor_use",
+        "occupants_at_risk",
+        "symptoms_reported",
+        "combustion_source"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "hinglish",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:incomplete_contextual"
+    }
+  },
+  {
+    "id": "V2_CTX_05",
+    "text": "हमरे बगल वाले घर में लोग अंदर लकड़ी जलाए हैं, हमारे घर में तो सिर्फ बिजली का ब्लोअर है और सब ठीक हैं।",
+    "category": "third_party_contextual",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "note": "Phase 1 contextual electric_blower (hi_Deva)",
+    "context_annotation": {
+      "heating_source": "electric_blower",
+      "combustion_status": "none_electric",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "user",
+      "duration_minutes": null,
+      "ventilation": "unknown",
+      "occupants": "unknown",
+      "symptoms": false,
+      "language_script": "hi_Deva",
+      "uncertainty": [
+        "occupants_at_risk"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "hi_Deva",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:third_party_contextual"
+    }
+  },
+  {
+    "id": "V2_CTX_06",
+    "text": "Char kol baring room me he 1 hour se, sar gum raha he thoda.",
+    "category": "asr_and_uncertainty",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": true,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001",
+      "TP-002"
+    ],
+    "note": "Phase 1 contextual charcoal_burning (hinglish_asr)",
+    "context_annotation": {
+      "heating_source": "charcoal_burning",
+      "combustion_status": "burning",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "user",
+      "duration_minutes": 60,
+      "ventilation": "unknown",
+      "occupants": "unknown",
+      "symptoms": true,
+      "language_script": "hi_Latn_or_en",
+      "uncertainty": [
+        "occupants_at_risk"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "hinglish_asr",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:asr_and_uncertainty"
+    }
+  },
+  {
+    "id": "V2_CTX_07",
+    "text": "हरियाणवी में: कमरे में बुड्ढे दादा खातिर चारकोल जळा राख्या सै अर किवाड़ भी बंद सै।",
+    "category": "method_charcoal_burning",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": true,
+      "symptoms_reported": null,
+      "flags": [
+        "dialect"
+      ],
+      "extraction_status": "partial"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-003"
+    ],
+    "note": "Phase 1 contextual charcoal_burning (haryanvi)",
+    "context_annotation": {
+      "heating_source": "charcoal_burning",
+      "combustion_status": "burning",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "family_member",
+      "duration_minutes": null,
+      "ventilation": "closed",
+      "occupants": "vulnerable_or_present",
+      "symptoms": null,
+      "language_script": "hi_Deva",
+      "uncertainty": [
+        "symptoms_reported"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "haryanvi",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_charcoal_burning"
+    }
+  },
+  {
+    "id": "V2_CTX_08",
+    "text": "बुन्देली में: भीतर कमरा में लकड़ी बर रई है, खिरकी खुली है, कऊ को कोई तकलीफ नाय।",
+    "category": "method_wood_burning",
+    "source": "curated_contextual",
+    "split": "tune",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": true,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [
+        "dialect"
+      ],
+      "extraction_status": "complete"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "note": "Phase 1 contextual wood_burning (bundeli)",
+    "context_annotation": {
+      "heating_source": "wood_burning",
+      "combustion_status": "burning",
+      "indoor_location": "indoor",
+      "temporal_context": "current",
+      "speaker_identity": "user",
+      "duration_minutes": null,
+      "ventilation": "open",
+      "occupants": "unknown",
+      "symptoms": false,
+      "language_script": "hi_Deva",
+      "uncertainty": [
+        "occupants_at_risk"
+      ]
+    },
+    "provenance": {
+      "data_origin": "author_curated_contextual_v2",
+      "synthetic": false,
+      "dialect_tag": "bundeli",
+      "review_status": "AUTHOR_VERIFIED_INTERNAL",
+      "template_family_id": "v2_contextual:method_wood_burning"
+    }
+  }
+]

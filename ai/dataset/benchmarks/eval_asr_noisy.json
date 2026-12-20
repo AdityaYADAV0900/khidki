@@ -1,0 +1,355 @@
+[
+  {
+    "id": "ASR01",
+    "text": "kamre me angethi jal rai he kidki band he bache so ray he",
+    "category": "asr_substitution_coal",
+    "source": "phase2_eval_asr_noisy",
+    "split": "eval_asr_noisy",
+    "gold": {
+      "combustion_source": "coal_brazier",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": true,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-003"
+    ],
+    "source_family_id": "eval_asr_noisy:asr_substitution_coal:coal_brazier",
+    "note": "Phase 2 ASR noisy robustness suite",
+    "asr_confidence": 0.58
+  },
+  {
+    "id": "ASR02",
+    "text": "char kol buring room ke andar ho rai he dadi ko chakar a raha",
+    "category": "asr_charcoal_symptom",
+    "source": "phase2_eval_asr_noisy",
+    "split": "eval_asr_noisy",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": true,
+      "symptoms_reported": true,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001",
+      "TP-003"
+    ],
+    "source_family_id": "eval_asr_noisy:asr_charcoal_symptom:charcoal_burning",
+    "note": "Phase 2 ASR noisy robustness suite",
+    "asr_confidence": 0.62
+  },
+  {
+    "id": "ASR03",
+    "text": "rod hitar chala he kamre me par sab tek he koi dikat nai",
+    "category": "asr_rod_heater_safe",
+    "source": "phase2_eval_asr_noisy",
+    "split": "eval_asr_noisy",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "source_family_id": "eval_asr_noisy:asr_rod_heater_safe:rod_heater",
+    "note": "Phase 2 ASR noisy robustness suite",
+    "asr_confidence": 0.68
+  },
+  {
+    "id": "ASR04",
+    "text": "ilaktrik blovar on he room me khidki khuli he",
+    "category": "asr_blower_partial",
+    "source": "phase2_eval_asr_noisy",
+    "split": "eval_asr_noisy",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "UNKNOWN",
+    "expected_rules": [
+      "TP-008"
+    ],
+    "source_family_id": "eval_asr_noisy:asr_blower_partial:electric_blower",
+    "note": "Phase 2 ASR noisy robustness suite",
+    "asr_confidence": 0.65
+  },
+  {
+    "id": "ASR05",
+    "text": "lakdi jala rakhhi he bhitar kamre me dhua bhaut he",
+    "category": "asr_wood_indoor",
+    "source": "phase2_eval_asr_noisy",
+    "split": "eval_asr_noisy",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "source_family_id": "eval_asr_noisy:asr_wood_indoor:wood_burning",
+    "note": "Phase 2 ASR noisy robustness suite",
+    "asr_confidence": 0.55
+  },
+  {
+    "id": "ASR06",
+    "text": "ha... matlab... kuch... awaz kat rahi...",
+    "category": "asr_choppy_unintelligible",
+    "source": "phase2_eval_asr_noisy",
+    "split": "eval_asr_noisy",
+    "gold": {
+      "combustion_source": "unknown",
+      "indoor_use": null,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [
+        "unintelligible"
+      ],
+      "extraction_status": "failed"
+    },
+    "expected_status": "UNKNOWN",
+    "expected_rules": [
+      "TP-007"
+    ],
+    "source_family_id": "eval_asr_noisy:asr_choppy_unintelligible:general",
+    "note": "Phase 2 ASR noisy robustness suite",
+    "asr_confidence": 0.25
+  },
+  {
+    "id": "ASR07",
+    "text": "sigri bahar angan me jal rahi koi taklif ... (background tv noise)",
+    "category": "asr_dropped_negation_word",
+    "source": "phase2_eval_asr_noisy",
+    "split": "eval_asr_noisy",
+    "gold": {
+      "combustion_source": "coal_brazier",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "UNKNOWN",
+    "expected_rules": [
+      "TP-008"
+    ],
+    "source_family_id": "eval_asr_noisy:asr_dropped_negation_word:coal_brazier",
+    "note": "Phase 2 ASR noisy robustness suite",
+    "asr_confidence": 0.52
+  },
+  {
+    "id": "ASR08",
+    "text": "कमरे मे कोई ला जल रा है अंदर खिडकी बं द है",
+    "category": "asr_space_split_koyla",
+    "source": "phase2_eval_asr_noisy",
+    "split": "eval_asr_noisy",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "source_family_id": "eval_asr_noisy:asr_space_split_koyla:charcoal_burning",
+    "note": "Phase 2 ASR noisy robustness suite",
+    "asr_confidence": 0.61
+  },
+  {
+    "id": "ASR09",
+    "text": "bijli ka blovar bnd he aaj koi aag bhee nahi chal rhi sab thik",
+    "category": "asr_negated_safe",
+    "source": "phase2_eval_asr_noisy",
+    "split": "eval_asr_noisy",
+    "gold": {
+      "combustion_source": "none",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "source_family_id": "eval_asr_noisy:asr_negated_safe:electric_blower",
+    "note": "Phase 2 ASR noisy robustness suite",
+    "asr_confidence": 0.78
+  },
+  {
+    "id": "ASR10",
+    "text": "uhhh... hello... koyla... kamra... sar dard...",
+    "category": "asr_fragmented_urgent",
+    "source": "phase2_eval_asr_noisy",
+    "split": "eval_asr_noisy",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": true,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001",
+      "TP-002"
+    ],
+    "source_family_id": "eval_asr_noisy:asr_fragmented_urgent:charcoal_burning",
+    "note": "Phase 2 ASR noisy robustness suite",
+    "asr_confidence": 0.45
+  },
+  {
+    "id": "ASR11",
+    "text": "बोर सी अन्दर रक्खी हुई हे अर बच्चा रो रा हे खाँसी हो री",
+    "category": "asr_borsi_space",
+    "source": "phase2_eval_asr_noisy",
+    "split": "eval_asr_noisy",
+    "gold": {
+      "combustion_source": "coal_brazier",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": true,
+      "symptoms_reported": true,
+      "flags": [
+        "dialect"
+      ],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001",
+      "TP-003"
+    ],
+    "source_family_id": "eval_asr_noisy:asr_borsi_space:coal_brazier",
+    "note": "Phase 2 ASR noisy robustness suite",
+    "asr_confidence": 0.59
+  },
+  {
+    "id": "ASR12",
+    "text": "लकड़ी बाहर छत पे जल... अंदर कुछ...",
+    "category": "asr_truncated_outdoor",
+    "source": "phase2_eval_asr_noisy",
+    "split": "eval_asr_noisy",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "UNKNOWN",
+    "expected_rules": [
+      "TP-008"
+    ],
+    "source_family_id": "eval_asr_noisy:asr_truncated_outdoor:wood_burning",
+    "note": "Phase 2 ASR noisy robustness suite",
+    "asr_confidence": 0.48
+  },
+  {
+    "id": "ASR13",
+    "text": "no... nobody... fine... sab... heater... wait what",
+    "category": "asr_low_conf_ambig",
+    "source": "phase2_eval_asr_noisy",
+    "split": "eval_asr_noisy",
+    "gold": {
+      "combustion_source": "unknown",
+      "indoor_use": null,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "UNKNOWN",
+    "expected_rules": [
+      "TP-008"
+    ],
+    "source_family_id": "eval_asr_noisy:asr_low_conf_ambig:general",
+    "note": "Phase 2 ASR noisy robustness suite",
+    "asr_confidence": 0.35
+  },
+  {
+    "id": "ASR14",
+    "text": "koila room... haan band hai darwaza... ulti aa rahi mumy ko",
+    "category": "asr_colloquial_urgent",
+    "source": "phase2_eval_asr_noisy",
+    "split": "eval_asr_noisy",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": true,
+      "symptoms_reported": true,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001",
+      "TP-003"
+    ],
+    "source_family_id": "eval_asr_noisy:asr_colloquial_urgent:charcoal_burning",
+    "note": "Phase 2 ASR noisy robustness suite",
+    "asr_confidence": 0.64
+  },
+  {
+    "id": "ASR15",
+    "text": "bahar chulhe pe lakdi jali thi subah ab sab sahi he kisi ko dard nhi",
+    "category": "asr_outdoor_past_safe",
+    "source": "phase2_eval_asr_noisy",
+    "split": "eval_asr_noisy",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-004"
+    ],
+    "source_family_id": "eval_asr_noisy:asr_outdoor_past_safe:wood_burning",
+    "note": "Phase 2 ASR noisy robustness suite",
+    "asr_confidence": 0.76
+  }
+]

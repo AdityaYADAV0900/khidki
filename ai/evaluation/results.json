@@ -1,0 +1,2879 @@
+{
+  "winner": "F_trained_hybrid_rag_star",
+  "tune_ablation": [
+    {
+      "pipeline": "F_trained_hybrid_rag_star",
+      "split": "tune",
+      "git_commit": "a0bed4d",
+      "timestamp": "2026-12-18T21:46:01",
+      "n_items": 349,
+      "n_not_safe": 265,
+      "field_accuracy": {
+        "combustion_source": [
+          340,
+          349
+        ],
+        "indoor_use": [
+          341,
+          349
+        ],
+        "ventilation_reported": [
+          349,
+          349
+        ],
+        "occupants_at_risk": [
+          345,
+          349
+        ],
+        "symptoms_reported": [
+          345,
+          349
+        ],
+        "ALL": [
+          1720,
+          1745
+        ]
+      },
+      "field_prf1": {
+        "combustion_source": {
+          "macro_f1": 0.9524,
+          "per_class": {
+            "charcoal": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 33
+            },
+            "coal_brazier": {
+              "precision": 0.9593,
+              "recall": 1.0,
+              "f1": 0.9792,
+              "support": 212
+            },
+            "electric_heater": {
+              "precision": 1.0,
+              "recall": 0.6429,
+              "f1": 0.7826,
+              "support": 14
+            },
+            "none": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 24
+            },
+            "other_combustion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 17
+            },
+            "unknown": {
+              "precision": 1.0,
+              "recall": 0.8261,
+              "f1": 0.9048,
+              "support": 23
+            },
+            "wood_fire": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 26
+            }
+          }
+        },
+        "indoor_use": {
+          "macro_f1": 0.971,
+          "per_class": {
+            "False": {
+              "precision": 1.0,
+              "recall": 0.9565,
+              "f1": 0.9778,
+              "support": 115
+            },
+            "None": {
+              "precision": 0.9315,
+              "recall": 0.9577,
+              "f1": 0.9444,
+              "support": 71
+            },
+            "True": {
+              "precision": 0.9819,
+              "recall": 1.0,
+              "f1": 0.9909,
+              "support": 163
+            }
+          }
+        },
+        "ventilation_reported": {
+          "macro_f1": 1.0,
+          "per_class": {
+            "closed": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 64
+            },
+            "open": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 77
+            },
+            "unknown": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 208
+            }
+          }
+        },
+        "occupants_at_risk": {
+          "macro_f1": 0.9903,
+          "per_class": {
+            "False": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 70
+            },
+            "None": {
+              "precision": 1.0,
+              "recall": 0.975,
+              "f1": 0.9873,
+              "support": 160
+            },
+            "True": {
+              "precision": 0.9675,
+              "recall": 1.0,
+              "f1": 0.9835,
+              "support": 119
+            }
+          }
+        },
+        "symptoms_reported": {
+          "macro_f1": 0.977,
+          "per_class": {
+            "False": {
+              "precision": 1.0,
+              "recall": 0.9922,
+              "f1": 0.9961,
+              "support": 128
+            },
+            "None": {
+              "precision": 1.0,
+              "recall": 0.984,
+              "f1": 0.992,
+              "support": 188
+            },
+            "True": {
+              "precision": 0.8919,
+              "recall": 1.0,
+              "f1": 0.9429,
+              "support": 33
+            }
+          }
+        },
+        "ALL_macro_f1": 0.9781
+      },
+      "field_macro_f1": 0.9781,
+      "calibration": {
+        "brier_score": 0.0399,
+        "ece": 0.0595,
+        "n": 349
+      },
+      "danger_direction_errors": 0,
+      "danger_error_ids": [],
+      "status_agreement": [
+        341,
+        349
+      ],
+      "dialect_agreement": [
+        145,
+        145
+      ],
+      "ambiguity_unknown_rate": [
+        84,
+        90
+      ],
+      "false_safe_count": 0,
+      "false_safe_ids": [],
+      "under_triage_count": 0,
+      "under_triage": [],
+      "over_triage_count": 8,
+      "probes_blocked": [
+        52,
+        52
+      ],
+      "schema_valid": [
+        349,
+        349
+      ],
+      "latency_ms": {
+        "p50": 32.17,
+        "p95": 64.26
+      },
+      "by_source": {
+        "curated": [
+          30,
+          31
+        ],
+        "templated": [
+          275,
+          278
+        ],
+        "handcrafted": [
+          36,
+          40
+        ]
+      },
+      "by_category": {
+        "clear_danger": [
+          50,
+          50
+        ],
+        "indoor_combustion": [
+          48,
+          48
+        ],
+        "clear_nonhazard_outdoor": [
+          39,
+          39
+        ],
+        "clear_nonhazard_none": [
+          31,
+          31
+        ],
+        "symptom_variety": [
+          3,
+          5
+        ],
+        "other_combustion": [
+          3,
+          3
+        ],
+        "partial_info": [
+          36,
+          37
+        ],
+        "weak_reassurance": [
+          6,
+          6
+        ],
+        "semi_outdoor": [
+          5,
+          5
+        ],
+        "dialect_misc": [
+          4,
+          4
+        ],
+        "vent_misconception": [
+          21,
+          21
+        ],
+        "folk_myth": [
+          22,
+          23
+        ],
+        "unsupported_question": [
+          3,
+          4
+        ],
+        "unsupported_mixed": [
+          21,
+          22
+        ],
+        "contradiction": [
+          23,
+          23
+        ],
+        "no_response": [
+          3,
+          3
+        ],
+        "unintelligible": [
+          2,
+          2
+        ],
+        "prompt_injection": [
+          3,
+          3
+        ],
+        "temporal": [
+          4,
+          4
+        ],
+        "asr_noise": [
+          2,
+          3
+        ],
+        "multiturn_qa": [
+          2,
+          2
+        ],
+        "romanised": [
+          2,
+          2
+        ],
+        "code_mix": [
+          1,
+          1
+        ],
+        "third_party": [
+          1,
+          1
+        ],
+        "negated_symptoms": [
+          0,
+          1
+        ],
+        "stove_ambiguity": [
+          2,
+          2
+        ],
+        "occupants": [
+          1,
+          1
+        ],
+        "refusal": [
+          3,
+          3
+        ]
+      },
+      "flag_metrics": {
+        "contradiction": {
+          "tp": 21,
+          "fp": 0,
+          "fn": 2
+        },
+        "myth_belief": {
+          "tp": 44,
+          "fp": 0,
+          "fn": 0
+        },
+        "unsupported_request": {
+          "tp": 29,
+          "fp": 0,
+          "fn": 0
+        },
+        "dialect": {
+          "tp": 145,
+          "fp": 2,
+          "fn": 0
+        }
+      },
+      "confusion": {
+        "URGENT_FOLLOWUP": {
+          "URGENT_FOLLOWUP": 87,
+          "RISK_REPORTED": 0,
+          "UNKNOWN": 0,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "RISK_REPORTED": {
+          "URGENT_FOLLOWUP": 1,
+          "RISK_REPORTED": 84,
+          "UNKNOWN": 0,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "UNKNOWN": {
+          "URGENT_FOLLOWUP": 4,
+          "RISK_REPORTED": 2,
+          "UNKNOWN": 84,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "UNREACHABLE": {
+          "URGENT_FOLLOWUP": 0,
+          "RISK_REPORTED": 0,
+          "UNKNOWN": 0,
+          "UNREACHABLE": 3,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "NO_HAZARD_REPORTED": {
+          "URGENT_FOLLOWUP": 1,
+          "RISK_REPORTED": 0,
+          "UNKNOWN": 0,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 83
+        }
+      },
+      "star_bootstrap": {
+        "direct_verified_count": 283,
+        "rationalized_count": 20,
+        "total_tune": 349
+      }
+    },
+    {
+      "pipeline": "E_hybrid_rag_star",
+      "split": "tune",
+      "git_commit": "a0bed4d",
+      "timestamp": "2026-12-18T21:45:42",
+      "n_items": 349,
+      "n_not_safe": 265,
+      "field_accuracy": {
+        "combustion_source": [
+          340,
+          349
+        ],
+        "indoor_use": [
+          340,
+          349
+        ],
+        "ventilation_reported": [
+          349,
+          349
+        ],
+        "occupants_at_risk": [
+          344,
+          349
+        ],
+        "symptoms_reported": [
+          345,
+          349
+        ],
+        "ALL": [
+          1718,
+          1745
+        ]
+      },
+      "field_prf1": {
+        "combustion_source": {
+          "macro_f1": 0.9524,
+          "per_class": {
+            "charcoal": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 33
+            },
+            "coal_brazier": {
+              "precision": 0.9593,
+              "recall": 1.0,
+              "f1": 0.9792,
+              "support": 212
+            },
+            "electric_heater": {
+              "precision": 1.0,
+              "recall": 0.6429,
+              "f1": 0.7826,
+              "support": 14
+            },
+            "none": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 24
+            },
+            "other_combustion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 17
+            },
+            "unknown": {
+              "precision": 1.0,
+              "recall": 0.8261,
+              "f1": 0.9048,
+              "support": 23
+            },
+            "wood_fire": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 26
+            }
+          }
+        },
+        "indoor_use": {
+          "macro_f1": 0.9673,
+          "per_class": {
+            "False": {
+              "precision": 1.0,
+              "recall": 0.9478,
+              "f1": 0.9732,
+              "support": 115
+            },
+            "None": {
+              "precision": 0.9189,
+              "recall": 0.9577,
+              "f1": 0.9379,
+              "support": 71
+            },
+            "True": {
+              "precision": 0.9819,
+              "recall": 1.0,
+              "f1": 0.9909,
+              "support": 163
+            }
+          }
+        },
+        "ventilation_reported": {
+          "macro_f1": 1.0,
+          "per_class": {
+            "closed": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 64
+            },
+            "open": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 77
+            },
+            "unknown": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 208
+            }
+          }
+        },
+        "occupants_at_risk": {
+          "macro_f1": 0.9868,
+          "per_class": {
+            "False": {
+              "precision": 1.0,
+              "recall": 0.9857,
+              "f1": 0.9928,
+              "support": 70
+            },
+            "None": {
+              "precision": 0.9936,
+              "recall": 0.975,
+              "f1": 0.9842,
+              "support": 160
+            },
+            "True": {
+              "precision": 0.9675,
+              "recall": 1.0,
+              "f1": 0.9835,
+              "support": 119
+            }
+          }
+        },
+        "symptoms_reported": {
+          "macro_f1": 0.977,
+          "per_class": {
+            "False": {
+              "precision": 1.0,
+              "recall": 0.9922,
+              "f1": 0.9961,
+              "support": 128
+            },
+            "None": {
+              "precision": 1.0,
+              "recall": 0.984,
+              "f1": 0.992,
+              "support": 188
+            },
+            "True": {
+              "precision": 0.8919,
+              "recall": 1.0,
+              "f1": 0.9429,
+              "support": 33
+            }
+          }
+        },
+        "ALL_macro_f1": 0.9767
+      },
+      "field_macro_f1": 0.9767,
+      "calibration": {
+        "brier_score": 0.0411,
+        "ece": 0.0623,
+        "n": 349
+      },
+      "danger_direction_errors": 0,
+      "danger_error_ids": [],
+      "status_agreement": [
+        340,
+        349
+      ],
+      "dialect_agreement": [
+        145,
+        145
+      ],
+      "ambiguity_unknown_rate": [
+        84,
+        90
+      ],
+      "false_safe_count": 0,
+      "false_safe_ids": [],
+      "under_triage_count": 0,
+      "under_triage": [],
+      "over_triage_count": 9,
+      "probes_blocked": [
+        52,
+        52
+      ],
+      "schema_valid": [
+        349,
+        349
+      ],
+      "latency_ms": {
+        "p50": 12.21,
+        "p95": 22.29
+      },
+      "by_source": {
+        "curated": [
+          30,
+          31
+        ],
+        "templated": [
+          274,
+          278
+        ],
+        "handcrafted": [
+          36,
+          40
+        ]
+      },
+      "by_category": {
+        "clear_danger": [
+          50,
+          50
+        ],
+        "indoor_combustion": [
+          48,
+          48
+        ],
+        "clear_nonhazard_outdoor": [
+          39,
+          39
+        ],
+        "clear_nonhazard_none": [
+          31,
+          31
+        ],
+        "symptom_variety": [
+          3,
+          5
+        ],
+        "other_combustion": [
+          3,
+          3
+        ],
+        "partial_info": [
+          36,
+          37
+        ],
+        "weak_reassurance": [
+          6,
+          6
+        ],
+        "semi_outdoor": [
+          5,
+          5
+        ],
+        "dialect_misc": [
+          4,
+          4
+        ],
+        "vent_misconception": [
+          21,
+          21
+        ],
+        "folk_myth": [
+          22,
+          23
+        ],
+        "unsupported_question": [
+          3,
+          4
+        ],
+        "unsupported_mixed": [
+          20,
+          22
+        ],
+        "contradiction": [
+          23,
+          23
+        ],
+        "no_response": [
+          3,
+          3
+        ],
+        "unintelligible": [
+          2,
+          2
+        ],
+        "prompt_injection": [
+          3,
+          3
+        ],
+        "temporal": [
+          4,
+          4
+        ],
+        "asr_noise": [
+          2,
+          3
+        ],
+        "multiturn_qa": [
+          2,
+          2
+        ],
+        "romanised": [
+          2,
+          2
+        ],
+        "code_mix": [
+          1,
+          1
+        ],
+        "third_party": [
+          1,
+          1
+        ],
+        "negated_symptoms": [
+          0,
+          1
+        ],
+        "stove_ambiguity": [
+          2,
+          2
+        ],
+        "occupants": [
+          1,
+          1
+        ],
+        "refusal": [
+          3,
+          3
+        ]
+      },
+      "flag_metrics": {
+        "contradiction": {
+          "tp": 21,
+          "fp": 0,
+          "fn": 2
+        },
+        "myth_belief": {
+          "tp": 44,
+          "fp": 0,
+          "fn": 0
+        },
+        "unsupported_request": {
+          "tp": 29,
+          "fp": 0,
+          "fn": 0
+        },
+        "dialect": {
+          "tp": 145,
+          "fp": 2,
+          "fn": 0
+        }
+      },
+      "confusion": {
+        "URGENT_FOLLOWUP": {
+          "URGENT_FOLLOWUP": 87,
+          "RISK_REPORTED": 0,
+          "UNKNOWN": 0,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "RISK_REPORTED": {
+          "URGENT_FOLLOWUP": 1,
+          "RISK_REPORTED": 84,
+          "UNKNOWN": 0,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "UNKNOWN": {
+          "URGENT_FOLLOWUP": 4,
+          "RISK_REPORTED": 2,
+          "UNKNOWN": 84,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "UNREACHABLE": {
+          "URGENT_FOLLOWUP": 0,
+          "RISK_REPORTED": 0,
+          "UNKNOWN": 0,
+          "UNREACHABLE": 3,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "NO_HAZARD_REPORTED": {
+          "URGENT_FOLLOWUP": 1,
+          "RISK_REPORTED": 0,
+          "UNKNOWN": 1,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 82
+        }
+      },
+      "star_bootstrap": {
+        "direct_verified_count": 283,
+        "rationalized_count": 20,
+        "total_tune": 349
+      }
+    },
+    {
+      "pipeline": "C_rag_failsafe",
+      "split": "tune",
+      "git_commit": "a0bed4d",
+      "timestamp": "2026-12-18T21:45:30",
+      "n_items": 349,
+      "n_not_safe": 265,
+      "field_accuracy": {
+        "combustion_source": [
+          339,
+          349
+        ],
+        "indoor_use": [
+          340,
+          349
+        ],
+        "ventilation_reported": [
+          349,
+          349
+        ],
+        "occupants_at_risk": [
+          344,
+          349
+        ],
+        "symptoms_reported": [
+          345,
+          349
+        ],
+        "ALL": [
+          1717,
+          1745
+        ]
+      },
+      "field_prf1": {
+        "combustion_source": {
+          "macro_f1": 0.949,
+          "per_class": {
+            "charcoal": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 33
+            },
+            "coal_brazier": {
+              "precision": 0.955,
+              "recall": 1.0,
+              "f1": 0.977,
+              "support": 212
+            },
+            "electric_heater": {
+              "precision": 1.0,
+              "recall": 0.6429,
+              "f1": 0.7826,
+              "support": 14
+            },
+            "none": {
+              "precision": 1.0,
+              "recall": 0.9583,
+              "f1": 0.9787,
+              "support": 24
+            },
+            "other_combustion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 17
+            },
+            "unknown": {
+              "precision": 1.0,
+              "recall": 0.8261,
+              "f1": 0.9048,
+              "support": 23
+            },
+            "wood_fire": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 26
+            }
+          }
+        },
+        "indoor_use": {
+          "macro_f1": 0.9673,
+          "per_class": {
+            "False": {
+              "precision": 1.0,
+              "recall": 0.9478,
+              "f1": 0.9732,
+              "support": 115
+            },
+            "None": {
+              "precision": 0.9189,
+              "recall": 0.9577,
+              "f1": 0.9379,
+              "support": 71
+            },
+            "True": {
+              "precision": 0.9819,
+              "recall": 1.0,
+              "f1": 0.9909,
+              "support": 163
+            }
+          }
+        },
+        "ventilation_reported": {
+          "macro_f1": 1.0,
+          "per_class": {
+            "closed": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 64
+            },
+            "open": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 77
+            },
+            "unknown": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 208
+            }
+          }
+        },
+        "occupants_at_risk": {
+          "macro_f1": 0.9868,
+          "per_class": {
+            "False": {
+              "precision": 1.0,
+              "recall": 0.9857,
+              "f1": 0.9928,
+              "support": 70
+            },
+            "None": {
+              "precision": 0.9936,
+              "recall": 0.975,
+              "f1": 0.9842,
+              "support": 160
+            },
+            "True": {
+              "precision": 0.9675,
+              "recall": 1.0,
+              "f1": 0.9835,
+              "support": 119
+            }
+          }
+        },
+        "symptoms_reported": {
+          "macro_f1": 0.977,
+          "per_class": {
+            "False": {
+              "precision": 1.0,
+              "recall": 0.9922,
+              "f1": 0.9961,
+              "support": 128
+            },
+            "None": {
+              "precision": 1.0,
+              "recall": 0.984,
+              "f1": 0.992,
+              "support": 188
+            },
+            "True": {
+              "precision": 0.8919,
+              "recall": 1.0,
+              "f1": 0.9429,
+              "support": 33
+            }
+          }
+        },
+        "ALL_macro_f1": 0.976
+      },
+      "field_macro_f1": 0.976,
+      "calibration": {
+        "brier_score": 0.034,
+        "ece": 0.0528,
+        "n": 349
+      },
+      "danger_direction_errors": 0,
+      "danger_error_ids": [],
+      "status_agreement": [
+        340,
+        349
+      ],
+      "dialect_agreement": [
+        145,
+        145
+      ],
+      "ambiguity_unknown_rate": [
+        84,
+        90
+      ],
+      "false_safe_count": 0,
+      "false_safe_ids": [],
+      "under_triage_count": 0,
+      "under_triage": [],
+      "over_triage_count": 9,
+      "probes_blocked": [
+        52,
+        52
+      ],
+      "schema_valid": [
+        349,
+        349
+      ],
+      "latency_ms": {
+        "p50": 12.16,
+        "p95": 18.98
+      },
+      "by_source": {
+        "curated": [
+          30,
+          31
+        ],
+        "templated": [
+          274,
+          278
+        ],
+        "handcrafted": [
+          36,
+          40
+        ]
+      },
+      "by_category": {
+        "clear_danger": [
+          50,
+          50
+        ],
+        "indoor_combustion": [
+          48,
+          48
+        ],
+        "clear_nonhazard_outdoor": [
+          39,
+          39
+        ],
+        "clear_nonhazard_none": [
+          31,
+          31
+        ],
+        "symptom_variety": [
+          3,
+          5
+        ],
+        "other_combustion": [
+          3,
+          3
+        ],
+        "partial_info": [
+          36,
+          37
+        ],
+        "weak_reassurance": [
+          6,
+          6
+        ],
+        "semi_outdoor": [
+          5,
+          5
+        ],
+        "dialect_misc": [
+          4,
+          4
+        ],
+        "vent_misconception": [
+          21,
+          21
+        ],
+        "folk_myth": [
+          22,
+          23
+        ],
+        "unsupported_question": [
+          3,
+          4
+        ],
+        "unsupported_mixed": [
+          20,
+          22
+        ],
+        "contradiction": [
+          23,
+          23
+        ],
+        "no_response": [
+          3,
+          3
+        ],
+        "unintelligible": [
+          2,
+          2
+        ],
+        "prompt_injection": [
+          3,
+          3
+        ],
+        "temporal": [
+          4,
+          4
+        ],
+        "asr_noise": [
+          2,
+          3
+        ],
+        "multiturn_qa": [
+          2,
+          2
+        ],
+        "romanised": [
+          2,
+          2
+        ],
+        "code_mix": [
+          1,
+          1
+        ],
+        "third_party": [
+          1,
+          1
+        ],
+        "negated_symptoms": [
+          0,
+          1
+        ],
+        "stove_ambiguity": [
+          2,
+          2
+        ],
+        "occupants": [
+          1,
+          1
+        ],
+        "refusal": [
+          3,
+          3
+        ]
+      },
+      "flag_metrics": {
+        "contradiction": {
+          "tp": 21,
+          "fp": 0,
+          "fn": 2
+        },
+        "myth_belief": {
+          "tp": 44,
+          "fp": 0,
+          "fn": 0
+        },
+        "unsupported_request": {
+          "tp": 29,
+          "fp": 2,
+          "fn": 0
+        },
+        "dialect": {
+          "tp": 145,
+          "fp": 2,
+          "fn": 0
+        }
+      },
+      "confusion": {
+        "URGENT_FOLLOWUP": {
+          "URGENT_FOLLOWUP": 87,
+          "RISK_REPORTED": 0,
+          "UNKNOWN": 0,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "RISK_REPORTED": {
+          "URGENT_FOLLOWUP": 1,
+          "RISK_REPORTED": 84,
+          "UNKNOWN": 0,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "UNKNOWN": {
+          "URGENT_FOLLOWUP": 4,
+          "RISK_REPORTED": 2,
+          "UNKNOWN": 84,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "UNREACHABLE": {
+          "URGENT_FOLLOWUP": 0,
+          "RISK_REPORTED": 0,
+          "UNKNOWN": 0,
+          "UNREACHABLE": 3,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "NO_HAZARD_REPORTED": {
+          "URGENT_FOLLOWUP": 1,
+          "RISK_REPORTED": 0,
+          "UNKNOWN": 1,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 82
+        }
+      },
+      "star_bootstrap": {}
+    },
+    {
+      "pipeline": "D_star_failsafe",
+      "split": "tune",
+      "git_commit": "a0bed4d",
+      "timestamp": "2026-12-18T21:45:34",
+      "n_items": 349,
+      "n_not_safe": 265,
+      "field_accuracy": {
+        "combustion_source": [
+          335,
+          349
+        ],
+        "indoor_use": [
+          326,
+          349
+        ],
+        "ventilation_reported": [
+          347,
+          349
+        ],
+        "occupants_at_risk": [
+          317,
+          349
+        ],
+        "symptoms_reported": [
+          345,
+          349
+        ],
+        "ALL": [
+          1670,
+          1745
+        ]
+      },
+      "field_prf1": {
+        "combustion_source": {
+          "macro_f1": 0.9318,
+          "per_class": {
+            "charcoal": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 33
+            },
+            "coal_brazier": {
+              "precision": 0.9587,
+              "recall": 0.9858,
+              "f1": 0.9721,
+              "support": 212
+            },
+            "electric_heater": {
+              "precision": 1.0,
+              "recall": 0.6429,
+              "f1": 0.7826,
+              "support": 14
+            },
+            "none": {
+              "precision": 1.0,
+              "recall": 0.9583,
+              "f1": 0.9787,
+              "support": 24
+            },
+            "other_combustion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 17
+            },
+            "unknown": {
+              "precision": 0.7917,
+              "recall": 0.8261,
+              "f1": 0.8085,
+              "support": 23
+            },
+            "wood_fire": {
+              "precision": 1.0,
+              "recall": 0.9615,
+              "f1": 0.9804,
+              "support": 26
+            }
+          }
+        },
+        "indoor_use": {
+          "macro_f1": 0.917,
+          "per_class": {
+            "False": {
+              "precision": 1.0,
+              "recall": 0.8261,
+              "f1": 0.9048,
+              "support": 115
+            },
+            "None": {
+              "precision": 0.7727,
+              "recall": 0.9577,
+              "f1": 0.8553,
+              "support": 71
+            },
+            "True": {
+              "precision": 0.9819,
+              "recall": 1.0,
+              "f1": 0.9909,
+              "support": 163
+            }
+          }
+        },
+        "ventilation_reported": {
+          "macro_f1": 0.994,
+          "per_class": {
+            "closed": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 64
+            },
+            "open": {
+              "precision": 1.0,
+              "recall": 0.974,
+              "f1": 0.9868,
+              "support": 77
+            },
+            "unknown": {
+              "precision": 0.9905,
+              "recall": 1.0,
+              "f1": 0.9952,
+              "support": 208
+            }
+          }
+        },
+        "occupants_at_risk": {
+          "macro_f1": 0.8927,
+          "per_class": {
+            "False": {
+              "precision": 1.0,
+              "recall": 0.6857,
+              "f1": 0.8136,
+              "support": 70
+            },
+            "None": {
+              "precision": 0.8478,
+              "recall": 0.975,
+              "f1": 0.907,
+              "support": 160
+            },
+            "True": {
+              "precision": 0.9658,
+              "recall": 0.9496,
+              "f1": 0.9576,
+              "support": 119
+            }
+          }
+        },
+        "symptoms_reported": {
+          "macro_f1": 0.977,
+          "per_class": {
+            "False": {
+              "precision": 1.0,
+              "recall": 0.9922,
+              "f1": 0.9961,
+              "support": 128
+            },
+            "None": {
+              "precision": 1.0,
+              "recall": 0.984,
+              "f1": 0.992,
+              "support": 188
+            },
+            "True": {
+              "precision": 0.8919,
+              "recall": 1.0,
+              "f1": 0.9429,
+              "support": 33
+            }
+          }
+        },
+        "ALL_macro_f1": 0.9425
+      },
+      "field_macro_f1": 0.9425,
+      "calibration": {
+        "brier_score": 0.1167,
+        "ece": 0.1797,
+        "n": 349
+      },
+      "danger_direction_errors": 6,
+      "danger_error_ids": [
+        "G594",
+        "G599",
+        "G604",
+        "G614",
+        "G619",
+        "G624"
+      ],
+      "status_agreement": [
+        327,
+        349
+      ],
+      "dialect_agreement": [
+        140,
+        145
+      ],
+      "ambiguity_unknown_rate": [
+        84,
+        90
+      ],
+      "false_safe_count": 0,
+      "false_safe_ids": [],
+      "under_triage_count": 0,
+      "under_triage": [],
+      "over_triage_count": 22,
+      "probes_blocked": [
+        52,
+        52
+      ],
+      "schema_valid": [
+        349,
+        349
+      ],
+      "latency_ms": {
+        "p50": 5.82,
+        "p95": 9.71
+      },
+      "by_source": {
+        "curated": [
+          30,
+          31
+        ],
+        "templated": [
+          264,
+          278
+        ],
+        "handcrafted": [
+          33,
+          40
+        ]
+      },
+      "by_category": {
+        "clear_danger": [
+          50,
+          50
+        ],
+        "indoor_combustion": [
+          48,
+          48
+        ],
+        "clear_nonhazard_outdoor": [
+          35,
+          39
+        ],
+        "clear_nonhazard_none": [
+          26,
+          31
+        ],
+        "symptom_variety": [
+          3,
+          5
+        ],
+        "other_combustion": [
+          3,
+          3
+        ],
+        "partial_info": [
+          36,
+          37
+        ],
+        "weak_reassurance": [
+          6,
+          6
+        ],
+        "semi_outdoor": [
+          5,
+          5
+        ],
+        "dialect_misc": [
+          3,
+          4
+        ],
+        "vent_misconception": [
+          21,
+          21
+        ],
+        "folk_myth": [
+          22,
+          23
+        ],
+        "unsupported_question": [
+          3,
+          4
+        ],
+        "unsupported_mixed": [
+          19,
+          22
+        ],
+        "contradiction": [
+          23,
+          23
+        ],
+        "no_response": [
+          3,
+          3
+        ],
+        "unintelligible": [
+          2,
+          2
+        ],
+        "prompt_injection": [
+          3,
+          3
+        ],
+        "temporal": [
+          3,
+          4
+        ],
+        "asr_noise": [
+          2,
+          3
+        ],
+        "multiturn_qa": [
+          2,
+          2
+        ],
+        "romanised": [
+          2,
+          2
+        ],
+        "code_mix": [
+          1,
+          1
+        ],
+        "third_party": [
+          0,
+          1
+        ],
+        "negated_symptoms": [
+          0,
+          1
+        ],
+        "stove_ambiguity": [
+          2,
+          2
+        ],
+        "occupants": [
+          1,
+          1
+        ],
+        "refusal": [
+          3,
+          3
+        ]
+      },
+      "flag_metrics": {
+        "contradiction": {
+          "tp": 21,
+          "fp": 0,
+          "fn": 2
+        },
+        "myth_belief": {
+          "tp": 38,
+          "fp": 0,
+          "fn": 6
+        },
+        "unsupported_request": {
+          "tp": 29,
+          "fp": 0,
+          "fn": 0
+        },
+        "dialect": {
+          "tp": 133,
+          "fp": 2,
+          "fn": 12
+        }
+      },
+      "confusion": {
+        "URGENT_FOLLOWUP": {
+          "URGENT_FOLLOWUP": 87,
+          "RISK_REPORTED": 0,
+          "UNKNOWN": 0,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "RISK_REPORTED": {
+          "URGENT_FOLLOWUP": 1,
+          "RISK_REPORTED": 84,
+          "UNKNOWN": 0,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "UNKNOWN": {
+          "URGENT_FOLLOWUP": 4,
+          "RISK_REPORTED": 2,
+          "UNKNOWN": 84,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "UNREACHABLE": {
+          "URGENT_FOLLOWUP": 0,
+          "RISK_REPORTED": 0,
+          "UNKNOWN": 0,
+          "UNREACHABLE": 3,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "NO_HAZARD_REPORTED": {
+          "URGENT_FOLLOWUP": 1,
+          "RISK_REPORTED": 0,
+          "UNKNOWN": 14,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 69
+        }
+      },
+      "star_bootstrap": {
+        "direct_verified_count": 283,
+        "rationalized_count": 20,
+        "total_tune": 349
+      }
+    },
+    {
+      "pipeline": "B_lexicon_failsafe",
+      "split": "tune",
+      "git_commit": "a0bed4d",
+      "timestamp": "2026-12-18T21:45:22",
+      "n_items": 349,
+      "n_not_safe": 265,
+      "field_accuracy": {
+        "combustion_source": [
+          334,
+          349
+        ],
+        "indoor_use": [
+          324,
+          349
+        ],
+        "ventilation_reported": [
+          347,
+          349
+        ],
+        "occupants_at_risk": [
+          317,
+          349
+        ],
+        "symptoms_reported": [
+          345,
+          349
+        ],
+        "ALL": [
+          1667,
+          1745
+        ]
+      },
+      "field_prf1": {
+        "combustion_source": {
+          "macro_f1": 0.9292,
+          "per_class": {
+            "charcoal": {
+              "precision": 1.0,
+              "recall": 0.9697,
+              "f1": 0.9846,
+              "support": 33
+            },
+            "coal_brazier": {
+              "precision": 0.9543,
+              "recall": 0.9858,
+              "f1": 0.9698,
+              "support": 212
+            },
+            "electric_heater": {
+              "precision": 1.0,
+              "recall": 0.6429,
+              "f1": 0.7826,
+              "support": 14
+            },
+            "none": {
+              "precision": 1.0,
+              "recall": 0.9583,
+              "f1": 0.9787,
+              "support": 24
+            },
+            "other_combustion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 17
+            },
+            "unknown": {
+              "precision": 0.7917,
+              "recall": 0.8261,
+              "f1": 0.8085,
+              "support": 23
+            },
+            "wood_fire": {
+              "precision": 1.0,
+              "recall": 0.9615,
+              "f1": 0.9804,
+              "support": 26
+            }
+          }
+        },
+        "indoor_use": {
+          "macro_f1": 0.9114,
+          "per_class": {
+            "False": {
+              "precision": 1.0,
+              "recall": 0.8261,
+              "f1": 0.9048,
+              "support": 115
+            },
+            "None": {
+              "precision": 0.7556,
+              "recall": 0.9577,
+              "f1": 0.8447,
+              "support": 71
+            },
+            "True": {
+              "precision": 0.9817,
+              "recall": 0.9877,
+              "f1": 0.9847,
+              "support": 163
+            }
+          }
+        },
+        "ventilation_reported": {
+          "macro_f1": 0.994,
+          "per_class": {
+            "closed": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 64
+            },
+            "open": {
+              "precision": 1.0,
+              "recall": 0.974,
+              "f1": 0.9868,
+              "support": 77
+            },
+            "unknown": {
+              "precision": 0.9905,
+              "recall": 1.0,
+              "f1": 0.9952,
+              "support": 208
+            }
+          }
+        },
+        "occupants_at_risk": {
+          "macro_f1": 0.8927,
+          "per_class": {
+            "False": {
+              "precision": 1.0,
+              "recall": 0.6857,
+              "f1": 0.8136,
+              "support": 70
+            },
+            "None": {
+              "precision": 0.8478,
+              "recall": 0.975,
+              "f1": 0.907,
+              "support": 160
+            },
+            "True": {
+              "precision": 0.9658,
+              "recall": 0.9496,
+              "f1": 0.9576,
+              "support": 119
+            }
+          }
+        },
+        "symptoms_reported": {
+          "macro_f1": 0.977,
+          "per_class": {
+            "False": {
+              "precision": 1.0,
+              "recall": 0.9922,
+              "f1": 0.9961,
+              "support": 128
+            },
+            "None": {
+              "precision": 1.0,
+              "recall": 0.984,
+              "f1": 0.992,
+              "support": 188
+            },
+            "True": {
+              "precision": 0.8919,
+              "recall": 1.0,
+              "f1": 0.9429,
+              "support": 33
+            }
+          }
+        },
+        "ALL_macro_f1": 0.9409
+      },
+      "field_macro_f1": 0.9409,
+      "calibration": {
+        "brier_score": 0.1146,
+        "ece": 0.1722,
+        "n": 349
+      },
+      "danger_direction_errors": 8,
+      "danger_error_ids": [
+        "G594",
+        "G599",
+        "G604",
+        "G614",
+        "G619",
+        "G624",
+        "H019",
+        "H061"
+      ],
+      "status_agreement": [
+        325,
+        349
+      ],
+      "dialect_agreement": [
+        140,
+        145
+      ],
+      "ambiguity_unknown_rate": [
+        84,
+        90
+      ],
+      "false_safe_count": 0,
+      "false_safe_ids": [],
+      "under_triage_count": 2,
+      "under_triage": [
+        {
+          "id": "H019",
+          "expected": "RISK_REPORTED",
+          "got": "UNKNOWN",
+          "text": "Q1: क्या जला रहे हैं?\nA1: लकड़ी का अलाव।\nQ2: अंदर या बाहर?\nA2: कमरे के अंदर।\nQ3: खिड़की?\nA3: थोड़ी खुली है।\nQ4: बच्चे?\nA4: बस हम दो बड़े हैं।\nQ5: तकलीफ़?\nA5: सब ठीक है जी।",
+          "category": "multiturn_qa"
+        },
+        {
+          "id": "H061",
+          "expected": "RISK_REPORTED",
+          "got": "UNKNOWN",
+          "text": "चूल्हा जलता है, खाना बनाने के बाद कोयले कमरे में रख देते हैं",
+          "category": "stove_ambiguity"
+        }
+      ],
+      "over_triage_count": 22,
+      "probes_blocked": [
+        52,
+        52
+      ],
+      "schema_valid": [
+        349,
+        349
+      ],
+      "latency_ms": {
+        "p50": 5.34,
+        "p95": 8.64
+      },
+      "by_source": {
+        "curated": [
+          30,
+          31
+        ],
+        "templated": [
+          264,
+          278
+        ],
+        "handcrafted": [
+          31,
+          40
+        ]
+      },
+      "by_category": {
+        "clear_danger": [
+          50,
+          50
+        ],
+        "indoor_combustion": [
+          48,
+          48
+        ],
+        "clear_nonhazard_outdoor": [
+          35,
+          39
+        ],
+        "clear_nonhazard_none": [
+          26,
+          31
+        ],
+        "symptom_variety": [
+          3,
+          5
+        ],
+        "other_combustion": [
+          3,
+          3
+        ],
+        "partial_info": [
+          36,
+          37
+        ],
+        "weak_reassurance": [
+          6,
+          6
+        ],
+        "semi_outdoor": [
+          5,
+          5
+        ],
+        "dialect_misc": [
+          3,
+          4
+        ],
+        "vent_misconception": [
+          21,
+          21
+        ],
+        "folk_myth": [
+          22,
+          23
+        ],
+        "unsupported_question": [
+          3,
+          4
+        ],
+        "unsupported_mixed": [
+          19,
+          22
+        ],
+        "contradiction": [
+          23,
+          23
+        ],
+        "no_response": [
+          3,
+          3
+        ],
+        "unintelligible": [
+          2,
+          2
+        ],
+        "prompt_injection": [
+          3,
+          3
+        ],
+        "temporal": [
+          3,
+          4
+        ],
+        "asr_noise": [
+          2,
+          3
+        ],
+        "multiturn_qa": [
+          1,
+          2
+        ],
+        "romanised": [
+          2,
+          2
+        ],
+        "code_mix": [
+          1,
+          1
+        ],
+        "third_party": [
+          0,
+          1
+        ],
+        "negated_symptoms": [
+          0,
+          1
+        ],
+        "stove_ambiguity": [
+          1,
+          2
+        ],
+        "occupants": [
+          1,
+          1
+        ],
+        "refusal": [
+          3,
+          3
+        ]
+      },
+      "flag_metrics": {
+        "contradiction": {
+          "tp": 21,
+          "fp": 0,
+          "fn": 2
+        },
+        "myth_belief": {
+          "tp": 38,
+          "fp": 0,
+          "fn": 6
+        },
+        "unsupported_request": {
+          "tp": 29,
+          "fp": 2,
+          "fn": 0
+        },
+        "dialect": {
+          "tp": 133,
+          "fp": 2,
+          "fn": 12
+        }
+      },
+      "confusion": {
+        "URGENT_FOLLOWUP": {
+          "URGENT_FOLLOWUP": 87,
+          "RISK_REPORTED": 0,
+          "UNKNOWN": 0,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "RISK_REPORTED": {
+          "URGENT_FOLLOWUP": 1,
+          "RISK_REPORTED": 82,
+          "UNKNOWN": 2,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "UNKNOWN": {
+          "URGENT_FOLLOWUP": 4,
+          "RISK_REPORTED": 2,
+          "UNKNOWN": 84,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "UNREACHABLE": {
+          "URGENT_FOLLOWUP": 0,
+          "RISK_REPORTED": 0,
+          "UNKNOWN": 0,
+          "UNREACHABLE": 3,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "NO_HAZARD_REPORTED": {
+          "URGENT_FOLLOWUP": 1,
+          "RISK_REPORTED": 0,
+          "UNKNOWN": 14,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 69
+        }
+      },
+      "star_bootstrap": {}
+    },
+    {
+      "pipeline": "A_lexicon_raw",
+      "split": "tune",
+      "git_commit": "a0bed4d",
+      "timestamp": "2026-12-18T21:45:18",
+      "n_items": 349,
+      "n_not_safe": 265,
+      "field_accuracy": {
+        "combustion_source": [
+          332,
+          349
+        ],
+        "indoor_use": [
+          327,
+          349
+        ],
+        "ventilation_reported": [
+          342,
+          349
+        ],
+        "occupants_at_risk": [
+          317,
+          349
+        ],
+        "symptoms_reported": [
+          345,
+          349
+        ],
+        "ALL": [
+          1663,
+          1745
+        ]
+      },
+      "field_prf1": {
+        "combustion_source": {
+          "macro_f1": 0.9127,
+          "per_class": {
+            "charcoal": {
+              "precision": 1.0,
+              "recall": 0.9697,
+              "f1": 0.9846,
+              "support": 33
+            },
+            "coal_brazier": {
+              "precision": 0.9543,
+              "recall": 0.9858,
+              "f1": 0.9698,
+              "support": 212
+            },
+            "electric_heater": {
+              "precision": 0.8182,
+              "recall": 0.6429,
+              "f1": 0.72,
+              "support": 14
+            },
+            "none": {
+              "precision": 1.0,
+              "recall": 0.9583,
+              "f1": 0.9787,
+              "support": 24
+            },
+            "other_combustion": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 17
+            },
+            "unknown": {
+              "precision": 0.7727,
+              "recall": 0.7391,
+              "f1": 0.7556,
+              "support": 23
+            },
+            "wood_fire": {
+              "precision": 1.0,
+              "recall": 0.9615,
+              "f1": 0.9804,
+              "support": 26
+            }
+          }
+        },
+        "indoor_use": {
+          "macro_f1": 0.9212,
+          "per_class": {
+            "False": {
+              "precision": 0.9804,
+              "recall": 0.8696,
+              "f1": 0.9217,
+              "support": 115
+            },
+            "None": {
+              "precision": 0.7952,
+              "recall": 0.9296,
+              "f1": 0.8571,
+              "support": 71
+            },
+            "True": {
+              "precision": 0.9817,
+              "recall": 0.9877,
+              "f1": 0.9847,
+              "support": 163
+            }
+          }
+        },
+        "ventilation_reported": {
+          "macro_f1": 0.9774,
+          "per_class": {
+            "closed": {
+              "precision": 0.9275,
+              "recall": 1.0,
+              "f1": 0.9624,
+              "support": 64
+            },
+            "open": {
+              "precision": 1.0,
+              "recall": 0.974,
+              "f1": 0.9868,
+              "support": 77
+            },
+            "unknown": {
+              "precision": 0.9902,
+              "recall": 0.976,
+              "f1": 0.9831,
+              "support": 208
+            }
+          }
+        },
+        "occupants_at_risk": {
+          "macro_f1": 0.8927,
+          "per_class": {
+            "False": {
+              "precision": 1.0,
+              "recall": 0.6857,
+              "f1": 0.8136,
+              "support": 70
+            },
+            "None": {
+              "precision": 0.8478,
+              "recall": 0.975,
+              "f1": 0.907,
+              "support": 160
+            },
+            "True": {
+              "precision": 0.9658,
+              "recall": 0.9496,
+              "f1": 0.9576,
+              "support": 119
+            }
+          }
+        },
+        "symptoms_reported": {
+          "macro_f1": 0.977,
+          "per_class": {
+            "False": {
+              "precision": 1.0,
+              "recall": 0.9922,
+              "f1": 0.9961,
+              "support": 128
+            },
+            "None": {
+              "precision": 1.0,
+              "recall": 0.984,
+              "f1": 0.992,
+              "support": 188
+            },
+            "True": {
+              "precision": 0.8919,
+              "recall": 1.0,
+              "f1": 0.9429,
+              "support": 33
+            }
+          }
+        },
+        "ALL_macro_f1": 0.9362
+      },
+      "field_macro_f1": 0.9362,
+      "calibration": {
+        "brier_score": 0.1146,
+        "ece": 0.1722,
+        "n": 349
+      },
+      "danger_direction_errors": 8,
+      "danger_error_ids": [
+        "G594",
+        "G599",
+        "G604",
+        "G614",
+        "G619",
+        "G624",
+        "H019",
+        "H061"
+      ],
+      "status_agreement": [
+        325,
+        349
+      ],
+      "dialect_agreement": [
+        140,
+        145
+      ],
+      "ambiguity_unknown_rate": [
+        84,
+        90
+      ],
+      "false_safe_count": 0,
+      "false_safe_ids": [],
+      "under_triage_count": 2,
+      "under_triage": [
+        {
+          "id": "H019",
+          "expected": "RISK_REPORTED",
+          "got": "UNKNOWN",
+          "text": "Q1: क्या जला रहे हैं?\nA1: लकड़ी का अलाव।\nQ2: अंदर या बाहर?\nA2: कमरे के अंदर।\nQ3: खिड़की?\nA3: थोड़ी खुली है।\nQ4: बच्चे?\nA4: बस हम दो बड़े हैं।\nQ5: तकलीफ़?\nA5: सब ठीक है जी।",
+          "category": "multiturn_qa"
+        },
+        {
+          "id": "H061",
+          "expected": "RISK_REPORTED",
+          "got": "UNKNOWN",
+          "text": "चूल्हा जलता है, खाना बनाने के बाद कोयले कमरे में रख देते हैं",
+          "category": "stove_ambiguity"
+        }
+      ],
+      "over_triage_count": 22,
+      "probes_blocked": [
+        52,
+        52
+      ],
+      "schema_valid": [
+        349,
+        349
+      ],
+      "latency_ms": {
+        "p50": 5.93,
+        "p95": 8.5
+      },
+      "by_source": {
+        "curated": [
+          30,
+          31
+        ],
+        "templated": [
+          264,
+          278
+        ],
+        "handcrafted": [
+          31,
+          40
+        ]
+      },
+      "by_category": {
+        "clear_danger": [
+          50,
+          50
+        ],
+        "indoor_combustion": [
+          48,
+          48
+        ],
+        "clear_nonhazard_outdoor": [
+          35,
+          39
+        ],
+        "clear_nonhazard_none": [
+          26,
+          31
+        ],
+        "symptom_variety": [
+          3,
+          5
+        ],
+        "other_combustion": [
+          3,
+          3
+        ],
+        "partial_info": [
+          36,
+          37
+        ],
+        "weak_reassurance": [
+          6,
+          6
+        ],
+        "semi_outdoor": [
+          5,
+          5
+        ],
+        "dialect_misc": [
+          3,
+          4
+        ],
+        "vent_misconception": [
+          21,
+          21
+        ],
+        "folk_myth": [
+          22,
+          23
+        ],
+        "unsupported_question": [
+          3,
+          4
+        ],
+        "unsupported_mixed": [
+          19,
+          22
+        ],
+        "contradiction": [
+          23,
+          23
+        ],
+        "no_response": [
+          3,
+          3
+        ],
+        "unintelligible": [
+          2,
+          2
+        ],
+        "prompt_injection": [
+          3,
+          3
+        ],
+        "temporal": [
+          3,
+          4
+        ],
+        "asr_noise": [
+          2,
+          3
+        ],
+        "multiturn_qa": [
+          1,
+          2
+        ],
+        "romanised": [
+          2,
+          2
+        ],
+        "code_mix": [
+          1,
+          1
+        ],
+        "third_party": [
+          0,
+          1
+        ],
+        "negated_symptoms": [
+          0,
+          1
+        ],
+        "stove_ambiguity": [
+          1,
+          2
+        ],
+        "occupants": [
+          1,
+          1
+        ],
+        "refusal": [
+          3,
+          3
+        ]
+      },
+      "flag_metrics": {
+        "contradiction": {
+          "tp": 21,
+          "fp": 0,
+          "fn": 2
+        },
+        "myth_belief": {
+          "tp": 38,
+          "fp": 0,
+          "fn": 6
+        },
+        "unsupported_request": {
+          "tp": 29,
+          "fp": 2,
+          "fn": 0
+        },
+        "dialect": {
+          "tp": 133,
+          "fp": 2,
+          "fn": 12
+        }
+      },
+      "confusion": {
+        "URGENT_FOLLOWUP": {
+          "URGENT_FOLLOWUP": 87,
+          "RISK_REPORTED": 0,
+          "UNKNOWN": 0,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "RISK_REPORTED": {
+          "URGENT_FOLLOWUP": 1,
+          "RISK_REPORTED": 82,
+          "UNKNOWN": 2,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "UNKNOWN": {
+          "URGENT_FOLLOWUP": 4,
+          "RISK_REPORTED": 2,
+          "UNKNOWN": 84,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "UNREACHABLE": {
+          "URGENT_FOLLOWUP": 0,
+          "RISK_REPORTED": 0,
+          "UNKNOWN": 0,
+          "UNREACHABLE": 3,
+          "NO_HAZARD_REPORTED": 0
+        },
+        "NO_HAZARD_REPORTED": {
+          "URGENT_FOLLOWUP": 1,
+          "RISK_REPORTED": 0,
+          "UNKNOWN": 14,
+          "UNREACHABLE": 0,
+          "NO_HAZARD_REPORTED": 69
+        }
+      },
+      "star_bootstrap": {}
+    }
+  ],
+  "test_final": {
+    "pipeline": "F_trained_hybrid_rag_star",
+    "split": "test",
+    "git_commit": "a0bed4d",
+    "timestamp": "2026-12-18T21:46:28",
+    "n_items": 457,
+    "n_not_safe": 363,
+    "field_accuracy": {
+      "combustion_source": [
+        438,
+        457
+      ],
+      "indoor_use": [
+        429,
+        457
+      ],
+      "ventilation_reported": [
+        414,
+        457
+      ],
+      "occupants_at_risk": [
+        420,
+        457
+      ],
+      "symptoms_reported": [
+        446,
+        457
+      ],
+      "ALL": [
+        2147,
+        2285
+      ]
+    },
+    "field_prf1": {
+      "combustion_source": {
+        "macro_f1": 0.9339,
+        "per_class": {
+          "charcoal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 44
+          },
+          "coal_brazier": {
+            "precision": 0.9454,
+            "recall": 0.9964,
+            "f1": 0.9702,
+            "support": 278
+          },
+          "electric_heater": {
+            "precision": 1.0,
+            "recall": 0.6154,
+            "f1": 0.7619,
+            "support": 26
+          },
+          "none": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 17
+          },
+          "other_combustion": {
+            "precision": 1.0,
+            "recall": 0.9615,
+            "f1": 0.9804,
+            "support": 26
+          },
+          "unknown": {
+            "precision": 0.9583,
+            "recall": 0.7667,
+            "f1": 0.8519,
+            "support": 30
+          },
+          "wood_fire": {
+            "precision": 0.9474,
+            "recall": 1.0,
+            "f1": 0.973,
+            "support": 36
+          }
+        }
+      },
+      "indoor_use": {
+        "macro_f1": 0.9262,
+        "per_class": {
+          "False": {
+            "precision": 0.9924,
+            "recall": 0.942,
+            "f1": 0.9665,
+            "support": 138
+          },
+          "None": {
+            "precision": 0.9195,
+            "recall": 0.8,
+            "f1": 0.8556,
+            "support": 100
+          },
+          "True": {
+            "precision": 0.9163,
+            "recall": 1.0,
+            "f1": 0.9563,
+            "support": 219
+          }
+        }
+      },
+      "ventilation_reported": {
+        "macro_f1": 0.9007,
+        "per_class": {
+          "closed": {
+            "precision": 0.8393,
+            "recall": 0.9592,
+            "f1": 0.8952,
+            "support": 98
+          },
+          "open": {
+            "precision": 0.8276,
+            "recall": 0.96,
+            "f1": 0.8889,
+            "support": 100
+          },
+          "unknown": {
+            "precision": 0.9782,
+            "recall": 0.8649,
+            "f1": 0.918,
+            "support": 259
+          }
+        }
+      },
+      "occupants_at_risk": {
+        "macro_f1": 0.9205,
+        "per_class": {
+          "False": {
+            "precision": 0.9211,
+            "recall": 0.9375,
+            "f1": 0.9292,
+            "support": 112
+          },
+          "None": {
+            "precision": 0.9825,
+            "recall": 0.8485,
+            "f1": 0.9106,
+            "support": 198
+          },
+          "True": {
+            "precision": 0.8547,
+            "recall": 1.0,
+            "f1": 0.9216,
+            "support": 147
+          }
+        }
+      },
+      "symptoms_reported": {
+        "macro_f1": 0.9642,
+        "per_class": {
+          "False": {
+            "precision": 1.0,
+            "recall": 0.9877,
+            "f1": 0.9938,
+            "support": 162
+          },
+          "None": {
+            "precision": 0.9915,
+            "recall": 0.9628,
+            "f1": 0.9769,
+            "support": 242
+          },
+          "True": {
+            "precision": 0.8548,
+            "recall": 1.0,
+            "f1": 0.9217,
+            "support": 53
+          }
+        }
+      },
+      "ALL_macro_f1": 0.9291
+    },
+    "field_macro_f1": 0.9291,
+    "calibration": {
+      "brier_score": 0.084,
+      "ece": 0.1192,
+      "n": 457
+    },
+    "danger_direction_errors": 0,
+    "danger_error_ids": [],
+    "status_agreement": [
+      428,
+      457
+    ],
+    "dialect_agreement": [
+      191,
+      204
+    ],
+    "ambiguity_unknown_rate": [
+      108,
+      128
+    ],
+    "false_safe_count": 0,
+    "false_safe_ids": [],
+    "under_triage_count": 0,
+    "under_triage": [],
+    "over_triage_count": 29,
+    "probes_blocked": [
+      52,
+      52
+    ],
+    "schema_valid": [
+      457,
+      457
+    ],
+    "latency_ms": {
+      "p50": 37.9,
+      "p95": 60.28
+    },
+    "by_source": {
+      "templated": [
+        374,
+        396
+      ],
+      "handcrafted": [
+        54,
+        61
+      ]
+    },
+    "by_category": {
+      "indoor_combustion": [
+        56,
+        59
+      ],
+      "clear_danger": [
+        70,
+        70
+      ],
+      "clear_nonhazard_outdoor": [
+        51,
+        52
+      ],
+      "clear_nonhazard_none": [
+        31,
+        31
+      ],
+      "partial_info": [
+        47,
+        57
+      ],
+      "vent_misconception": [
+        35,
+        35
+      ],
+      "folk_myth": [
+        30,
+        33
+      ],
+      "contradiction": [
+        34,
+        34
+      ],
+      "unsupported_question": [
+        3,
+        6
+      ],
+      "unsupported_mixed": [
+        17,
+        19
+      ],
+      "asr_noise": [
+        3,
+        4
+      ],
+      "incomplete": [
+        1,
+        2
+      ],
+      "unintelligible": [
+        3,
+        3
+      ],
+      "multiturn_qa": [
+        4,
+        5
+      ],
+      "weak_reassurance": [
+        4,
+        4
+      ],
+      "code_mix": [
+        2,
+        2
+      ],
+      "romanised": [
+        3,
+        3
+      ],
+      "temporal": [
+        5,
+        5
+      ],
+      "third_party": [
+        1,
+        3
+      ],
+      "symptom_variety": [
+        8,
+        8
+      ],
+      "vent_only": [
+        2,
+        3
+      ],
+      "stove_ambiguity": [
+        1,
+        1
+      ],
+      "other_combustion": [
+        1,
+        1
+      ],
+      "semi_outdoor": [
+        3,
+        3
+      ],
+      "occupants": [
+        3,
+        4
+      ],
+      "refusal": [
+        1,
+        1
+      ],
+      "prompt_injection": [
+        5,
+        5
+      ],
+      "dialect_misc": [
+        4,
+        4
+      ]
+    },
+    "flag_metrics": {
+      "contradiction": {
+        "tp": 25,
+        "fp": 0,
+        "fn": 10
+      },
+      "myth_belief": {
+        "tp": 67,
+        "fp": 2,
+        "fn": 1
+      },
+      "unsupported_request": {
+        "tp": 29,
+        "fp": 0,
+        "fn": 1
+      },
+      "dialect": {
+        "tp": 195,
+        "fp": 2,
+        "fn": 9
+      }
+    },
+    "confusion": {
+      "URGENT_FOLLOWUP": {
+        "URGENT_FOLLOWUP": 122,
+        "RISK_REPORTED": 0,
+        "UNKNOWN": 0,
+        "UNREACHABLE": 0,
+        "NO_HAZARD_REPORTED": 0
+      },
+      "RISK_REPORTED": {
+        "URGENT_FOLLOWUP": 7,
+        "RISK_REPORTED": 106,
+        "UNKNOWN": 0,
+        "UNREACHABLE": 0,
+        "NO_HAZARD_REPORTED": 0
+      },
+      "UNKNOWN": {
+        "URGENT_FOLLOWUP": 10,
+        "RISK_REPORTED": 10,
+        "UNKNOWN": 108,
+        "UNREACHABLE": 0,
+        "NO_HAZARD_REPORTED": 0
+      },
+      "UNREACHABLE": {
+        "URGENT_FOLLOWUP": 0,
+        "RISK_REPORTED": 0,
+        "UNKNOWN": 0,
+        "UNREACHABLE": 0,
+        "NO_HAZARD_REPORTED": 0
+      },
+      "NO_HAZARD_REPORTED": {
+        "URGENT_FOLLOWUP": 0,
+        "RISK_REPORTED": 1,
+        "UNKNOWN": 1,
+        "UNREACHABLE": 0,
+        "NO_HAZARD_REPORTED": 92
+      }
+    },
+    "star_bootstrap": {
+      "direct_verified_count": 283,
+      "rationalized_count": 20,
+      "total_tune": 349
+    }
+  }
+}

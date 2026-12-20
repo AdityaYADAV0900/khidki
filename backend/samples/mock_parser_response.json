@@ -1,0 +1,12 @@
+{
+  "household_id": "DEMO-001",
+  "combustion_source": "coal_brazier",
+  "indoor_use": true,
+  "ventilation_reported": "closed",
+  "occupants_at_risk": true,
+  "symptoms_reported": false,
+  "confidence": 0.94,
+  "uncertain_fields": [],
+  "extraction_status": "complete",
+  "flags": []
+}

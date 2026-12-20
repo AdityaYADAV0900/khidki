@@ -1,0 +1,18 @@
+{
+  "assessment_id": "ASM-0001",
+  "household_id": "DEMO-001",
+  "checkin_id": "CHK-0001",
+  "status": "URGENT_FOLLOWUP",
+  "matched_rule_ids": [
+    "TP-003"
+  ],
+  "advice_status": "NO_APPROVED_RULE",
+  "advice_text": null,
+  "rule_set_version": "triage-1.0",
+  "evidence": {
+    "indoor_use": true,
+    "occupants_at_risk": true
+  },
+  "disclaimer": "Self-reported check-in only. Not a CO measurement, diagnosis or safety guarantee.",
+  "created_at": "2026-12-17T21:30:00+05:30"
+}

@@ -1,0 +1,8 @@
+# Dev4 daily plan (hours are coding estimates; keep >=25% of each day free for integration/bugs)
+| Day | Morning | Afternoon | Evening checkpoint (pass/fail) |
+|---|---|---|---|
+| 1 | V0 env + Day-1 AWS verification (send findings to Dev1 by 11:00). V1 read LABELING_GUIDELINES, install fixtures, validator green. | V2 parser: mock backend first (ships to Dev3 as stub), then bedrock backend if access. Commit mock parser early. | **CP1:** `pytest -q` green; parser(mock) returns schema-valid output for all 539 inputs; Dev3 informed of function signature + mock sample. |
+| 2 | V3 postprocess (asymmetric fail-safe + property tests). V4 morning: package khidki_rules, registry, blocker, guard; **publish layer by noon** for Dev3. | V5 voice: conversation_hi.json, Polly synth, Transcribe wrapper, SimulatedAdapter; mock tests; first real round trip if AWS ready. | **CP2:** Dev3 imports `khidki_rules` and runs 6 payload check; parser Lambda deployable (or mock fallback agreed). |
+| 3 | V6 red-team + metamorphic tests; fix findings (parser/postprocess only). Freeze parser/prompt/lexicon (tag `ai-freeze`). | V7 eval: tune run, then ONE test-split run per backend; write ai-evaluation-report.md. Support Dev1/Dev3 E2E. | **CP3:** simulated check-in E2E on AWS passes with real rules; report committed with limitations. |
+| 4 | V8 handlers/layers/SAM snippet; E2E scenario list; fix P0 only. | Freeze at noon (CP4). Help with README AI section, demo script, video narration for AI/safety part. | **CP4:** two clean E2E runs; zero false-safe; no secrets; evidence pack complete. |
+Daily rule: if a phase gate fails twice, post BLOCKED to Dev1 with phase ID, error, what you tried.

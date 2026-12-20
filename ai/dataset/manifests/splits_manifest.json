@@ -1,0 +1,63 @@
+{
+  "manifest_version": "1.0",
+  "splits": {
+    "core_tune": {
+      "rows": 349,
+      "ids_sample": [
+        "U01",
+        "H098"
+      ]
+    },
+    "contextual_tune_v2": {
+      "rows": 31,
+      "ids": [
+        "V2_ROD_01",
+        "V2_ROD_02",
+        "V2_ROD_03",
+        "V2_ROD_04",
+        "V2_ROD_05",
+        "V2_ROD_06",
+        "V2_BLW_01",
+        "V2_BLW_02",
+        "V2_BLW_03",
+        "V2_BLW_04",
+        "V2_BLW_05",
+        "V2_CHR_01",
+        "V2_CHR_02",
+        "V2_CHR_03",
+        "V2_CHR_04",
+        "V2_CHR_05",
+        "V2_CHR_06",
+        "V2_WOD_01",
+        "V2_WOD_02",
+        "V2_WOD_03",
+        "V2_WOD_04",
+        "V2_WOD_05",
+        "V2_WOD_06",
+        "V2_CTX_01",
+        "V2_CTX_02",
+        "V2_CTX_03",
+        "V2_CTX_04",
+        "V2_CTX_05",
+        "V2_CTX_06",
+        "V2_CTX_07",
+        "V2_CTX_08"
+      ]
+    },
+    "locked_test": {
+      "rows": 457,
+      "locked": true,
+      "sources": {
+        "templated": 396,
+        "handcrafted": 61
+      }
+    }
+  },
+  "leakage_checks": {
+    "exact_lowercase_overlap_tune_test": 0,
+    "nonempty_normalized_overlap_tune_test": 0,
+    "shared_template_families_core_tune_vs_test": 101,
+    "shared_template_families_v2_vs_test": 0,
+    "note": "Core templated items share template generator families across tune and test (historical Phase 0 finding); new v2_contextual has 0 overlap with test, and Phase 2 builds non-templated real/audio/OOD evaluation sets."
+  }
+}

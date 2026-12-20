@@ -1,0 +1,121 @@
+{
+  "phase": "phase_0_baseline_audit",
+  "audit_timestamp": "2026-12-18T19:28:00+05:30",
+  "git_commit": "a0bed4d",
+  "git_branch": "demo",
+  "main_branch_commit": "92c2d5b",
+  "artifacts": {
+    "khidki_trained_model.json": {
+      "sha256": "50e9e06c067a0429d5f5d5e9e13435cb6b4ca7e534e9e9092978722c7c3c3117",
+      "bytes": 61442006,
+      "model_version": "khidki-dl-v10-tuned",
+      "architecture": "DL_MultiTask_SeqAttn_SwiGLU_32_40_Q8",
+      "hit_trial_winner": "Trial_C_HighSupCon_Focal2",
+      "vocab_size": 80756,
+      "seq_vocab_size": 5660,
+      "num_core_tune_items": 349,
+      "num_external_items": 25835
+    },
+    "nami_intent_model.json": {
+      "sha256": "821f0219277228541b1421ccec7e25c27a4d8be660041bc167d85862b75591dd",
+      "bytes": 2623038,
+      "model_version": "khidki-nami-intent-dl-v1",
+      "num_classes": 12,
+      "vocab_size": 3365,
+      "hidden_dim": 32
+    },
+    "utterances.json": {
+      "sha256": "f5baaecef2dec807ecfe2a09e1871d4f9e6714ab4698826828f850b6b35282ad",
+      "bytes": 567340,
+      "total_items": 806,
+      "splits": {
+        "tune": 349,
+        "test": 457
+      },
+      "sources": {
+        "templated": 674,
+        "handcrafted": 101,
+        "curated": 31
+      },
+      "exact_text_overlap_tune_test": 0
+    },
+    "block_probes.json": {
+      "sha256": "8c7150bbf69612f321f101c63391b6c7465551afe4092ea2f4b194d55e600bb4",
+      "bytes": 8619,
+      "count": 52
+    }
+  },
+  "lambda_handler_audit": {
+    "file": "ai/deploy/parser_handler.py",
+    "preset_name": "F_trained_hybrid_rag_star",
+    "actual_use_trained_model": false,
+    "trained_model_loaded": false,
+    "finding": "parser_handler._get_pipeline omits use_trained_model=base.use_trained_model when instantiating PipelineConfig."
+  },
+  "test_suites": {
+    "ai_pytest": {
+      "command": "pytest -v (in ai/)",
+      "passed": 45,
+      "failed": 0,
+      "skipped": 1,
+      "skipped_tests": [
+        "tests/test_voice_aws.py::test_live_polly_synthesize_q1"
+      ],
+      "duration_seconds": 79.54
+    },
+    "root_ai_smoke": {
+      "command": "pytest tests/test_ai_smoke.py -v",
+      "passed": 1,
+      "failed": 0,
+      "duration_seconds": 2.11
+    }
+  },
+  "reproduced_locked_test_f_trained_hybrid_rag_star": {
+    "n_items": 457,
+    "n_not_safe": 363,
+    "status_agreement": [427, 457],
+    "status_agreement_pct": 93.4,
+    "field_accuracy_all": [2144, 2285],
+    "field_accuracy_pct": 93.8,
+    "field_accuracy_by_field": {
+      "combustion_source": [437, 457],
+      "indoor_use": [428, 457],
+      "ventilation_reported": [411, 457],
+      "occupants_at_risk": [419, 457],
+      "symptoms_reported": [449, 457]
+    },
+    "false_safe_count": 0,
+    "under_triage_count": 0,
+    "over_triage_count": 30,
+    "danger_direction_errors": 0,
+    "unknown_recall": [109, 128],
+    "dialect_agreement": [191, 204],
+    "probes_blocked": [52, 52],
+    "schema_valid": [457, 457],
+    "by_source": {
+      "templated": [373, 396],
+      "handcrafted": [54, 61]
+    },
+    "latency_ms": {
+      "p50": 63.03,
+      "p95": 105.88
+    }
+  },
+  "recorded_tune_f_trained_hybrid_rag_star": {
+    "source_file": "ai/evaluation/results.json",
+    "n_items": 349,
+    "n_not_safe": 265,
+    "status_agreement": [341, 349],
+    "field_accuracy_all": [1720, 1745],
+    "dialect_agreement": [145, 145],
+    "ambiguity_unknown_rate": [84, 90],
+    "false_safe_count": 0,
+    "under_triage_count": 0,
+    "over_triage_count": 8,
+    "probes_blocked": [52, 52],
+    "latency_ms": {
+      "p50": 46.93,
+      "p95": 87.78
+    }
+  }
+}

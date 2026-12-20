@@ -1,0 +1,11 @@
+# Completion checklist - Developer 3 - Backend, Database & Serverless (AWS) Engineer
+- [ ] **B0** SAM skeleton + DynamoDB table - PASS: Health 200 locally and deployed
+- [ ] **B1** Households & users APIs - PASS: Contract examples pass validation; masked phone
+- [ ] **B2** Check-in sessions & scheduler - PASS: Illegal transitions rejected 409
+- [ ] **B3** Responses -> parser -> rules orchestration - PASS: 31 gold cases through API give expected statuses
+- [ ] **B4** Escalation & notification outbox - PASS: No contact when consent false; no duplicate sends
+- [ ] **B5** Dashboard APIs + weather alerts + rules endpoint - PASS: Matches contract examples byte-for-key
+- [ ] **B6** Hardening, tests, CloudWatch & deploy - PASS: All P0 API tests pass
+- [ ] No secrets/real data committed
+- [ ] PRs merged and CP evidence logged
+- [ ] Nothing claims CO detection, safety guarantee or real phone calls

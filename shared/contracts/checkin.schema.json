@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://khidki.local/schemas/checkin.schema.json",
+  "title": "CheckInRecord",
+  "description": "Server-authoritative check-in record (operator/internal) and HouseholdCheckInView (household-scoped allowlist projection) stored in khidki_checkins.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "checkin_id",
+    "household_id",
+    "ward_id",
+    "trigger_source",
+    "processing_state",
+    "notification_state",
+    "emergency_help",
+    "non_detector_disclaimer",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "checkin_id": { "type": "string", "pattern": "^chk-[a-z0-9-]{6,40}$" },
+    "household_id": { "type": "string", "pattern": "^hh-synth-[a-z0-9-]{3,32}$" },
+    "ward_id": { "type": "string", "pattern": "^ward-[a-z0-9-]{1,24}$" },
+    "trigger_source": { "type": "string", "enum": ["manual_sim"] },
+    "processing_state": { "$ref": "common-enums.schema.json#/$defs/ProcessingState" },
+    "input_mode": { "type": ["string", "null"], "enum": ["text", "voice", null] },
+    "active_attempt_id": { "type": ["string", "null"] },
+    "upload_state": {
+      "type": ["string", "null"],
+      "enum": ["NONE", "URL_ISSUED", "SUBMITTED", "VALIDATED", "REJECTED", null]
+    },
+    "audio_s3_key": { "type": ["string", "null"] },
+    "transcribe_job_name": { "type": ["string", "null"] },
+    "processing_deadline_at": {
+      "anyOf": [
+        { "$ref": "common-enums.schema.json#/$defs/UtcTimestamp" },
+        { "type": "null" }
+      ]
+    },
+    "extracted_facts": {
+      "anyOf": [
+        { "$ref": "parsed_response.schema.json" },
+        { "type": "null" }
+      ]
+    },
+    "assessment": {
+      "anyOf": [
+        { "$ref": "risk-assessment.schema.json" },
+        { "type": "null" }
+      ]
+    },
+    "notification_state": { "$ref": "common-enums.schema.json#/$defs/NotificationState" },
+    "sns_lock_expires_at": {
+      "anyOf": [
+        { "$ref": "common-enums.schema.json#/$defs/UtcTimestamp" },
+        { "type": "null" }
+      ]
+    },
+    "sns_message_id": { "type": ["string", "null"] },
+    "failure_reason": { "type": ["string", "null"] },
+    "emergency_help": { "$ref": "common-enums.schema.json#/$defs/StaticEmergencyHelp" },
+    "non_detector_disclaimer": { "type": "string", "minLength": 1 },
+    "created_at": { "$ref": "common-enums.schema.json#/$defs/UtcTimestamp" },
+    "updated_at": { "$ref": "common-enums.schema.json#/$defs/UtcTimestamp" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": ["processing_state"],
+        "properties": { "processing_state": { "const": "ASSESSED" } }
+      },
+      "then": {
+        "required": ["assessment"],
+        "properties": {
+          "assessment": { "$ref": "risk-assessment.schema.json" }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["assessment"],
+        "properties": {
+          "assessment": {
+            "type": "object",
+            "required": ["risk_classification"],
+            "properties": {
+              "risk_classification": { "enum": ["EMERGENCY_PATHWAY", "HIGH_RISK"] }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": ["notification_state"],
+        "properties": {
+          "notification_state": { "not": { "const": "NOT_REQUIRED" } }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["processing_state", "extracted_facts"],
+        "properties": {
+          "processing_state": { "const": "ASSESSED" },
+          "extracted_facts": {
+            "type": "object",
+            "required": ["symptoms_reported"],
+            "properties": { "symptoms_reported": { "const": true } }
+          }
+        }
+      },
+      "then": {
+        "required": ["assessment"],
+        "properties": {
+          "assessment": {
+            "type": "object",
+            "required": ["risk_classification", "emergency_flag"],
+            "properties": {
+              "risk_classification": { "const": "EMERGENCY_PATHWAY" },
+              "emergency_flag": { "const": true }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["assessment"],
+        "properties": {
+          "assessment": {
+            "type": "object",
+            "required": ["risk_classification"],
+            "properties": {
+              "risk_classification": { "const": "LOW_REPORTED_RISK_UNVERIFIED" }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": ["extracted_facts"],
+        "properties": {
+          "extracted_facts": {
+            "allOf": [
+              { "$ref": "parsed_response.schema.json" },
+              {
+                "properties": {
+                  "extraction_status": { "const": "complete" },
+                  "symptoms_reported": { "const": false },
+                  "combustion_source": { "not": { "const": "unknown" } },
+                  "indoor_use": { "type": "boolean" },
+                  "uncertain_fields": { "maxItems": 0 },
+                  "flags": {
+                    "items": {
+                      "not": { "enum": ["contradiction", "unintelligible", "no_response"] }
+                    }
+                  }
+                },
+                "not": {
+                  "required": ["combustion_source", "indoor_use"],
+                  "properties": {
+                    "combustion_source": { "enum": ["coal_brazier", "wood_fire", "charcoal", "other_combustion"] },
+                    "indoor_use": { "const": true }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "HouseholdCheckInView": {
+      "type": "object",
+      "description": "Household-facing API projection allowlist. Excludes audio_s3_key, transcribe_job_name, sns_lock_expires_at, sns_message_id, active_attempt_id, upload_state, processing_deadline_at, and raw failure_reason.",
+      "additionalProperties": false,
+      "required": [
+        "checkin_id",
+        "household_id",
+        "ward_id",
+        "processing_state",
+        "notification_state",
+        "emergency_help",
+        "non_detector_disclaimer",
+        "created_at",
+        "updated_at"
+      ],
+      "properties": {
+        "checkin_id": { "type": "string", "pattern": "^chk-[a-z0-9-]{6,40}$" },
+        "household_id": { "type": "string", "pattern": "^hh-synth-[a-z0-9-]{3,32}$" },
+        "ward_id": { "type": "string", "pattern": "^ward-[a-z0-9-]{1,24}$" },
+        "processing_state": { "$ref": "common-enums.schema.json#/$defs/ProcessingState" },
+        "input_mode": { "type": ["string", "null"], "enum": ["text", "voice", null] },
+        "assessment": {
+          "anyOf": [
+            { "$ref": "risk-assessment.schema.json" },
+            { "type": "null" }
+          ]
+        },
+        "notification_state": { "$ref": "common-enums.schema.json#/$defs/NotificationState" },
+        "user_retry_guidance": { "type": ["string", "null"] },
+        "emergency_help": { "$ref": "common-enums.schema.json#/$defs/StaticEmergencyHelp" },
+        "non_detector_disclaimer": { "type": "string", "minLength": 1 },
+        "created_at": { "$ref": "common-enums.schema.json#/$defs/UtcTimestamp" },
+        "updated_at": { "$ref": "common-enums.schema.json#/$defs/UtcTimestamp" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["processing_state"],
+            "properties": { "processing_state": { "const": "ASSESSED" } }
+          },
+          "then": {
+            "required": ["assessment"],
+            "properties": {
+              "assessment": { "$ref": "risk-assessment.schema.json" }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["assessment"],
+            "properties": {
+              "assessment": {
+                "type": "object",
+                "required": ["risk_classification"],
+                "properties": {
+                  "risk_classification": { "enum": ["EMERGENCY_PATHWAY", "HIGH_RISK"] }
+                }
+              }
+            }
+          },
+          "then": {
+            "required": ["notification_state"],
+            "properties": {
+              "notification_state": { "not": { "const": "NOT_REQUIRED" } }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

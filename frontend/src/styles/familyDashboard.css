@@ -1,0 +1,556 @@
+/* ==========================================================================
+   KHIDKI – Angithi Alert | Family Safety Dashboard (Winter Glass Theme)
+   ========================================================================== */
+
+.fam-shell {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: radial-gradient(ellipse at 18% 0%, #142c57 0%, #091632 52%, #050c1d 100%);
+  color: #f0f7ff;
+  overflow-x: hidden;
+}
+
+.fam-ambient-snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Sidebar */
+.fam-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 264px;
+  background: rgba(8, 19, 43, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-right: 1px solid rgba(125, 211, 252, 0.16);
+  display: flex;
+  flex-direction: column;
+  z-index: 40;
+  transition: transform 240ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fam-sidebar-header {
+  height: 68px;
+  padding: 0 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.14);
+}
+
+.fam-sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.9rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(125, 211, 252, 0.22) transparent;
+}
+
+.fam-nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  padding: 0.66rem 0.85rem;
+  border-radius: 10px;
+  color: #cbd5e1;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-align: left;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.fam-nav-btn:hover {
+  background: rgba(125, 211, 252, 0.1);
+  color: #f8fafc;
+}
+
+.fam-nav-btn.active {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0.08) 100%);
+  color: #7dd3fc;
+  font-weight: 600;
+  border: 1px solid rgba(125, 211, 252, 0.28);
+}
+
+.fam-nav-btn.logout-item {
+  color: #fca5a5;
+  margin-top: 0.35rem;
+}
+
+.fam-nav-btn.logout-item:hover {
+  background: rgba(220, 38, 38, 0.16);
+  color: #fecaca;
+}
+
+.fam-nav-badge {
+  margin-left: auto;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  border-radius: 9999px;
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.fam-sidebar-footer {
+  padding: 0.9rem 1rem;
+  border-top: 1px solid rgba(125, 211, 252, 0.14);
+}
+
+/* Main Area */
+.fam-main {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  margin-left: 264px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.fam-topbar {
+  position: sticky;
+  top: 0;
+  min-height: 66px;
+  padding: 0.6rem 1.5rem;
+  background: rgba(8, 19, 43, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(125, 211, 252, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  z-index: 30;
+}
+
+.fam-content {
+  padding: 1.5rem;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Glass Cards */
+.fam-glass-card {
+  background: rgba(13, 28, 59, 0.66);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(125, 211, 252, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.fam-glass-card:hover {
+  border-color: rgba(125, 211, 252, 0.36);
+}
+
+.fam-card-header {
+  padding: 1.1rem 1.35rem;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.fam-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.fam-card-body {
+  padding: 1.35rem;
+}
+
+/* Demo Notice Strip */
+.fam-demo-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.65rem 1rem;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(125, 211, 252, 0.26);
+  font-size: 0.78rem;
+  color: #e0f2fe;
+}
+
+/* Grids */
+.fam-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.fam-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.fam-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.fam-kpi {
+  padding: 1.15rem 1.25rem;
+  border-radius: 14px;
+  background: rgba(13, 28, 59, 0.72);
+  border: 1px solid rgba(125, 211, 252, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.fam-kpi:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.fam-kpi-val {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+/* Option Pills for Daily Check-in */
+.fam-options-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.fam-option-btn {
+  padding: 0.55rem 0.95rem;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  background: rgba(6, 13, 31, 0.55);
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  transition: all 150ms ease;
+}
+
+.fam-option-btn:hover {
+  border-color: rgba(125, 211, 252, 0.5);
+  color: #ffffff;
+}
+
+.fam-option-btn.selected {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: #38bdf8;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+}
+
+.fam-option-btn.danger-selected {
+  background: rgba(220, 38, 38, 0.25);
+  border-color: #f87171;
+  color: #fee2e2;
+  font-weight: 600;
+}
+
+/* Form Inputs inside Dark Glass Theme */
+.fam-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(125, 211, 252, 0.24);
+  background: rgba(6, 13, 31, 0.68);
+  color: #f8fafc;
+  font-size: 0.86rem;
+}
+
+.fam-input:focus {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+.fam-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #bae6fd;
+}
+
+/* Emergency Warning Card */
+.fam-emergency-banner {
+  padding: 1.25rem 1.4rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.26) 0%, rgba(127, 29, 29, 0.34) 100%);
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  color: #fee2e2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+/* Info Box */
+.fam-kv-box {
+  padding: 0.8rem 0.95rem;
+  border-radius: 11px;
+  background: rgba(6, 13, 31, 0.52);
+  border: 1px solid rgba(125, 211, 252, 0.14);
+}
+
+.fam-kv-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #7fa3c9;
+  font-weight: 700;
+}
+
+.fam-kv-val {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f8fafc;
+  margin-top: 0.2rem;
+  word-break: break-word;
+}
+
+.fam-mobile-btn {
+  display: none;
+}
+
+.fam-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 11, 24, 0.68);
+  z-index: 35;
+}
+
+@media (max-width: 1140px) {
+  .fam-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fam-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .fam-sidebar {
+    transform: translateX(-100%);
+  }
+  .fam-sidebar.open {
+    transform: translateX(0);
+  }
+  .fam-main {
+    margin-left: 0;
+  }
+  .fam-mobile-btn {
+    display: inline-flex;
+  }
+  .fam-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .fam-content {
+    padding: 1rem;
+  }
+  .fam-topbar {
+    padding: 0.55rem 0.9rem;
+  }
+  .fam-grid-4,
+  .fam-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .fam-card-body {
+    padding: 1rem;
+  }
+}
+
+/* Topbar Button Theme Helpers */
+.fam-topbar-btn {
+  color: #e0f2fe;
+  border-color: rgba(125, 211, 252, 0.32);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.fam-logout-btn {
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.35);
+  background: rgba(220, 38, 38, 0.12);
+}
+
+/* ================= LIGHT (FROST DAY) MODE ================= */
+.fam-shell[data-fam-theme="light"] {
+  background: linear-gradient(180deg, #eaf3fc 0%, #f4f9ff 55%, #e6f0fa 100%);
+  color: #0f1e3a;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-sidebar {
+  background: rgba(255, 255, 255, 0.94);
+  border-right-color: #cfe2f5;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-sidebar-header,
+.fam-shell[data-fam-theme="light"] .fam-sidebar-footer {
+  border-color: #dcebf8;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-sidebar-header div[style*="color: #FFFFFF"],
+.fam-shell[data-fam-theme="light"] .fam-sidebar-footer div[style*="color: #FFFFFF"] {
+  color: #0f1e3a !important;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-nav-btn {
+  color: #334e73;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-nav-btn:hover {
+  background: #e6f2fc;
+  color: #0b1733;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-nav-btn.active {
+  background: linear-gradient(90deg, #e0f2fe 0%, #f0f9ff 100%);
+  color: #0369a1;
+  border-color: #7dd3fc;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-nav-btn.logout-item {
+  color: #b91c1c;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-nav-btn.logout-item:hover {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-topbar {
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom-color: #cfe2f5;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-topbar div[style*="color: #FFFFFF"] {
+  color: #0f1e3a !important;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-topbar div[style*="color: #7DD3FC"] {
+  color: #0284c7 !important;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-topbar-btn {
+  color: #0f1e3a;
+  border-color: #b4d0ec;
+  background: #ffffff;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-logout-btn {
+  color: #b91c1c;
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: #cfe2f5;
+  box-shadow: 0 8px 24px rgba(15, 35, 71, 0.06);
+}
+
+.fam-shell[data-fam-theme="light"] .fam-card-header {
+  border-bottom-color: #dcebf8;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-card-title,
+.fam-shell[data-fam-theme="light"] .fam-kpi-val,
+.fam-shell[data-fam-theme="light"] .fam-kv-val,
+.fam-shell[data-fam-theme="light"] .fam-shell h1,
+.fam-shell[data-fam-theme="light"] h1,
+.fam-shell[data-fam-theme="light"] h3 {
+  color: #0f1e3a !important;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-kpi {
+  background: #ffffff;
+  border-color: #cfe2f5;
+  box-shadow: 0 4px 14px rgba(15, 35, 71, 0.05);
+}
+
+.fam-shell[data-fam-theme="light"] .fam-kv-box {
+  background: #f0f7ff;
+  border-color: #d5e6f7;
+  color: #0f1e3a;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-kv-label {
+  color: #4a688d;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-demo-strip {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+  color: #0c4a6e;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-label {
+  color: #1e3a5f;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-input {
+  background: #ffffff;
+  border-color: #b4d0ec;
+  color: #0f1e3a;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-option-btn {
+  background: #ffffff;
+  border-color: #b4d0ec;
+  color: #334e73;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-option-btn.selected {
+  background: #e0f2fe;
+  border-color: #0284c7;
+  color: #0c4a6e;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-emergency-banner {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #7f1d1d;
+}
+
+.fam-shell[data-fam-theme="light"] p,
+.fam-shell[data-fam-theme="light"] li {
+  color: #334e73;
+}
+
+.fam-shell[data-fam-theme="light"] .fam-emergency-banner p,
+.fam-shell[data-fam-theme="light"] .fam-emergency-banner li {
+  color: #7f1d1d;
+}

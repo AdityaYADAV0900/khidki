@@ -1,0 +1,42 @@
+{
+  "manifest_version": "1.0",
+  "artifacts": [
+    {
+      "name": "utterances.json",
+      "path": "ai/dataset/utterances.json",
+      "sha256": "f5baaecef2dec807ecfe2a09e1871d4f9e6714ab4698826828f850b6b35282ad",
+      "rows": 806,
+      "note": "Primary 806-item core benchmark (349 tune / 457 locked test). Synthetic templated items=674."
+    },
+    {
+      "name": "khidki_contextual_tune_v2.json",
+      "path": "ai/dataset/processed/khidki_contextual_tune_v2.json",
+      "sha256": "d24b163666bb557ddb694daa6f4fd20bbb95e02126f7cd11def9e42c7e1a938b",
+      "rows": 31,
+      "transformations": [
+        "4-method heating normalization",
+        "explicit oracle verification via khidki_rules",
+        "11-field contextual schema enrichment"
+      ],
+      "note": "Strictly split='tune'; never included in locked test evaluation."
+    },
+    {
+      "name": "context_annotations.json",
+      "path": "ai/dataset/annotations/context_annotations.json",
+      "sha256": "53b72f293ce5f6bb071bad60432ed2489d030e05842f9f75b564189ba660c9c7",
+      "rows": 837
+    },
+    {
+      "name": "external_tune_aug.json",
+      "path": "ai/dataset/external_tune_aug.json",
+      "sha256": "647fdff12aa76fcca04ddfda94ce88aeefde2425bc35340009be1df49a1180a2",
+      "rows": 173406,
+      "local_only_not_in_minimal_zip": true,
+      "transformations": [
+        "HTML/bracket stripping",
+        "DOMAIN_SKIP safety-keyword filter -> conservative gold=(unknown, None, unknown, None, None)",
+        "tune-only ASR/matra-drop paraphrases (not counted as independent real observations)"
+      ]
+    }
+  ]
+}

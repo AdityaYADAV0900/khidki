@@ -1,0 +1,13 @@
+{
+  "error_code": "UPLOAD_PRECONDITION_FAILED",
+  "message": "Audio upload rejected because an object already exists for this attempt or required conditional headers were missing.",
+  "request_id": "req-01jh000000000099",
+  "retryable": true,
+  "timestamp": "2026-12-19T18:31:00Z",
+  "details": [
+    {
+      "field": "If-None-Match",
+      "issue": "Pre-signed S3 PUT requires If-None-Match: * and a fresh upload_attempt_id."
+    }
+  ]
+}

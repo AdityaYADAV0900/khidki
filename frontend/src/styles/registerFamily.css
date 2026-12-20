@@ -1,0 +1,187 @@
+/* ==========================================================================
+   KHIDKI – Angithi Alert | Family Registration Page Styles
+   ========================================================================== */
+
+.reg-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  padding: 2rem 1.25rem 3.5rem;
+  background: radial-gradient(ellipse at 50% 0%, #163366 0%, #091632 55%, #050C1D 100%);
+  color: #F0F7FF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+.reg-bg-image {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.78;
+  filter: brightness(1.06) contrast(1.04);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.reg-bg-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(245, 158, 11, 0.1) 0%, transparent 45%),
+    linear-gradient(180deg, rgba(6, 15, 34, 0.42) 0%, rgba(6, 15, 34, 0.62) 100%);
+}
+
+.reg-topbar {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 860px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.reg-card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 860px;
+  background: rgba(11, 23, 51, 0.74);
+  backdrop-filter: blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid rgba(186, 230, 253, 0.28);
+  border-radius: 20px;
+  padding: 2.25rem;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(224, 242, 254, 0.2);
+  animation: regFadeIn 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes regFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reg-section {
+  padding: 1.35rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(125, 211, 252, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.reg-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.reg-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.reg-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.reg-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.reg-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(125, 211, 252, 0.26);
+  background: rgba(6, 13, 31, 0.7);
+  color: #F8FAFC;
+  font-size: 0.86rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.reg-input::placeholder {
+  color: #7FA3C9;
+}
+
+.reg-input:focus {
+  outline: none;
+  border-color: #38BDF8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+.reg-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #BAE6FD;
+}
+
+.reg-error {
+  font-size: 0.74rem;
+  color: #FCA5A5;
+  margin-top: 0.2rem;
+}
+
+.reg-dynamic-row {
+  padding: 1rem;
+  border-radius: 12px;
+  background: rgba(6, 13, 31, 0.55);
+  border: 1px solid rgba(125, 211, 252, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.reg-demo-banner {
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(125, 211, 252, 0.24);
+  font-size: 0.78rem;
+  color: #E0F2FE;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .reg-card {
+    padding: 1.4rem 1.15rem;
+    border-radius: 16px;
+  }
+  .reg-grid-2,
+  .reg-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .reg-section {
+    padding: 1rem;
+  }
+}

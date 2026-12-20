@@ -1,0 +1,68 @@
+{
+  "model_version": "khidki-dl-v11-contextual",
+  "architecture": "DL_MultiTask_SeqAttn_SwiGLU_32_40_Q8",
+  "experiment_id": "E5_dl_v11_contextual",
+  "training_script": "ai/tools/benchmark_phase3_models.py",
+  "trainer_module": "ai/khidki_ai/seq_trainer.py",
+  "hyperparameters": {
+    "d_seq": 32,
+    "trunk_dim": 48,
+    "head_hidden_dim": 40,
+    "max_len": 36,
+    "epochs": 16,
+    "batch_size": 1024,
+    "learning_rate_sparse": 0.011,
+    "learning_rate_dense": 0.00385,
+    "weight_decay_l2": 0.0001,
+    "scheduler": "CosineAnnealingLR(T_max=16, eta_min=0.00055)",
+    "focal_gamma": 2.0,
+    "label_smoothing": 0.04,
+    "supcon_weight": 0.2,
+    "ext_budget": 0.75,
+    "head_temperatures": 0.75
+  },
+  "optimizers": {
+    "sparse": "torch.optim.SparseAdam",
+    "dense": "torch.optim.AdamW"
+  },
+  "training_stages": [
+    "TF-IDF + Sequence vocab construction (min_df=2) strictly on split='tune'",
+    "Sample weighting prioritizing curated/handcrafted core (1.8x), v2_contextual, ASR tune, and budgeted external HF rows",
+    "Joint multi-task Focal Loss + SupCon hard-negative separation across 16 epochs",
+    "Temperature grid search on core tune validation subset",
+    "Q8 int8 weight quantization and pure-Python JSON export"
+  ],
+  "dataset_references": {
+    "core_utterances_path": "ai/dataset/utterances.json",
+    "core_utterances_sha256": "f5baaecef2dec807ecfe2a09e1871d4f9e6714ab4698826828f850b6b35282ad",
+    "contextual_v2_path": "ai/dataset/processed/khidki_contextual_tune_v2.json",
+    "contextual_v2_sha256": "d24b163666bb557ddb694daa6f4fd20bbb95e02126f7cd11def9e42c7e1a938b",
+    "external_aug_path": "ai/dataset/external_tune_aug.json",
+    "external_aug_sha256": "647fdff12aa76fcca04ddfda94ce88aeefde2425bc35340009be1df49a1180a2",
+    "total_training_examples": 22784,
+    "num_core_tune_items": 349,
+    "num_external_and_augmented_items": 22435,
+    "vocab_size": 73171,
+    "seq_vocab_size": 5113
+  },
+  "random_seed": 20261218,
+  "framework_versions": {
+    "training_python": "3.13 (CPU execution; CUDA driver unavailable in sandbox)",
+    "torch": "2.7.1+cu118",
+    "numpy": "2.4.3",
+    "pandas": "3.0.2",
+    "runtime_python": "3.12.10"
+  },
+  "hardware_info": {
+    "training_device": "cpu",
+    "cpu_details": null,
+    "gpu_used": false,
+    "notes": "CPU-only execution recorded in task-2380 log; CUDA initialization raised warning and fell back to CPU."
+  },
+  "artifact": {
+    "path": "ai/models/khidki_trained_model.json",
+    "bytes": 64254215,
+    "sha256": "8b6a10756cabd390068ae0817d6911330fc6cc432a28eeae1aa9160bd87c87d6",
+    "stored_numerical_entries": 9116269
+  }
+}

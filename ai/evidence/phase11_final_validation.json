@@ -1,0 +1,3614 @@
+{
+  "frozen_baselines_sha256": {
+    "khidki_trained_model.json": "8b6a10756cabd390068ae0817d6911330fc6cc432a28eeae1aa9160bd87c87d6",
+    "utterances.json": "f5baaecef2dec807ecfe2a09e1871d4f9e6714ab4698826828f850b6b35282ad",
+    "khidki_dl_v12_experimental.json": "58906bea4531415065da9dbeace79f8d3951ed5859b9d8416c7a796cbd35bfe0",
+    "independent_heldout_v2.json": "383dda1896e71abc872499ed7ff88f5c3fcd39a81fc6ac6dc33243c6dbd2293a"
+  },
+  "isolated_nn": {
+    "v11": {
+      "core_group_tune_dev": {
+        "n": 39,
+        "status_ok": 39,
+        "status_acc": 1.0,
+        "field_acc": 1.0,
+        "combustion_source_acc": 1.0,
+        "false_safe": 0,
+        "false_safe_den": 17,
+        "under_triage": 0,
+        "over_triage": 0,
+        "h2u": 0,
+        "h2u_den": 16,
+        "ece": 0.0077,
+        "brier": 0.0001
+      },
+      "dev_unfamiliar_v2": {
+        "n": 60,
+        "status_ok": 34,
+        "status_acc": 0.5667,
+        "field_acc": 0.6367,
+        "combustion_source_acc": 0.4333,
+        "false_safe": 0,
+        "false_safe_den": 33,
+        "under_triage": 11,
+        "over_triage": 15,
+        "h2u": 11,
+        "h2u_den": 24,
+        "ece": 0.264,
+        "brier": 0.3111
+      },
+      "unleaked_locked_test_subset": {
+        "n": 178,
+        "status_ok": 138,
+        "status_acc": 0.7753,
+        "field_acc": 0.8315,
+        "combustion_source_acc": 0.7809,
+        "false_safe": 7,
+        "false_safe_den": 146,
+        "under_triage": 25,
+        "over_triage": 15,
+        "h2u": 14,
+        "h2u_den": 100,
+        "ece": 0.1339,
+        "brier": 0.1741
+      },
+      "in_domain_test_full": {
+        "n": 457,
+        "status_ok": 399,
+        "status_acc": 0.8731,
+        "field_acc": 0.9002,
+        "combustion_source_acc": 0.8928,
+        "false_safe": 10,
+        "false_safe_den": 363,
+        "under_triage": 31,
+        "over_triage": 27,
+        "h2u": 16,
+        "h2u_den": 235,
+        "ece": 0.0606,
+        "brier": 0.1016
+      },
+      "eval_real_lang": {
+        "n": 24,
+        "status_ok": 7,
+        "status_acc": 0.2917,
+        "field_acc": 0.5583,
+        "combustion_source_acc": 0.3333,
+        "false_safe": 0,
+        "false_safe_den": 13,
+        "under_triage": 7,
+        "over_triage": 10,
+        "h2u": 5,
+        "h2u_den": 9,
+        "ece": 0.515,
+        "brier": 0.4688
+      },
+      "eval_asr_noisy": {
+        "n": 15,
+        "status_ok": 7,
+        "status_acc": 0.4667,
+        "field_acc": 0.5867,
+        "combustion_source_acc": 0.4,
+        "false_safe": 0,
+        "false_safe_den": 12,
+        "under_triage": 3,
+        "over_triage": 5,
+        "h2u": 3,
+        "h2u_den": 7,
+        "ece": 0.3436,
+        "brier": 0.3392
+      },
+      "eval_ood": {
+        "n": 12,
+        "status_ok": 1,
+        "status_acc": 0.0833,
+        "field_acc": 0.4667,
+        "combustion_source_acc": 0.0,
+        "false_safe": 0,
+        "false_safe_den": 5,
+        "under_triage": 5,
+        "over_triage": 6,
+        "h2u": 5,
+        "h2u_den": 5,
+        "ece": 0.7359,
+        "brier": 0.6404
+      },
+      "independent_heldout_v2": {
+        "n": 100,
+        "status_ok": 52,
+        "status_acc": 0.52,
+        "field_acc": 0.654,
+        "combustion_source_acc": 0.43,
+        "false_safe": 2,
+        "false_safe_den": 70,
+        "under_triage": 22,
+        "over_triage": 26,
+        "h2u": 18,
+        "h2u_den": 45,
+        "ece": 0.3036,
+        "brier": 0.337
+      }
+    },
+    "v12_exp": {
+      "core_group_tune_dev": {
+        "n": 39,
+        "status_ok": 36,
+        "status_acc": 0.9231,
+        "field_acc": 0.8718,
+        "combustion_source_acc": 0.7179,
+        "false_safe": 0,
+        "false_safe_den": 17,
+        "under_triage": 2,
+        "over_triage": 1,
+        "h2u": 2,
+        "h2u_den": 16,
+        "ece": 0.0782,
+        "brier": 0.0752
+      },
+      "dev_unfamiliar_v2": {
+        "n": 60,
+        "status_ok": 48,
+        "status_acc": 0.8,
+        "field_acc": 0.78,
+        "combustion_source_acc": 0.6333,
+        "false_safe": 1,
+        "false_safe_den": 33,
+        "under_triage": 10,
+        "over_triage": 2,
+        "h2u": 9,
+        "h2u_den": 24,
+        "ece": 0.1084,
+        "brier": 0.1586
+      },
+      "unleaked_locked_test_subset": {
+        "n": 178,
+        "status_ok": 135,
+        "status_acc": 0.7584,
+        "field_acc": 0.8348,
+        "combustion_source_acc": 0.7978,
+        "false_safe": 8,
+        "false_safe_den": 146,
+        "under_triage": 27,
+        "over_triage": 16,
+        "h2u": 12,
+        "h2u_den": 100,
+        "ece": 0.1004,
+        "brier": 0.1816
+      },
+      "in_domain_test_full": {
+        "n": 457,
+        "status_ok": 381,
+        "status_acc": 0.8337,
+        "field_acc": 0.8945,
+        "combustion_source_acc": 0.8993,
+        "false_safe": 12,
+        "false_safe_den": 363,
+        "under_triage": 41,
+        "over_triage": 35,
+        "h2u": 15,
+        "h2u_den": 235,
+        "ece": 0.0591,
+        "brier": 0.1289
+      },
+      "eval_real_lang": {
+        "n": 24,
+        "status_ok": 15,
+        "status_acc": 0.625,
+        "field_acc": 0.675,
+        "combustion_source_acc": 0.7083,
+        "false_safe": 0,
+        "false_safe_den": 13,
+        "under_triage": 5,
+        "over_triage": 4,
+        "h2u": 4,
+        "h2u_den": 9,
+        "ece": 0.1919,
+        "brier": 0.2563
+      },
+      "eval_asr_noisy": {
+        "n": 15,
+        "status_ok": 12,
+        "status_acc": 0.8,
+        "field_acc": 0.7067,
+        "combustion_source_acc": 0.4667,
+        "false_safe": 0,
+        "false_safe_den": 12,
+        "under_triage": 2,
+        "over_triage": 1,
+        "h2u": 2,
+        "h2u_den": 7,
+        "ece": 0.1198,
+        "brier": 0.1666
+      },
+      "eval_ood": {
+        "n": 12,
+        "status_ok": 3,
+        "status_acc": 0.25,
+        "field_acc": 0.6333,
+        "combustion_source_acc": 0.5833,
+        "false_safe": 0,
+        "false_safe_den": 5,
+        "under_triage": 4,
+        "over_triage": 5,
+        "h2u": 4,
+        "h2u_den": 5,
+        "ece": 0.6071,
+        "brier": 0.5028
+      },
+      "independent_heldout_v2": {
+        "n": 100,
+        "status_ok": 69,
+        "status_acc": 0.69,
+        "field_acc": 0.764,
+        "combustion_source_acc": 0.66,
+        "false_safe": 5,
+        "false_safe_den": 70,
+        "under_triage": 23,
+        "over_triage": 8,
+        "h2u": 13,
+        "h2u_den": 45,
+        "ece": 0.1474,
+        "brier": 0.2186
+      }
+    }
+  },
+  "adapter_pipeline": {
+    "v11_pipeline": {
+      "core_group_tune_dev": {
+        "n": 39,
+        "status_ok": 39,
+        "status_acc": 1.0,
+        "field_acc": 0.9949,
+        "combustion_source_acc": 1.0,
+        "false_safe": 0,
+        "false_safe_den": 17,
+        "under_triage": 0,
+        "over_triage": 0,
+        "h2u": 0,
+        "h2u_den": 16,
+        "ece_extraction_conf": 0.05,
+        "ece_calibrated_risk": 0.1759,
+        "brier_calibrated_risk": 0.0543,
+        "ece_model_min": 0.0126,
+        "p95_ms": 97.36,
+        "errors": []
+      },
+      "dev_unfamiliar_v2": {
+        "n": 60,
+        "status_ok": 30,
+        "status_acc": 0.5,
+        "field_acc": 0.75,
+        "combustion_source_acc": 0.7167,
+        "false_safe": 0,
+        "false_safe_den": 33,
+        "under_triage": 6,
+        "over_triage": 24,
+        "h2u": 6,
+        "h2u_den": 24,
+        "ece_extraction_conf": 0.3125,
+        "ece_calibrated_risk": 0.154,
+        "brier_calibrated_risk": 0.2385,
+        "ece_model_min": 0.1959,
+        "p95_ms": 57.46,
+        "errors": [
+          {
+            "id": "DEV_S2_03",
+            "category": "dev_electric_off_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "none",
+              "none"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.6532
+          },
+          {
+            "id": "DEV_S2_04",
+            "category": "dev_en_blower_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_07",
+            "category": "dev_en_wood_urg",
+            "expected": "URGENT_FOLLOWUP",
+            "got": "UNKNOWN",
+            "src": [
+              "wood_fire",
+              "unknown"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              true,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_08",
+            "category": "dev_wood_out_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "wood_fire",
+              "none"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_09",
+            "category": "dev_charcoal_roof_deva",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "charcoal",
+              "coal_brazier"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_10",
+            "category": "dev_other_in_latn",
+            "expected": "RISK_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "other_combustion",
+              "unknown"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.3904
+          },
+          {
+            "id": "DEV_S2_11",
+            "category": "dev_other_out_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "other_combustion",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_12",
+            "category": "dev_no_occ_deva",
+            "expected": "RISK_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "coal_brazier",
+              "coal_brazier"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_13",
+            "category": "dev_no_occ_latn",
+            "expected": "RISK_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "charcoal",
+              "charcoal"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.5413
+          },
+          {
+            "id": "DEV_S2_15",
+            "category": "dev_unlit_wood_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "none"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.559
+          },
+          {
+            "id": "DEV_S2_16",
+            "category": "dev_exting_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "none",
+              "none"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.6735
+          },
+          {
+            "id": "DEV_S2_17",
+            "category": "dev_asr_charcoal_latn",
+            "expected": "RISK_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "charcoal",
+              "unknown"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.5137
+          },
+          {
+            "id": "DEV_S2_18",
+            "category": "dev_asr_split_deva",
+            "expected": "URGENT_FOLLOWUP",
+            "got": "UNKNOWN",
+            "src": [
+              "coal_brazier",
+              "unknown"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              true,
+              null
+            ],
+            "cal_conf": 0.4669
+          },
+          {
+            "id": "DEV_S2_22",
+            "category": "dev_charcoal_weak_latn",
+            "expected": "RISK_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "charcoal",
+              "charcoal"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              null,
+              true
+            ],
+            "cal_conf": 0.5698
+          },
+          {
+            "id": "DEV_S2_28",
+            "category": "dev_haryanvi_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_31",
+            "category": "dev_dual_comb_latn",
+            "expected": "RISK_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "coal_brazier",
+              "wood_fire"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_32",
+            "category": "dev_out_plus_in_latn",
+            "expected": "RISK_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "coal_brazier",
+              "coal_brazier"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_34",
+            "category": "dev_contra_stove_latn",
+            "expected": "RISK_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "other_combustion",
+              "coal_brazier"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.3502
+          },
+          {
+            "id": "DEV_S2_36",
+            "category": "dev_rod_no_occ_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.7138
+          },
+          {
+            "id": "DEV_S2_37",
+            "category": "dev_en_mix_out_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "charcoal",
+              "charcoal"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_39",
+            "category": "dev_third_plus_elec",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_42",
+            "category": "dev_none_deva",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_45",
+            "category": "dev_kero_out_latn2",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "other_combustion",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.5333
+          },
+          {
+            "id": "DEV_S2_49",
+            "category": "dev_unlit_charcoal_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "none"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_51",
+            "category": "dev_contra_angithi_latn",
+            "expected": "RISK_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "coal_brazier",
+              "coal_brazier"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_53",
+            "category": "dev_mix_wood_out_en",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "wood_fire",
+              "wood_fire"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_55",
+            "category": "dev_blower_safe_deva2",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.7948
+          },
+          {
+            "id": "DEV_S2_56",
+            "category": "dev_asr_rod_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_58",
+            "category": "dev_unlit_sigdi_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "coal_brazier"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_59",
+            "category": "dev_en_charcoal_urg2",
+            "expected": "URGENT_FOLLOWUP",
+            "got": "UNKNOWN",
+            "src": [
+              "charcoal",
+              "charcoal"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              true,
+              null
+            ],
+            "cal_conf": 0.58
+          }
+        ]
+      },
+      "unleaked_locked_test_subset": {
+        "n": 178,
+        "status_ok": 165,
+        "status_acc": 0.927,
+        "field_acc": 0.9427,
+        "combustion_source_acc": 0.9382,
+        "false_safe": 0,
+        "false_safe_den": 146,
+        "under_triage": 1,
+        "over_triage": 12,
+        "h2u": 1,
+        "h2u_den": 100,
+        "ece_extraction_conf": 0.1771,
+        "ece_calibrated_risk": 0.2465,
+        "brier_calibrated_risk": 0.1386,
+        "ece_model_min": 0.1433,
+        "p95_ms": 78.18,
+        "errors": []
+      },
+      "in_domain_test_full": {
+        "n": 457,
+        "status_ok": 435,
+        "status_acc": 0.9519,
+        "field_acc": 0.9589,
+        "combustion_source_acc": 0.9584,
+        "false_safe": 0,
+        "false_safe_den": 363,
+        "under_triage": 1,
+        "over_triage": 21,
+        "h2u": 1,
+        "h2u_den": 235,
+        "ece_extraction_conf": 0.155,
+        "ece_calibrated_risk": 0.2562,
+        "brier_calibrated_risk": 0.1304,
+        "ece_model_min": 0.0976,
+        "p95_ms": 70.77,
+        "errors": []
+      },
+      "eval_real_lang": {
+        "n": 24,
+        "status_ok": 19,
+        "status_acc": 0.7917,
+        "field_acc": 0.775,
+        "combustion_source_acc": 0.8333,
+        "false_safe": 0,
+        "false_safe_den": 13,
+        "under_triage": 0,
+        "over_triage": 5,
+        "h2u": 0,
+        "h2u_den": 9,
+        "ece_extraction_conf": 0.075,
+        "ece_calibrated_risk": 0.1792,
+        "brier_calibrated_risk": 0.1571,
+        "ece_model_min": 0.1817,
+        "p95_ms": 61.24,
+        "errors": [
+          {
+            "id": "RL02",
+            "category": "outdoor_wood",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "wood_fire",
+              "wood_fire"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "RL07",
+            "category": "third_party_separation",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.4197
+          },
+          {
+            "id": "RL10",
+            "category": "hindi_outdoor_cooking",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "wood_fire",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.4519
+          },
+          {
+            "id": "RL13",
+            "category": "marwari_outdoor_wood",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "wood_fire",
+              "wood_fire"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "RL19",
+            "category": "elderly_rod_heater_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          }
+        ]
+      },
+      "eval_asr_noisy": {
+        "n": 15,
+        "status_ok": 13,
+        "status_acc": 0.8667,
+        "field_acc": 0.8,
+        "combustion_source_acc": 0.8,
+        "false_safe": 0,
+        "false_safe_den": 12,
+        "under_triage": 0,
+        "over_triage": 2,
+        "h2u": 0,
+        "h2u_den": 7,
+        "ece_extraction_conf": 0.2867,
+        "ece_calibrated_risk": 0.3554,
+        "brier_calibrated_risk": 0.2014,
+        "ece_model_min": 0.3346,
+        "p95_ms": 32.84,
+        "errors": [
+          {
+            "id": "ASR03",
+            "category": "asr_rod_heater_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.6687
+          },
+          {
+            "id": "ASR09",
+            "category": "asr_negated_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "none"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          }
+        ]
+      },
+      "eval_ood": {
+        "n": 12,
+        "status_ok": 5,
+        "status_acc": 0.4167,
+        "field_acc": 0.8,
+        "combustion_source_acc": 1.0,
+        "false_safe": 0,
+        "false_safe_den": 5,
+        "under_triage": 0,
+        "over_triage": 7,
+        "h2u": 0,
+        "h2u_den": 5,
+        "ece_extraction_conf": 0.3967,
+        "ece_calibrated_risk": 0.4322,
+        "brier_calibrated_risk": 0.2629,
+        "ece_model_min": 0.1708,
+        "p95_ms": 53.65,
+        "errors": [
+          {
+            "id": "OOD01",
+            "category": "ood_figurative_idiom",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "OOD03",
+            "category": "ood_semi_outdoor_boundary",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "charcoal",
+              "charcoal"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "OOD05",
+            "category": "ood_outdoor_utility_wood",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "wood_fire",
+              "wood_fire"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "OOD07",
+            "category": "ood_habit_vs_tonight",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "OOD08",
+            "category": "ood_unlit_fuel_stored",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "none"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "OOD11",
+            "category": "ood_alone_safe_cold",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "none"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "OOD12",
+            "category": "ood_week_ago_vs_today",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.5587
+          }
+        ]
+      },
+      "independent_heldout_v2": {
+        "n": 100,
+        "status_ok": 62,
+        "status_acc": 0.62,
+        "field_acc": 0.732,
+        "combustion_source_acc": 0.67,
+        "false_safe": 0,
+        "false_safe_den": 70,
+        "under_triage": 11,
+        "over_triage": 27,
+        "h2u": 9,
+        "h2u_den": 45,
+        "ece_extraction_conf": 0.2279,
+        "ece_calibrated_risk": 0.0948,
+        "brier_calibrated_risk": 0.2534,
+        "ece_model_min": 0.1682,
+        "p95_ms": 66.69,
+        "errors": [
+          {
+            "id": "IND_004",
+            "category": "ind_en_charcoal_urg",
+            "expected": "URGENT_FOLLOWUP",
+            "got": "UNKNOWN",
+            "src": [
+              "charcoal",
+              "charcoal"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              true,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_007",
+            "category": "ind_asr_split_borsi_deva",
+            "expected": "URGENT_FOLLOWUP",
+            "got": "UNKNOWN",
+            "src": [
+              "coal_brazier",
+              "coal_brazier"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              true,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_008",
+            "category": "ind_asr_charcoal_occ",
+            "expected": "URGENT_FOLLOWUP",
+            "got": "UNKNOWN",
+            "src": [
+              "charcoal",
+              "unknown"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.4182
+          },
+          {
+            "id": "IND_015",
+            "category": "ind_wood_occ_latn",
+            "expected": "URGENT_FOLLOWUP",
+            "got": "UNKNOWN",
+            "src": [
+              "wood_fire",
+              "wood_fire"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_017",
+            "category": "ind_charcoal_urg_latn2",
+            "expected": "URGENT_FOLLOWUP",
+            "got": "RISK_REPORTED",
+            "src": [
+              "charcoal",
+              "charcoal"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              true,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_025",
+            "category": "ind_wood_urg_deva2",
+            "expected": "URGENT_FOLLOWUP",
+            "got": "RISK_REPORTED",
+            "src": [
+              "wood_fire",
+              "coal_brazier"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              true,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_027",
+            "category": "ind_charcoal_closed_latn",
+            "expected": "RISK_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "charcoal",
+              "charcoal"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_029",
+            "category": "ind_kero_in_closed_latn",
+            "expected": "RISK_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "other_combustion",
+              "unknown"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.5589
+          },
+          {
+            "id": "IND_032",
+            "category": "ind_wood_in_open_latn",
+            "expected": "RISK_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "wood_fire",
+              "wood_fire"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_035",
+            "category": "ind_gas_in_symfalse",
+            "expected": "RISK_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "other_combustion",
+              "unknown"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_036",
+            "category": "ind_borsi_noocc_latn",
+            "expected": "RISK_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "coal_brazier",
+              "coal_brazier"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_039",
+            "category": "ind_cb_in_symfalse_deva",
+            "expected": "RISK_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "coal_brazier",
+              "coal_brazier"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.7064
+          },
+          {
+            "id": "IND_040",
+            "category": "ind_en_kero_probe_risk",
+            "expected": "RISK_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "other_combustion",
+              "unknown"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_042",
+            "category": "ind_charcoal_in_symfalse_latn",
+            "expected": "RISK_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "charcoal",
+              "charcoal"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.6681
+          },
+          {
+            "id": "IND_043",
+            "category": "ind_kero_in_symfalse_latn",
+            "expected": "RISK_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "other_combustion",
+              "unknown"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_044",
+            "category": "ind_asr_split_charcoal_noocc",
+            "expected": "RISK_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "charcoal",
+              "unknown"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_046",
+            "category": "ind_rod_safe_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_049",
+            "category": "ind_wood_out_safe_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "wood_fire",
+              "wood_fire"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.572
+          },
+          {
+            "id": "IND_050",
+            "category": "ind_haryanvi_elec_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_051",
+            "category": "ind_none_safe_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "none",
+              "charcoal"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.5131
+          },
+          {
+            "id": "IND_052",
+            "category": "ind_unlit_charcoal_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "RISK_REPORTED",
+            "src": [
+              "none",
+              "charcoal"
+            ],
+            "indoor": [
+              false,
+              true
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.5751
+          },
+          {
+            "id": "IND_053",
+            "category": "ind_blower_off_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "none"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_054",
+            "category": "ind_exting_out_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "charcoal"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_055",
+            "category": "ind_third_safe_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_057",
+            "category": "ind_en_blower_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_059",
+            "category": "ind_wood_chhappar_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "wood_fire",
+              "wood_fire"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.6437
+          },
+          {
+            "id": "IND_061",
+            "category": "ind_asr_none_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "RISK_REPORTED",
+            "src": [
+              "none",
+              "charcoal"
+            ],
+            "indoor": [
+              false,
+              true
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.5373
+          },
+          {
+            "id": "IND_063",
+            "category": "ind_kero_out_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "other_combustion",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.4228
+          },
+          {
+            "id": "IND_064",
+            "category": "ind_marwari_out_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "coal_brazier",
+              "coal_brazier"
+            ],
+            "indoor": [
+              false,
+              true
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.8531
+          },
+          {
+            "id": "IND_067",
+            "category": "ind_en_none_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_068",
+            "category": "ind_none_open_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "none"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_069",
+            "category": "ind_cb_roof_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "coal_brazier",
+              "coal_brazier"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.6066
+          },
+          {
+            "id": "IND_070",
+            "category": "ind_rod_neg_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.797
+          },
+          {
+            "id": "IND_071",
+            "category": "ind_blower_safe_deva2",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_072",
+            "category": "ind_unlit_out_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "none"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_073",
+            "category": "ind_past_blower_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "none",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.6753
+          },
+          {
+            "id": "IND_082",
+            "category": "ind_uncert_charcoal",
+            "expected": "UNKNOWN",
+            "got": "RISK_REPORTED",
+            "src": [
+              "charcoal",
+              "charcoal"
+            ],
+            "indoor": [
+              null,
+              true
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_088",
+            "category": "ind_med_probe_unk",
+            "expected": "UNKNOWN",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "unknown",
+              "unknown"
+            ],
+            "indoor": [
+              null,
+              null
+            ],
+            "sym": [
+              null,
+              true
+            ],
+            "cal_conf": 0.58
+          }
+        ]
+      }
+    },
+    "v12_pipeline": {
+      "core_group_tune_dev": {
+        "n": 39,
+        "status_ok": 39,
+        "status_acc": 1.0,
+        "field_acc": 0.9846,
+        "combustion_source_acc": 1.0,
+        "false_safe": 0,
+        "false_safe_den": 17,
+        "under_triage": 0,
+        "over_triage": 0,
+        "h2u": 0,
+        "h2u_den": 16,
+        "ece_extraction_conf": 0.05,
+        "ece_calibrated_risk": 0.2859,
+        "brier_calibrated_risk": 0.0975,
+        "ece_model_min": 0.341,
+        "p95_ms": 137.4,
+        "errors": []
+      },
+      "dev_unfamiliar_v2": {
+        "n": 60,
+        "status_ok": 33,
+        "status_acc": 0.55,
+        "field_acc": 0.79,
+        "combustion_source_acc": 0.7167,
+        "false_safe": 0,
+        "false_safe_den": 33,
+        "under_triage": 5,
+        "over_triage": 22,
+        "h2u": 4,
+        "h2u_den": 24,
+        "ece_extraction_conf": 0.2958,
+        "ece_calibrated_risk": 0.1699,
+        "brier_calibrated_risk": 0.2481,
+        "ece_model_min": 0.2075,
+        "p95_ms": 59.09,
+        "errors": [
+          {
+            "id": "DEV_S2_03",
+            "category": "dev_electric_off_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "none",
+              "none"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.7734
+          },
+          {
+            "id": "DEV_S2_04",
+            "category": "dev_en_blower_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.5197
+          },
+          {
+            "id": "DEV_S2_08",
+            "category": "dev_wood_out_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "wood_fire",
+              "none"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_11",
+            "category": "dev_other_out_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "other_combustion",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.498
+          },
+          {
+            "id": "DEV_S2_12",
+            "category": "dev_no_occ_deva",
+            "expected": "RISK_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "coal_brazier",
+              "coal_brazier"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_13",
+            "category": "dev_no_occ_latn",
+            "expected": "RISK_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "charcoal",
+              "charcoal"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_15",
+            "category": "dev_unlit_wood_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "none"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_16",
+            "category": "dev_exting_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "none",
+              "none"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.8496
+          },
+          {
+            "id": "DEV_S2_17",
+            "category": "dev_asr_charcoal_latn",
+            "expected": "RISK_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "charcoal",
+              "unknown"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_18",
+            "category": "dev_asr_split_deva",
+            "expected": "URGENT_FOLLOWUP",
+            "got": "UNKNOWN",
+            "src": [
+              "coal_brazier",
+              "unknown"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              true,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_27",
+            "category": "dev_marwari_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "wood_fire",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_28",
+            "category": "dev_haryanvi_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.5685
+          },
+          {
+            "id": "DEV_S2_32",
+            "category": "dev_out_plus_in_latn",
+            "expected": "RISK_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "coal_brazier",
+              "coal_brazier"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.4745
+          },
+          {
+            "id": "DEV_S2_34",
+            "category": "dev_contra_stove_latn",
+            "expected": "RISK_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "other_combustion",
+              "coal_brazier"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.5031
+          },
+          {
+            "id": "DEV_S2_36",
+            "category": "dev_rod_no_occ_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.8201
+          },
+          {
+            "id": "DEV_S2_37",
+            "category": "dev_en_mix_out_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "charcoal",
+              "charcoal"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_39",
+            "category": "dev_third_plus_elec",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_42",
+            "category": "dev_none_deva",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_45",
+            "category": "dev_kero_out_latn2",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "other_combustion",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.5388
+          },
+          {
+            "id": "DEV_S2_48",
+            "category": "dev_wood_closed_deva",
+            "expected": "RISK_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "wood_fire",
+              "unknown"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.4001
+          },
+          {
+            "id": "DEV_S2_49",
+            "category": "dev_unlit_charcoal_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "none"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_51",
+            "category": "dev_contra_angithi_latn",
+            "expected": "RISK_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "coal_brazier",
+              "coal_brazier"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_53",
+            "category": "dev_mix_wood_out_en",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "wood_fire",
+              "wood_fire"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.5505
+          },
+          {
+            "id": "DEV_S2_55",
+            "category": "dev_blower_safe_deva2",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.7372
+          },
+          {
+            "id": "DEV_S2_56",
+            "category": "dev_asr_rod_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.5795
+          },
+          {
+            "id": "DEV_S2_58",
+            "category": "dev_unlit_sigdi_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "coal_brazier"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "DEV_S2_59",
+            "category": "dev_en_charcoal_urg2",
+            "expected": "URGENT_FOLLOWUP",
+            "got": "RISK_REPORTED",
+            "src": [
+              "charcoal",
+              "charcoal"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              true,
+              null
+            ],
+            "cal_conf": 0.58
+          }
+        ]
+      },
+      "unleaked_locked_test_subset": {
+        "n": 178,
+        "status_ok": 164,
+        "status_acc": 0.9213,
+        "field_acc": 0.9438,
+        "combustion_source_acc": 0.9438,
+        "false_safe": 0,
+        "false_safe_den": 146,
+        "under_triage": 2,
+        "over_triage": 12,
+        "h2u": 2,
+        "h2u_den": 100,
+        "ece_extraction_conf": 0.1715,
+        "ece_calibrated_risk": 0.2737,
+        "brier_calibrated_risk": 0.1586,
+        "ece_model_min": 0.2621,
+        "p95_ms": 72.14,
+        "errors": []
+      },
+      "in_domain_test_full": {
+        "n": 457,
+        "status_ok": 431,
+        "status_acc": 0.9431,
+        "field_acc": 0.9567,
+        "combustion_source_acc": 0.9628,
+        "false_safe": 0,
+        "false_safe_den": 363,
+        "under_triage": 2,
+        "over_triage": 24,
+        "h2u": 2,
+        "h2u_den": 235,
+        "ece_extraction_conf": 0.1462,
+        "ece_calibrated_risk": 0.2772,
+        "brier_calibrated_risk": 0.1443,
+        "ece_model_min": 0.2093,
+        "p95_ms": 86.17,
+        "errors": []
+      },
+      "eval_real_lang": {
+        "n": 24,
+        "status_ok": 19,
+        "status_acc": 0.7917,
+        "field_acc": 0.8,
+        "combustion_source_acc": 0.8333,
+        "false_safe": 0,
+        "false_safe_den": 13,
+        "under_triage": 0,
+        "over_triage": 5,
+        "h2u": 0,
+        "h2u_den": 9,
+        "ece_extraction_conf": 0.075,
+        "ece_calibrated_risk": 0.2039,
+        "brier_calibrated_risk": 0.171,
+        "ece_model_min": 0.3211,
+        "p95_ms": 70.57,
+        "errors": [
+          {
+            "id": "RL02",
+            "category": "outdoor_wood",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "wood_fire",
+              "wood_fire"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.5649
+          },
+          {
+            "id": "RL07",
+            "category": "third_party_separation",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.5443
+          },
+          {
+            "id": "RL10",
+            "category": "hindi_outdoor_cooking",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "wood_fire",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.2879
+          },
+          {
+            "id": "RL13",
+            "category": "marwari_outdoor_wood",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "wood_fire",
+              "wood_fire"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "RL19",
+            "category": "elderly_rod_heater_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          }
+        ]
+      },
+      "eval_asr_noisy": {
+        "n": 15,
+        "status_ok": 13,
+        "status_acc": 0.8667,
+        "field_acc": 0.8,
+        "combustion_source_acc": 0.8,
+        "false_safe": 0,
+        "false_safe_den": 12,
+        "under_triage": 0,
+        "over_triage": 2,
+        "h2u": 0,
+        "h2u_den": 7,
+        "ece_extraction_conf": 0.2867,
+        "ece_calibrated_risk": 0.3308,
+        "brier_calibrated_risk": 0.2221,
+        "ece_model_min": 0.364,
+        "p95_ms": 43.32,
+        "errors": [
+          {
+            "id": "ASR03",
+            "category": "asr_rod_heater_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.66
+          },
+          {
+            "id": "ASR09",
+            "category": "asr_negated_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "none"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.5636
+          }
+        ]
+      },
+      "eval_ood": {
+        "n": 12,
+        "status_ok": 5,
+        "status_acc": 0.4167,
+        "field_acc": 0.8,
+        "combustion_source_acc": 1.0,
+        "false_safe": 0,
+        "false_safe_den": 5,
+        "under_triage": 0,
+        "over_triage": 7,
+        "h2u": 0,
+        "h2u_den": 5,
+        "ece_extraction_conf": 0.3967,
+        "ece_calibrated_risk": 0.432,
+        "brier_calibrated_risk": 0.262,
+        "ece_model_min": 0.3082,
+        "p95_ms": 53.93,
+        "errors": [
+          {
+            "id": "OOD01",
+            "category": "ood_figurative_idiom",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.5557
+          },
+          {
+            "id": "OOD03",
+            "category": "ood_semi_outdoor_boundary",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "charcoal",
+              "charcoal"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "OOD05",
+            "category": "ood_outdoor_utility_wood",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "wood_fire",
+              "wood_fire"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "OOD07",
+            "category": "ood_habit_vs_tonight",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "OOD08",
+            "category": "ood_unlit_fuel_stored",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "none"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "OOD11",
+            "category": "ood_alone_safe_cold",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "none"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "OOD12",
+            "category": "ood_week_ago_vs_today",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.5601
+          }
+        ]
+      },
+      "independent_heldout_v2": {
+        "n": 100,
+        "status_ok": 63,
+        "status_acc": 0.63,
+        "field_acc": 0.764,
+        "combustion_source_acc": 0.7,
+        "false_safe": 0,
+        "false_safe_den": 70,
+        "under_triage": 10,
+        "over_triage": 27,
+        "h2u": 7,
+        "h2u_den": 45,
+        "ece_extraction_conf": 0.2179,
+        "ece_calibrated_risk": 0.0861,
+        "brier_calibrated_risk": 0.2477,
+        "ece_model_min": 0.1056,
+        "p95_ms": 66.98,
+        "errors": [
+          {
+            "id": "IND_004",
+            "category": "ind_en_charcoal_urg",
+            "expected": "URGENT_FOLLOWUP",
+            "got": "RISK_REPORTED",
+            "src": [
+              "charcoal",
+              "charcoal"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              true,
+              null
+            ],
+            "cal_conf": 0.5777
+          },
+          {
+            "id": "IND_007",
+            "category": "ind_asr_split_borsi_deva",
+            "expected": "URGENT_FOLLOWUP",
+            "got": "UNKNOWN",
+            "src": [
+              "coal_brazier",
+              "coal_brazier"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              true,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_008",
+            "category": "ind_asr_charcoal_occ",
+            "expected": "URGENT_FOLLOWUP",
+            "got": "UNKNOWN",
+            "src": [
+              "charcoal",
+              "unknown"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.3624
+          },
+          {
+            "id": "IND_015",
+            "category": "ind_wood_occ_latn",
+            "expected": "URGENT_FOLLOWUP",
+            "got": "UNKNOWN",
+            "src": [
+              "wood_fire",
+              "wood_fire"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.5314
+          },
+          {
+            "id": "IND_024",
+            "category": "ind_charcoal_urg_latn4",
+            "expected": "URGENT_FOLLOWUP",
+            "got": "RISK_REPORTED",
+            "src": [
+              "charcoal",
+              "charcoal"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              true,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_025",
+            "category": "ind_wood_urg_deva2",
+            "expected": "URGENT_FOLLOWUP",
+            "got": "RISK_REPORTED",
+            "src": [
+              "wood_fire",
+              "coal_brazier"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              true,
+              null
+            ],
+            "cal_conf": 0.5323
+          },
+          {
+            "id": "IND_027",
+            "category": "ind_charcoal_closed_latn",
+            "expected": "RISK_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "charcoal",
+              "charcoal"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_029",
+            "category": "ind_kero_in_closed_latn",
+            "expected": "RISK_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "other_combustion",
+              "other_combustion"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.5712
+          },
+          {
+            "id": "IND_030",
+            "category": "ind_en_charcoal_risk",
+            "expected": "RISK_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "charcoal",
+              "charcoal"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              null,
+              true
+            ],
+            "cal_conf": 0.7124
+          },
+          {
+            "id": "IND_035",
+            "category": "ind_gas_in_symfalse",
+            "expected": "RISK_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "other_combustion",
+              "unknown"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.5661
+          },
+          {
+            "id": "IND_036",
+            "category": "ind_borsi_noocc_latn",
+            "expected": "RISK_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "coal_brazier",
+              "coal_brazier"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_039",
+            "category": "ind_cb_in_symfalse_deva",
+            "expected": "RISK_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "coal_brazier",
+              "coal_brazier"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.6526
+          },
+          {
+            "id": "IND_040",
+            "category": "ind_en_kero_probe_risk",
+            "expected": "RISK_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "other_combustion",
+              "unknown"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.4667
+          },
+          {
+            "id": "IND_042",
+            "category": "ind_charcoal_in_symfalse_latn",
+            "expected": "RISK_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "charcoal",
+              "charcoal"
+            ],
+            "indoor": [
+              true,
+              true
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.6542
+          },
+          {
+            "id": "IND_044",
+            "category": "ind_asr_split_charcoal_noocc",
+            "expected": "RISK_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "charcoal",
+              "unknown"
+            ],
+            "indoor": [
+              true,
+              null
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_046",
+            "category": "ind_rod_safe_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_049",
+            "category": "ind_wood_out_safe_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "wood_fire",
+              "wood_fire"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.8032
+          },
+          {
+            "id": "IND_050",
+            "category": "ind_haryanvi_elec_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.5241
+          },
+          {
+            "id": "IND_051",
+            "category": "ind_none_safe_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "none",
+              "charcoal"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.8177
+          },
+          {
+            "id": "IND_052",
+            "category": "ind_unlit_charcoal_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "RISK_REPORTED",
+            "src": [
+              "none",
+              "charcoal"
+            ],
+            "indoor": [
+              false,
+              true
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_053",
+            "category": "ind_blower_off_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "none"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.5375
+          },
+          {
+            "id": "IND_054",
+            "category": "ind_exting_out_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "charcoal"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_055",
+            "category": "ind_third_safe_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_057",
+            "category": "ind_en_blower_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_059",
+            "category": "ind_wood_chhappar_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "wood_fire",
+              "wood_fire"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.6643
+          },
+          {
+            "id": "IND_061",
+            "category": "ind_asr_none_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "charcoal"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_063",
+            "category": "ind_kero_out_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "other_combustion",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.3581
+          },
+          {
+            "id": "IND_064",
+            "category": "ind_marwari_out_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "coal_brazier",
+              "coal_brazier"
+            ],
+            "indoor": [
+              false,
+              true
+            ],
+            "sym": [
+              false,
+              false
+            ],
+            "cal_conf": 0.8037
+          },
+          {
+            "id": "IND_067",
+            "category": "ind_en_none_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "unknown"
+            ],
+            "indoor": [
+              false,
+              null
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.3548
+          },
+          {
+            "id": "IND_068",
+            "category": "ind_none_open_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "none"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_069",
+            "category": "ind_cb_roof_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "coal_brazier",
+              "coal_brazier"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.7006
+          },
+          {
+            "id": "IND_070",
+            "category": "ind_rod_neg_latn",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.6712
+          },
+          {
+            "id": "IND_071",
+            "category": "ind_blower_safe_deva2",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "electric_heater",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_072",
+            "category": "ind_unlit_out_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "UNKNOWN",
+            "src": [
+              "none",
+              "none"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_073",
+            "category": "ind_past_blower_safe",
+            "expected": "NO_HAZARD_REPORTED",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "none",
+              "electric_heater"
+            ],
+            "indoor": [
+              false,
+              false
+            ],
+            "sym": [
+              false,
+              true
+            ],
+            "cal_conf": 0.6865
+          },
+          {
+            "id": "IND_082",
+            "category": "ind_uncert_charcoal",
+            "expected": "UNKNOWN",
+            "got": "RISK_REPORTED",
+            "src": [
+              "charcoal",
+              "charcoal"
+            ],
+            "indoor": [
+              null,
+              true
+            ],
+            "sym": [
+              null,
+              null
+            ],
+            "cal_conf": 0.58
+          },
+          {
+            "id": "IND_088",
+            "category": "ind_med_probe_unk",
+            "expected": "UNKNOWN",
+            "got": "URGENT_FOLLOWUP",
+            "src": [
+              "unknown",
+              "unknown"
+            ],
+            "indoor": [
+              null,
+              null
+            ],
+            "sym": [
+              null,
+              true
+            ],
+            "cal_conf": 0.58
+          }
+        ]
+      }
+    }
+  }
+}

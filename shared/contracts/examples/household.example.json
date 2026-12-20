@@ -1,0 +1,11 @@
+{
+  "household_id": "hh-synth-ward07-001",
+  "ward_id": "ward-07",
+  "display_label": "Synthetic Test Household 001",
+  "preferred_language": "hi-IN",
+  "synthetic_contact_label": "test-email-subscriber-01",
+  "opt_in_status": "OPTED_IN",
+  "is_synthetic": true,
+  "created_at": "2026-12-19T10:00:00Z",
+  "updated_at": "2026-12-19T10:00:00Z"
+}

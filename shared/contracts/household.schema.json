@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://khidki.local/schemas/household.schema.json",
+  "title": "Household",
+  "description": "Synthetic household record stored in khidki_households. Real PII and unverified citizen phone numbers are forbidden.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "household_id",
+    "ward_id",
+    "display_label",
+    "preferred_language",
+    "synthetic_contact_label",
+    "opt_in_status",
+    "is_synthetic",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "household_id": { "type": "string", "pattern": "^hh-synth-[a-z0-9-]{3,32}$" },
+    "ward_id": { "type": "string", "pattern": "^ward-[a-z0-9-]{1,24}$" },
+    "display_label": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "preferred_language": { "type": "string", "enum": ["hi-IN", "en-IN"] },
+    "synthetic_contact_label": { "type": "string", "pattern": "^test-[a-z0-9-]{3,40}$" },
+    "opt_in_status": { "type": "string", "enum": ["OPTED_IN", "OPTED_OUT"] },
+    "is_synthetic": { "type": "boolean", "const": true },
+    "created_at": { "$ref": "common-enums.schema.json#/$defs/UtcTimestamp" },
+    "updated_at": { "$ref": "common-enums.schema.json#/$defs/UtcTimestamp" }
+  }
+}

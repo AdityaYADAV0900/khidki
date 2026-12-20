@@ -1,0 +1,57 @@
+{
+  "checkin_id": "chk-01jh000000000001",
+  "household_id": "hh-synth-ward07-001",
+  "ward_id": "ward-07",
+  "trigger_source": "manual_sim",
+  "processing_state": "ASSESSED",
+  "input_mode": "text",
+  "active_attempt_id": null,
+  "upload_state": "NONE",
+  "audio_s3_key": null,
+  "transcribe_job_name": null,
+  "processing_deadline_at": null,
+  "extracted_facts": {
+    "household_id": "hh-synth-ward07-001",
+    "combustion_source": "coal_brazier",
+    "indoor_use": true,
+    "ventilation_reported": "open",
+    "occupants_at_risk": true,
+    "symptoms_reported": true,
+    "confidence": 0.93,
+    "uncertain_fields": [],
+    "extraction_status": "complete",
+    "flags": [],
+    "transcript": "अंगीठी अंदर जल रही है, खिड़की खुली है पर चक्कर आ रहा है"
+  },
+  "assessment": {
+    "risk_classification": "EMERGENCY_PATHWAY",
+    "emergency_flag": true,
+    "matched_rule_ids": ["TP-001"],
+    "rule_version": "1.0.0",
+    "safety_message_id": "EMG-001",
+    "source_references": ["PENDING_CLINICIAN_AND_OFFICIAL_REVIEW"],
+    "message_approval_status": "PENDING_REVIEW",
+    "safety_message_text": null,
+    "emergency_help": {
+      "title": "Immediate Fresh Air & Emergency Help",
+      "evacuation_instruction": "Move everyone outdoors to fresh air immediately and seek urgent medical care. Do not stay indoors.",
+      "helpline_numbers": ["112 (Emergency Response Support System)", "108 (Ambulance - Synthetic Demo Notice)"],
+      "always_available": true
+    },
+    "non_detector_disclaimer": "Khidki is not a carbon monoxide detector and cannot verify household safety.",
+    "assessed_at": "2026-12-19T18:30:05Z"
+  },
+  "notification_state": "DISPATCH_ATTEMPTED",
+  "sns_lock_expires_at": null,
+  "sns_message_id": "sns-msg-synth-0001",
+  "failure_reason": null,
+  "emergency_help": {
+    "title": "Immediate Fresh Air & Emergency Help",
+    "evacuation_instruction": "Move everyone outdoors to fresh air immediately and seek urgent medical care. Do not stay indoors.",
+    "helpline_numbers": ["112 (Emergency Response Support System)", "108 (Ambulance - Synthetic Demo Notice)"],
+    "always_available": true
+  },
+  "non_detector_disclaimer": "Khidki is not a carbon monoxide detector and cannot verify household safety.",
+  "created_at": "2026-12-19T18:25:00Z",
+  "updated_at": "2026-12-19T18:30:06Z"
+}

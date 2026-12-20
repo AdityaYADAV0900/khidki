@@ -1,0 +1,131 @@
+/* ==========================================================================
+   KHIDKI – Angithi Alert | ASHA Winter Glow & Animation Styles
+   ========================================================================== */
+
+@keyframes ashaAuroraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+    opacity: 0.9;
+  }
+}
+
+@keyframes ashaGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.25), 0 16px 40px rgba(8, 20, 46, 0.35), inset 0 1px 0 rgba(224, 242, 254, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(125, 211, 252, 0.42), 0 20px 48px rgba(8, 20, 46, 0.42), inset 0 1px 0 rgba(224, 242, 254, 0.38);
+  }
+}
+
+@keyframes ashaCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.asha-aurora-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    radial-gradient(circle at 16% 24%, rgba(56, 189, 248, 0.22) 0%, transparent 42%),
+    radial-gradient(circle at 84% 72%, rgba(125, 211, 252, 0.2) 0%, transparent 45%),
+    radial-gradient(circle at 60% 18%, rgba(245, 158, 11, 0.12) 0%, transparent 38%);
+  animation: ashaAuroraDrift 9s ease-in-out infinite;
+}
+
+.asha-glow-card {
+  border-color: rgba(125, 211, 252, 0.45) !important;
+  animation: floatSlow 5s ease-in-out infinite, ashaGlowPulse 4.5s ease-in-out infinite;
+}
+
+.asha-btn-glow {
+  box-shadow: 0 0 22px rgba(245, 158, 11, 0.42), 0 6px 16px rgba(245, 158, 11, 0.24);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.asha-btn-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(251, 191, 36, 0.65), 0 10px 22px rgba(245, 158, 11, 0.34);
+}
+
+/* ASHA Dashboard Winter Banner & Cards */
+.asha-dash-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #0B1D40 0%, #133163 55%, #0E4B75 100%);
+  color: #F0F7FF;
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  box-shadow: 0 14px 36px rgba(8, 20, 46, 0.18), 0 0 28px rgba(56, 189, 248, 0.16);
+}
+
+.asha-dash-banner-content {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.asha-dash-kpis > * {
+  animation: ashaCardReveal 420ms ease-out both;
+}
+.asha-dash-kpis > *:nth-child(1) { animation-delay: 40ms; }
+.asha-dash-kpis > *:nth-child(2) { animation-delay: 100ms; }
+.asha-dash-kpis > *:nth-child(3) { animation-delay: 160ms; }
+.asha-dash-kpis > *:nth-child(4) { animation-delay: 220ms; }
+
+.asha-dash-kpis .stat-card:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 10px 26px rgba(2, 132, 199, 0.16), 0 0 16px rgba(56, 189, 248, 0.18);
+}
+
+.asha-hh-card {
+  padding: 1.15rem 1.25rem;
+  border-radius: 12px;
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  animation: ashaCardReveal 380ms ease-out both;
+}
+
+.asha-hh-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 10px 24px rgba(2, 132, 199, 0.12), 0 0 14px rgba(56, 189, 248, 0.14);
+}
+
+@media (max-width: 768px) {
+  .asha-dash-banner {
+    padding: 1.15rem 1rem;
+  }
+  .asha-hh-card {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .asha-hh-card .btn,
+  .asha-hh-card select.form-control {
+    flex: 1 1 auto;
+  }
+}

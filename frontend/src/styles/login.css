@@ -1,0 +1,205 @@
+/* ==========================================================================
+   KHIDKI – Angithi Alert | Premium Winter Login Page Styles
+   ========================================================================== */
+
+.login-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  background: radial-gradient(ellipse at 50% 10%, #163366 0%, #091632 55%, #050C1D 100%);
+  color: #F0F7FF;
+  overflow: hidden;
+}
+
+.login-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(11, 23, 51, 0.18) 0%, rgba(8, 19, 43, 0.42) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.login-back-link {
+  position: relative;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #BAE6FD;
+  font-size: 0.84rem;
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+  transition: color 150ms ease;
+}
+
+.login-back-link:hover {
+  color: #FBBF24;
+}
+
+.login-card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 440px;
+  background: rgba(11, 23, 51, 0.68);
+  backdrop-filter: blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid rgba(186, 230, 253, 0.34);
+  border-radius: 18px;
+  padding: 1.85rem 1.85rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 36px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(224, 242, 254, 0.22);
+  animation: loginCardEnter 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes loginCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.login-brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
+  color: #101B33;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.32);
+}
+
+.login-heading {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 0.35rem;
+}
+
+.login-subtitle {
+  font-size: 0.88rem;
+  color: #BAE6FD;
+  margin-bottom: 1.5rem;
+}
+
+.login-input-wrap {
+  position: relative;
+}
+
+.login-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 2.6rem 0 2.5rem;
+  border-radius: 10px;
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  background: rgba(6, 13, 31, 0.68);
+  color: #F8FAFC;
+  font-size: 0.88rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.login-input::placeholder {
+  color: #7FA3C9;
+}
+
+.login-input:focus {
+  outline: none;
+  border-color: #38BDF8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+.login-input-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #7FA3C9;
+  pointer-events: none;
+}
+
+.login-eye-btn {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94A3B8;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-eye-btn:hover {
+  color: #F8FAFC;
+}
+
+.login-error-banner {
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(220, 38, 38, 0.16);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #FECACA;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.login-field-error {
+  font-size: 0.74rem;
+  color: #FCA5A5;
+  margin-top: 0.25rem;
+}
+
+.login-demo-note {
+  margin-top: 1.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(125, 211, 252, 0.18);
+  font-size: 0.76rem;
+  color: #BAE6FD;
+  line-height: 1.55;
+}
+
+.spin-anim {
+  animation: spinLoader 0.8s linear infinite;
+}
+
+@keyframes spinLoader {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 480px) {
+  .login-page {
+    padding: 1.25rem 0.9rem;
+  }
+  .login-card {
+    padding: 1.5rem 1.2rem;
+    border-radius: 14px;
+  }
+  .login-heading {
+    font-size: 1.4rem;
+  }
+}

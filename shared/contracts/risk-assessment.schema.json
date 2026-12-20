@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://khidki.local/schemas/risk-assessment.schema.json",
+  "title": "RiskAssessmentResult",
+  "description": "Deterministic safety evaluation output produced exclusively by risk_engine. Unapproved advice remains blocked.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "risk_classification",
+    "emergency_flag",
+    "matched_rule_ids",
+    "rule_version",
+    "safety_message_id",
+    "source_references",
+    "message_approval_status",
+    "safety_message_text",
+    "emergency_help",
+    "non_detector_disclaimer",
+    "assessed_at"
+  ],
+  "properties": {
+    "risk_classification": { "$ref": "common-enums.schema.json#/$defs/RiskClassification" },
+    "emergency_flag": { "type": "boolean" },
+    "matched_rule_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^[A-Z]{2,6}-\\d{3}$" }
+    },
+    "rule_version": { "type": "string", "minLength": 1 },
+    "safety_message_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Z]{2,6}-\\d{3}$"
+    },
+    "source_references": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "message_approval_status": { "$ref": "common-enums.schema.json#/$defs/MessageApprovalStatus" },
+    "safety_message_text": {
+      "anyOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "null" }
+      ],
+      "description": "Must be null when message_approval_status is PENDING_REVIEW or BLOCKED; nonempty string when APPROVED."
+    },
+    "emergency_help": { "$ref": "common-enums.schema.json#/$defs/StaticEmergencyHelp" },
+    "non_detector_disclaimer": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Explicit notice that Khidki is not a CO detector and cannot verify household safety."
+    },
+    "assessed_at": { "$ref": "common-enums.schema.json#/$defs/UtcTimestamp" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": ["risk_classification"],
+        "properties": { "risk_classification": { "const": "EMERGENCY_PATHWAY" } }
+      },
+      "then": {
+        "required": ["emergency_flag"],
+        "properties": { "emergency_flag": { "const": true } }
+      }
+    },
+    {
+      "if": {
+        "required": ["emergency_flag"],
+        "properties": { "emergency_flag": { "const": true } }
+      },
+      "then": {
+        "required": ["risk_classification"],
+        "properties": { "risk_classification": { "const": "EMERGENCY_PATHWAY" } }
+      }
+    },
+    {
+      "if": {
+        "required": ["message_approval_status"],
+        "properties": {
+          "message_approval_status": { "enum": ["PENDING_REVIEW", "BLOCKED"] }
+        }
+      },
+      "then": {
+        "required": ["safety_message_text"],
+        "properties": { "safety_message_text": { "type": "null" } }
+      }
+    },
+    {
+      "if": {
+        "required": ["message_approval_status"],
+        "properties": { "message_approval_status": { "const": "APPROVED" } }
+      },
+      "then": {
+        "required": ["safety_message_text", "safety_message_id", "source_references"],
+        "properties": {
+          "safety_message_text": { "type": "string", "minLength": 1 },
+          "safety_message_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Z]{2,6}-\\d{3}$"
+          },
+          "source_references": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  ]
+}

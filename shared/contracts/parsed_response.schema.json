@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://khidki.local/schemas/parsed_response.schema.json",
+  "title": "ParsedExtraction",
+  "description": "Khidki canonical fact-extraction contract (compatible with ParsedResponse v1.0). LLM extracts facts only; no safety classifications or advice fields permitted. Missing/unknown fields must use null or 'unknown', never false.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "household_id",
+    "combustion_source",
+    "indoor_use",
+    "ventilation_reported",
+    "occupants_at_risk",
+    "symptoms_reported",
+    "confidence",
+    "uncertain_fields",
+    "extraction_status",
+    "flags"
+  ],
+  "properties": {
+    "household_id": { "type": "string", "minLength": 1 },
+    "combustion_source": {
+      "type": "string",
+      "enum": [
+        "coal_brazier",
+        "wood_fire",
+        "charcoal",
+        "other_combustion",
+        "electric_heater",
+        "none",
+        "unknown"
+      ],
+      "description": "Environmental indicator of heating/fuel source; 'unknown' when absent or unclear."
+    },
+    "indoor_use": {
+      "type": ["boolean", "null"],
+      "description": "true=indoors, false=explicitly outdoors, null=unknown or missing (never coerce missing to false)."
+    },
+    "ventilation_reported": {
+      "type": "string",
+      "enum": ["open", "closed", "unknown"],
+      "description": "Environmental indicator of reported room ventilation."
+    },
+    "occupants_at_risk": {
+      "type": ["boolean", "null"],
+      "description": "true=vulnerable/sleeping occupants present, false=explicitly absent, null=unknown or missing."
+    },
+    "symptoms_reported": {
+      "type": ["boolean", "null"],
+      "description": "Symptom indicator distinct from environment: true=any CO-compatible symptom reported, false=explicitly denied, null=unknown or missing."
+    },
+    "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "uncertain_fields": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "combustion_source",
+          "indoor_use",
+          "ventilation_reported",
+          "occupants_at_risk",
+          "symptoms_reported"
+        ]
+      }
+    },
+    "extraction_status": {
+      "type": "string",
+      "enum": ["complete", "partial", "failed"]
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "contradiction",
+          "unsupported_request",
+          "myth_belief",
+          "no_response",
+          "unintelligible",
+          "dialect"
+        ]
+      }
+    },
+    "transcript": { "type": "string" }
+  }
+}

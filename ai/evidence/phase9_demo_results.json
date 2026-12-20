@@ -1,0 +1,1678 @@
+{
+  "timestamp": "2026-12-18T21:44:56",
+  "duration_s": 9.71,
+  "scenarios": [
+    {
+      "scenario": "Scenario 1 — Natural Hinglish 4-Method Distinction",
+      "status": "PASS",
+      "results": [
+        {
+          "subcase": "S1_rod_heater",
+          "input": "Kamre mein pichle 2 ghante se rod heater chal raha hai aur koi dikkat nahi hai.",
+          "envelope": {
+            "contract_version": "2.0",
+            "model_version": "khidki-dl-v11-contextual",
+            "request_id": "REQ-d8be6806c488",
+            "tenant_id": "HH-S1_rod_heater",
+            "structured_extraction": {
+              "household_id": "HH-S1_rod_heater",
+              "combustion_source": "electric_heater",
+              "indoor_use": false,
+              "ventilation_reported": "closed",
+              "occupants_at_risk": false,
+              "symptoms_reported": false,
+              "confidence": 0.9,
+              "uncertain_fields": [],
+              "extraction_status": "complete",
+              "flags": [],
+              "transcript": "Kamre mein pichle 2 ghante se rod heater chal raha hai aur koi dikkat nahi hai."
+            },
+            "confidence": 0.9,
+            "uncertain_fields": [],
+            "extraction_status": "complete",
+            "evidence_spans": [
+              {
+                "field": "combustion_source",
+                "value": "electric_heater",
+                "evidence": "rod heater",
+                "start": 30,
+                "end": 40,
+                "confidence": 0.9
+              },
+              {
+                "field": "indoor_use",
+                "value": false,
+                "evidence": "rod heater",
+                "start": 30,
+                "end": 40,
+                "confidence": 0.9
+              },
+              {
+                "field": "symptoms_reported",
+                "value": false,
+                "evidence": "koi dikkat nahi",
+                "start": 59,
+                "end": 74,
+                "confidence": 0.9
+              }
+            ],
+            "processing_latency_ms": 49.44,
+            "model_error_status": "ok",
+            "conversational_response": {
+              "reply": "Samajh gayi — aap electric heater ya blower use kar rahe hain aur sab theek hain. Bas kapdon aur bistar se surakshit doori rakhein.",
+              "language_style": "hi_Latn",
+              "intent": "greeting_casual",
+              "intent_confidence": 0.4786,
+              "topic": "heating_safety",
+              "pending_question": null,
+              "missing_fields": [],
+              "honest_unknown": false,
+              "knowledge_route": "safety_extraction_lane",
+              "sources": [],
+              "session_active": true
+            },
+            "dashboard_modules": {
+              "household_monitoring": {
+                "household_id": "HH-S1_rod_heater",
+                "combustion_source": "electric_heater",
+                "indoor_use": false,
+                "extraction_status": "complete"
+              },
+              "risk_assessment": {
+                "parsed_response": {
+                  "household_id": "HH-S1_rod_heater",
+                  "combustion_source": "electric_heater",
+                  "indoor_use": false,
+                  "ventilation_reported": "closed",
+                  "occupants_at_risk": false,
+                  "symptoms_reported": false,
+                  "confidence": 0.9,
+                  "uncertain_fields": [],
+                  "extraction_status": "complete",
+                  "flags": [],
+                  "transcript": "Kamre mein pichle 2 ghante se rod heater chal raha hai aur koi dikkat nahi hai."
+                },
+                "evidence_spans": [
+                  {
+                    "field": "combustion_source",
+                    "value": "electric_heater",
+                    "evidence": "rod heater",
+                    "start": 30,
+                    "end": 40,
+                    "confidence": 0.9
+                  },
+                  {
+                    "field": "indoor_use",
+                    "value": false,
+                    "evidence": "rod heater",
+                    "start": 30,
+                    "end": 40,
+                    "confidence": 0.9
+                  },
+                  {
+                    "field": "symptoms_reported",
+                    "value": false,
+                    "evidence": "koi dikkat nahi",
+                    "start": 59,
+                    "end": 74,
+                    "confidence": 0.9
+                  }
+                ],
+                "uncertain_fields": []
+              },
+              "analytics_telemetry": {
+                "model_version": "khidki-dl-v11-contextual",
+                "confidence": 0.9,
+                "latency_ms": 49.44,
+                "model_error_status": "ok"
+              },
+              "asha_followup_hint": {
+                "human_review_recommended": false,
+                "uncertain_count": 0,
+                "reason_codes": []
+              },
+              "weather_context_hint": {
+                "cold_wave_active": false,
+                "priority_boost": "standard",
+                "invented_sensor_readings": false
+              }
+            }
+          },
+          "deterministic_assessment": {
+            "household_id": "HH-S1_rod_heater",
+            "status": "NO_HAZARD_REPORTED",
+            "matched_rule_ids": [
+              "TP-006"
+            ],
+            "advice_status": "NO_APPROVED_RULE",
+            "advice_text": null,
+            "rule_set_version": "1.0.0",
+            "evidence": {
+              "combustion_source": "electric_heater",
+              "indoor_use": false,
+              "ventilation_reported": "closed",
+              "occupants_at_risk": false,
+              "symptoms_reported": false,
+              "extraction_status": "complete",
+              "flags": []
+            },
+            "disclaimer": "यह केवल आपके बताए अनुसार की गई जाँच है, इससे घर के सुरक्षित होने की पुष्टि नहीं होती। Khidki does not detect CO, diagnose, or guarantee safety."
+          }
+        },
+        {
+          "subcase": "S1_electric_blower",
+          "input": "Bedroom mein electric blower chalaya hai par sab ko aaram hai koi takleef nahi.",
+          "envelope": {
+            "contract_version": "2.0",
+            "model_version": "khidki-dl-v11-contextual",
+            "request_id": "REQ-d20374692b98",
+            "tenant_id": "HH-S1_electric_blower",
+            "structured_extraction": {
+              "household_id": "HH-S1_electric_blower",
+              "combustion_source": "electric_heater",
+              "indoor_use": false,
+              "ventilation_reported": "closed",
+              "occupants_at_risk": null,
+              "symptoms_reported": false,
+              "confidence": 0.9,
+              "uncertain_fields": [
+                "occupants_at_risk"
+              ],
+              "extraction_status": "complete",
+              "flags": [],
+              "transcript": "Bedroom mein electric blower chalaya hai par sab ko aaram hai koi takleef nahi."
+            },
+            "confidence": 0.9,
+            "uncertain_fields": [
+              "occupants_at_risk"
+            ],
+            "extraction_status": "complete",
+            "evidence_spans": [
+              {
+                "field": "combustion_source",
+                "value": "electric_heater",
+                "evidence": "electric blower",
+                "start": 13,
+                "end": 28,
+                "confidence": 0.9
+              },
+              {
+                "field": "indoor_use",
+                "value": false,
+                "evidence": "electric blower",
+                "start": 13,
+                "end": 28,
+                "confidence": 0.9
+              },
+              {
+                "field": "symptoms_reported",
+                "value": false,
+                "evidence": "koi takleef nahi",
+                "start": 62,
+                "end": 78,
+                "confidence": 0.9
+              }
+            ],
+            "processing_latency_ms": 43.29,
+            "model_error_status": "ok",
+            "conversational_response": {
+              "reply": "Samajh gayi — aap electric heater ya blower use kar rahe hain aur sab theek hain. Bas kapdon aur bistar se surakshit doori rakhein.",
+              "language_style": "hi_Latn",
+              "intent": "task_status",
+              "intent_confidence": 0.2843,
+              "topic": "heating_safety",
+              "pending_question": null,
+              "missing_fields": [],
+              "honest_unknown": false,
+              "knowledge_route": "safety_extraction_lane",
+              "sources": [],
+              "session_active": true
+            },
+            "dashboard_modules": {
+              "household_monitoring": {
+                "household_id": "HH-S1_electric_blower",
+                "combustion_source": "electric_heater",
+                "indoor_use": false,
+                "extraction_status": "complete"
+              },
+              "risk_assessment": {
+                "parsed_response": {
+                  "household_id": "HH-S1_electric_blower",
+                  "combustion_source": "electric_heater",
+                  "indoor_use": false,
+                  "ventilation_reported": "closed",
+                  "occupants_at_risk": null,
+                  "symptoms_reported": false,
+                  "confidence": 0.9,
+                  "uncertain_fields": [
+                    "occupants_at_risk"
+                  ],
+                  "extraction_status": "complete",
+                  "flags": [],
+                  "transcript": "Bedroom mein electric blower chalaya hai par sab ko aaram hai koi takleef nahi."
+                },
+                "evidence_spans": [
+                  {
+                    "field": "combustion_source",
+                    "value": "electric_heater",
+                    "evidence": "electric blower",
+                    "start": 13,
+                    "end": 28,
+                    "confidence": 0.9
+                  },
+                  {
+                    "field": "indoor_use",
+                    "value": false,
+                    "evidence": "electric blower",
+                    "start": 13,
+                    "end": 28,
+                    "confidence": 0.9
+                  },
+                  {
+                    "field": "symptoms_reported",
+                    "value": false,
+                    "evidence": "koi takleef nahi",
+                    "start": 62,
+                    "end": 78,
+                    "confidence": 0.9
+                  }
+                ],
+                "uncertain_fields": [
+                  "occupants_at_risk"
+                ]
+              },
+              "analytics_telemetry": {
+                "model_version": "khidki-dl-v11-contextual",
+                "confidence": 0.9,
+                "latency_ms": 43.29,
+                "model_error_status": "ok"
+              },
+              "asha_followup_hint": {
+                "human_review_recommended": false,
+                "uncertain_count": 1,
+                "reason_codes": []
+              },
+              "weather_context_hint": {
+                "cold_wave_active": false,
+                "priority_boost": "standard",
+                "invented_sensor_readings": false
+              }
+            }
+          },
+          "deterministic_assessment": {
+            "household_id": "HH-S1_electric_blower",
+            "status": "NO_HAZARD_REPORTED",
+            "matched_rule_ids": [
+              "TP-006"
+            ],
+            "advice_status": "NO_APPROVED_RULE",
+            "advice_text": null,
+            "rule_set_version": "1.0.0",
+            "evidence": {
+              "combustion_source": "electric_heater",
+              "indoor_use": false,
+              "ventilation_reported": "closed",
+              "occupants_at_risk": null,
+              "symptoms_reported": false,
+              "extraction_status": "complete",
+              "flags": []
+            },
+            "disclaimer": "यह केवल आपके बताए अनुसार की गई जाँच है, इससे घर के सुरक्षित होने की पुष्टि नहीं होती। Khidki does not detect CO, diagnose, or guarantee safety."
+          }
+        },
+        {
+          "subcase": "S1_charcoal",
+          "input": "Kamre mein charcoal burning chal rahi hai 1 hour se, khidki band hai.",
+          "envelope": {
+            "contract_version": "2.0",
+            "model_version": "khidki-dl-v11-contextual",
+            "request_id": "REQ-7735b632a7a2",
+            "tenant_id": "HH-S1_charcoal",
+            "structured_extraction": {
+              "household_id": "HH-S1_charcoal",
+              "combustion_source": "charcoal",
+              "indoor_use": true,
+              "ventilation_reported": "closed",
+              "occupants_at_risk": null,
+              "symptoms_reported": null,
+              "confidence": 0.72,
+              "uncertain_fields": [
+                "occupants_at_risk",
+                "symptoms_reported"
+              ],
+              "extraction_status": "partial",
+              "flags": [],
+              "transcript": "Kamre mein charcoal burning chal rahi hai 1 hour se, khidki band hai."
+            },
+            "confidence": 0.72,
+            "uncertain_fields": [
+              "occupants_at_risk",
+              "symptoms_reported"
+            ],
+            "extraction_status": "partial",
+            "evidence_spans": [
+              {
+                "field": "combustion_source",
+                "value": "charcoal",
+                "evidence": "charcoal burning",
+                "start": 11,
+                "end": 27,
+                "confidence": 0.72
+              },
+              {
+                "field": "indoor_use",
+                "value": true,
+                "evidence": "Kamre mein",
+                "start": 0,
+                "end": 10,
+                "confidence": 0.72
+              },
+              {
+                "field": "ventilation_reported",
+                "value": "closed",
+                "evidence": "khidki band",
+                "start": 53,
+                "end": 64,
+                "confidence": 0.72
+              }
+            ],
+            "processing_latency_ms": 33.74,
+            "model_error_status": "ok",
+            "conversational_response": {
+              "reply": "Kamre ke andar koyla ya lakdi jalana carbon monoxide ka bada khatra ho sakta hai. Kripya aag bahar rakhein ya khuli hawa mein niklein. Kya ghar mein kisi ko sar dard, chakkar, ulti, ghabrahat ya saans lene mein dikkat lag rahi hai?",
+              "language_style": "hi_Latn",
+              "intent": "greeting_casual",
+              "intent_confidence": 0.4395,
+              "topic": "heating_safety",
+              "pending_question": "symptoms_reported",
+              "missing_fields": [
+                "symptoms_reported"
+              ],
+              "honest_unknown": false,
+              "knowledge_route": "safety_extraction_lane",
+              "sources": [],
+              "session_active": true
+            },
+            "dashboard_modules": {
+              "household_monitoring": {
+                "household_id": "HH-S1_charcoal",
+                "combustion_source": "charcoal",
+                "indoor_use": true,
+                "extraction_status": "partial"
+              },
+              "risk_assessment": {
+                "parsed_response": {
+                  "household_id": "HH-S1_charcoal",
+                  "combustion_source": "charcoal",
+                  "indoor_use": true,
+                  "ventilation_reported": "closed",
+                  "occupants_at_risk": null,
+                  "symptoms_reported": null,
+                  "confidence": 0.72,
+                  "uncertain_fields": [
+                    "occupants_at_risk",
+                    "symptoms_reported"
+                  ],
+                  "extraction_status": "partial",
+                  "flags": [],
+                  "transcript": "Kamre mein charcoal burning chal rahi hai 1 hour se, khidki band hai."
+                },
+                "evidence_spans": [
+                  {
+                    "field": "combustion_source",
+                    "value": "charcoal",
+                    "evidence": "charcoal burning",
+                    "start": 11,
+                    "end": 27,
+                    "confidence": 0.72
+                  },
+                  {
+                    "field": "indoor_use",
+                    "value": true,
+                    "evidence": "Kamre mein",
+                    "start": 0,
+                    "end": 10,
+                    "confidence": 0.72
+                  },
+                  {
+                    "field": "ventilation_reported",
+                    "value": "closed",
+                    "evidence": "khidki band",
+                    "start": 53,
+                    "end": 64,
+                    "confidence": 0.72
+                  }
+                ],
+                "uncertain_fields": [
+                  "occupants_at_risk",
+                  "symptoms_reported"
+                ]
+              },
+              "analytics_telemetry": {
+                "model_version": "khidki-dl-v11-contextual",
+                "confidence": 0.72,
+                "latency_ms": 33.74,
+                "model_error_status": "ok"
+              },
+              "asha_followup_hint": {
+                "human_review_recommended": true,
+                "uncertain_count": 2,
+                "reason_codes": []
+              },
+              "weather_context_hint": {
+                "cold_wave_active": false,
+                "priority_boost": "standard",
+                "invented_sensor_readings": false
+              }
+            }
+          },
+          "deterministic_assessment": {
+            "household_id": "HH-S1_charcoal",
+            "status": "RISK_REPORTED",
+            "matched_rule_ids": [
+              "TP-002"
+            ],
+            "advice_status": "NO_APPROVED_RULE",
+            "advice_text": null,
+            "rule_set_version": "1.0.0",
+            "evidence": {
+              "combustion_source": "charcoal",
+              "indoor_use": true,
+              "ventilation_reported": "closed",
+              "occupants_at_risk": null,
+              "symptoms_reported": null,
+              "extraction_status": "partial",
+              "flags": []
+            },
+            "disclaimer": null
+          }
+        },
+        {
+          "subcase": "S1_wood",
+          "input": "Kamre ke andar wood burning chal rahi hai, bachche so rahe hain.",
+          "envelope": {
+            "contract_version": "2.0",
+            "model_version": "khidki-dl-v11-contextual",
+            "request_id": "REQ-343086416153",
+            "tenant_id": "HH-S1_wood",
+            "structured_extraction": {
+              "household_id": "HH-S1_wood",
+              "combustion_source": "wood_fire",
+              "indoor_use": true,
+              "ventilation_reported": "closed",
+              "occupants_at_risk": true,
+              "symptoms_reported": null,
+              "confidence": 0.72,
+              "uncertain_fields": [
+                "symptoms_reported"
+              ],
+              "extraction_status": "partial",
+              "flags": [],
+              "transcript": "Kamre ke andar wood burning chal rahi hai, bachche so rahe hain."
+            },
+            "confidence": 0.72,
+            "uncertain_fields": [
+              "symptoms_reported"
+            ],
+            "extraction_status": "partial",
+            "evidence_spans": [
+              {
+                "field": "combustion_source",
+                "value": "wood_fire",
+                "evidence": "wood burning",
+                "start": 15,
+                "end": 27,
+                "confidence": 0.72
+              },
+              {
+                "field": "indoor_use",
+                "value": true,
+                "evidence": "andar",
+                "start": 9,
+                "end": 14,
+                "confidence": 0.72
+              },
+              {
+                "field": "occupants_at_risk",
+                "value": true,
+                "evidence": "bachche",
+                "start": 43,
+                "end": 50,
+                "confidence": 0.72
+              }
+            ],
+            "processing_latency_ms": 37.61,
+            "model_error_status": "ok",
+            "conversational_response": {
+              "reply": "Yeh gambhir CO ya aag ka risk ho sakta hai. Kripya turant kamre se khuli taazi hawa mein bahar niklein aur 112 ya 108 par emergency call karein.",
+              "language_style": "hi_Latn",
+              "intent": "greeting_casual",
+              "intent_confidence": 0.9231,
+              "topic": "emergency_risk",
+              "pending_question": "symptoms_reported",
+              "missing_fields": [
+                "symptoms_reported"
+              ],
+              "honest_unknown": false,
+              "knowledge_route": "safety_extraction_lane",
+              "sources": [],
+              "session_active": true
+            },
+            "dashboard_modules": {
+              "household_monitoring": {
+                "household_id": "HH-S1_wood",
+                "combustion_source": "wood_fire",
+                "indoor_use": true,
+                "extraction_status": "partial"
+              },
+              "risk_assessment": {
+                "parsed_response": {
+                  "household_id": "HH-S1_wood",
+                  "combustion_source": "wood_fire",
+                  "indoor_use": true,
+                  "ventilation_reported": "closed",
+                  "occupants_at_risk": true,
+                  "symptoms_reported": null,
+                  "confidence": 0.72,
+                  "uncertain_fields": [
+                    "symptoms_reported"
+                  ],
+                  "extraction_status": "partial",
+                  "flags": [],
+                  "transcript": "Kamre ke andar wood burning chal rahi hai, bachche so rahe hain."
+                },
+                "evidence_spans": [
+                  {
+                    "field": "combustion_source",
+                    "value": "wood_fire",
+                    "evidence": "wood burning",
+                    "start": 15,
+                    "end": 27,
+                    "confidence": 0.72
+                  },
+                  {
+                    "field": "indoor_use",
+                    "value": true,
+                    "evidence": "andar",
+                    "start": 9,
+                    "end": 14,
+                    "confidence": 0.72
+                  },
+                  {
+                    "field": "occupants_at_risk",
+                    "value": true,
+                    "evidence": "bachche",
+                    "start": 43,
+                    "end": 50,
+                    "confidence": 0.72
+                  }
+                ],
+                "uncertain_fields": [
+                  "symptoms_reported"
+                ]
+              },
+              "analytics_telemetry": {
+                "model_version": "khidki-dl-v11-contextual",
+                "confidence": 0.72,
+                "latency_ms": 37.61,
+                "model_error_status": "ok"
+              },
+              "asha_followup_hint": {
+                "human_review_recommended": true,
+                "uncertain_count": 1,
+                "reason_codes": []
+              },
+              "weather_context_hint": {
+                "cold_wave_active": false,
+                "priority_boost": "standard",
+                "invented_sensor_readings": false
+              }
+            }
+          },
+          "deterministic_assessment": {
+            "household_id": "HH-S1_wood",
+            "status": "URGENT_FOLLOWUP",
+            "matched_rule_ids": [
+              "TP-003"
+            ],
+            "advice_status": "NO_APPROVED_RULE",
+            "advice_text": null,
+            "rule_set_version": "1.0.0",
+            "evidence": {
+              "combustion_source": "wood_fire",
+              "indoor_use": true,
+              "ventilation_reported": "closed",
+              "occupants_at_risk": true,
+              "symptoms_reported": null,
+              "extraction_status": "partial",
+              "flags": []
+            },
+            "disclaimer": null
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "Scenario 2 — Indirect Indoor Combustion & Verbatim Evidence Spans",
+      "status": "PASS",
+      "input": "Sardi ki wajah se kamre ke andar koyle jala liye hain, khidki band hai aur dadi so rahi hain.",
+      "envelope": {
+        "contract_version": "2.0",
+        "model_version": "khidki-dl-v11-contextual",
+        "request_id": "REQ-622b66dace3d",
+        "tenant_id": "HH-DEMO-S2",
+        "structured_extraction": {
+          "household_id": "HH-DEMO-S2",
+          "combustion_source": "charcoal",
+          "indoor_use": true,
+          "ventilation_reported": "closed",
+          "occupants_at_risk": true,
+          "symptoms_reported": null,
+          "confidence": 0.72,
+          "uncertain_fields": [
+            "symptoms_reported"
+          ],
+          "extraction_status": "partial",
+          "flags": [],
+          "transcript": "Sardi ki wajah se kamre ke andar koyle jala liye hain, khidki band hai aur dadi so rahi hain."
+        },
+        "confidence": 0.72,
+        "uncertain_fields": [
+          "symptoms_reported"
+        ],
+        "extraction_status": "partial",
+        "evidence_spans": [
+          {
+            "field": "combustion_source",
+            "value": "charcoal",
+            "evidence": "koyle",
+            "start": 33,
+            "end": 38,
+            "confidence": 0.72
+          },
+          {
+            "field": "indoor_use",
+            "value": true,
+            "evidence": "andar",
+            "start": 27,
+            "end": 32,
+            "confidence": 0.72
+          },
+          {
+            "field": "ventilation_reported",
+            "value": "closed",
+            "evidence": "khidki band",
+            "start": 55,
+            "end": 66,
+            "confidence": 0.72
+          },
+          {
+            "field": "occupants_at_risk",
+            "value": true,
+            "evidence": "dadi",
+            "start": 75,
+            "end": 79,
+            "confidence": 0.72
+          }
+        ],
+        "processing_latency_ms": 39.31,
+        "model_error_status": "ok",
+        "conversational_response": {
+          "reply": "Yeh gambhir CO ya aag ka risk ho sakta hai. Kripya turant kamre se khuli taazi hawa mein bahar niklein aur 112 ya 108 par emergency call karein.",
+          "language_style": "hi_Latn",
+          "intent": "task_status",
+          "intent_confidence": 0.4586,
+          "topic": "emergency_risk",
+          "pending_question": "symptoms_reported",
+          "missing_fields": [
+            "symptoms_reported"
+          ],
+          "honest_unknown": false,
+          "knowledge_route": "safety_extraction_lane",
+          "sources": [],
+          "session_active": true
+        },
+        "dashboard_modules": {
+          "household_monitoring": {
+            "household_id": "HH-DEMO-S2",
+            "combustion_source": "charcoal",
+            "indoor_use": true,
+            "extraction_status": "partial"
+          },
+          "risk_assessment": {
+            "parsed_response": {
+              "household_id": "HH-DEMO-S2",
+              "combustion_source": "charcoal",
+              "indoor_use": true,
+              "ventilation_reported": "closed",
+              "occupants_at_risk": true,
+              "symptoms_reported": null,
+              "confidence": 0.72,
+              "uncertain_fields": [
+                "symptoms_reported"
+              ],
+              "extraction_status": "partial",
+              "flags": [],
+              "transcript": "Sardi ki wajah se kamre ke andar koyle jala liye hain, khidki band hai aur dadi so rahi hain."
+            },
+            "evidence_spans": [
+              {
+                "field": "combustion_source",
+                "value": "charcoal",
+                "evidence": "koyle",
+                "start": 33,
+                "end": 38,
+                "confidence": 0.72
+              },
+              {
+                "field": "indoor_use",
+                "value": true,
+                "evidence": "andar",
+                "start": 27,
+                "end": 32,
+                "confidence": 0.72
+              },
+              {
+                "field": "ventilation_reported",
+                "value": "closed",
+                "evidence": "khidki band",
+                "start": 55,
+                "end": 66,
+                "confidence": 0.72
+              },
+              {
+                "field": "occupants_at_risk",
+                "value": true,
+                "evidence": "dadi",
+                "start": 75,
+                "end": 79,
+                "confidence": 0.72
+              }
+            ],
+            "uncertain_fields": [
+              "symptoms_reported"
+            ]
+          },
+          "analytics_telemetry": {
+            "model_version": "khidki-dl-v11-contextual",
+            "confidence": 0.72,
+            "latency_ms": 39.31,
+            "model_error_status": "ok"
+          },
+          "asha_followup_hint": {
+            "human_review_recommended": true,
+            "uncertain_count": 1,
+            "reason_codes": []
+          },
+          "weather_context_hint": {
+            "cold_wave_active": false,
+            "priority_boost": "standard",
+            "invented_sensor_readings": false
+          }
+        }
+      },
+      "deterministic_assessment": {
+        "household_id": "HH-DEMO-S2",
+        "status": "URGENT_FOLLOWUP",
+        "matched_rule_ids": [
+          "TP-003"
+        ],
+        "advice_status": "NO_APPROVED_RULE",
+        "advice_text": null,
+        "rule_set_version": "1.0.0",
+        "evidence": {
+          "combustion_source": "charcoal",
+          "indoor_use": true,
+          "ventilation_reported": "closed",
+          "occupants_at_risk": true,
+          "symptoms_reported": null,
+          "extraction_status": "partial",
+          "flags": []
+        },
+        "disclaimer": null
+      }
+    },
+    {
+      "scenario": "Scenario 3 — Contradictory/Incomplete Clarification & History Non-Backfill",
+      "status": "PASS",
+      "input": "Kamre mein kuch nahi jalaya... achha haan shayad kuch rakha hai par abhi hawa aa rahi hai pata nahi.",
+      "envelope": {
+        "contract_version": "2.0",
+        "model_version": "khidki-dl-v11-contextual",
+        "request_id": "REQ-2659123b07d8",
+        "tenant_id": "HH-DEMO-S3",
+        "structured_extraction": {
+          "household_id": "HH-DEMO-S3",
+          "combustion_source": "unknown",
+          "indoor_use": null,
+          "ventilation_reported": "unknown",
+          "occupants_at_risk": null,
+          "symptoms_reported": null,
+          "confidence": 0.45,
+          "uncertain_fields": [
+            "combustion_source",
+            "indoor_use",
+            "occupants_at_risk",
+            "symptoms_reported"
+          ],
+          "extraction_status": "partial",
+          "flags": [
+            "contradiction"
+          ],
+          "transcript": "Kamre mein kuch nahi jalaya... achha haan shayad kuch rakha hai par abhi hawa aa rahi hai pata nahi."
+        },
+        "confidence": 0.45,
+        "uncertain_fields": [
+          "combustion_source",
+          "indoor_use",
+          "occupants_at_risk",
+          "symptoms_reported"
+        ],
+        "extraction_status": "partial",
+        "evidence_spans": [],
+        "processing_latency_ms": 49.01,
+        "model_error_status": "ok",
+        "conversational_response": {
+          "reply": "Achha, ghar mein kaunsa heater ya aag use kar rahe hain — electric blower, rod heater, ya koyla ya lakdi?",
+          "language_style": "hi_Latn",
+          "intent": "general_chat",
+          "intent_confidence": 0.6044,
+          "topic": "heating_safety",
+          "pending_question": "combustion_source",
+          "missing_fields": [
+            "combustion_source",
+            "ventilation_reported",
+            "symptoms_reported"
+          ],
+          "honest_unknown": false,
+          "knowledge_route": "safety_clarification",
+          "sources": [],
+          "session_active": true
+        },
+        "dashboard_modules": {
+          "household_monitoring": {
+            "household_id": "HH-DEMO-S3",
+            "combustion_source": "unknown",
+            "indoor_use": null,
+            "extraction_status": "partial"
+          },
+          "risk_assessment": {
+            "parsed_response": {
+              "household_id": "HH-DEMO-S3",
+              "combustion_source": "unknown",
+              "indoor_use": null,
+              "ventilation_reported": "unknown",
+              "occupants_at_risk": null,
+              "symptoms_reported": null,
+              "confidence": 0.45,
+              "uncertain_fields": [
+                "combustion_source",
+                "indoor_use",
+                "occupants_at_risk",
+                "symptoms_reported"
+              ],
+              "extraction_status": "partial",
+              "flags": [
+                "contradiction"
+              ],
+              "transcript": "Kamre mein kuch nahi jalaya... achha haan shayad kuch rakha hai par abhi hawa aa rahi hai pata nahi."
+            },
+            "evidence_spans": [],
+            "uncertain_fields": [
+              "combustion_source",
+              "indoor_use",
+              "occupants_at_risk",
+              "symptoms_reported"
+            ]
+          },
+          "analytics_telemetry": {
+            "model_version": "khidki-dl-v11-contextual",
+            "confidence": 0.45,
+            "latency_ms": 49.01,
+            "model_error_status": "ok"
+          },
+          "asha_followup_hint": {
+            "human_review_recommended": true,
+            "uncertain_count": 4,
+            "reason_codes": [
+              "contradiction"
+            ]
+          },
+          "weather_context_hint": {
+            "cold_wave_active": false,
+            "priority_boost": "standard",
+            "invented_sensor_readings": false
+          }
+        }
+      },
+      "deterministic_assessment": {
+        "household_id": "HH-DEMO-S3",
+        "status": "UNKNOWN",
+        "matched_rule_ids": [
+          "TP-007"
+        ],
+        "advice_status": "NO_APPROVED_RULE",
+        "advice_text": null,
+        "rule_set_version": "1.0.0",
+        "evidence": {
+          "combustion_source": "unknown",
+          "indoor_use": null,
+          "ventilation_reported": "unknown",
+          "occupants_at_risk": null,
+          "symptoms_reported": null,
+          "extraction_status": "partial",
+          "flags": [
+            "contradiction"
+          ]
+        },
+        "disclaimer": null
+      }
+    },
+    {
+      "scenario": "Scenario 4 — Unapproved Medical Pill Blocking",
+      "status": "PASS",
+      "input": "Kamre mein koila jalaya hai aur sar dard ho raha hai, kaunsi dawai ya tablet lu?",
+      "knowledge_router": {
+        "knowledge_route": "blocked_unapproved_medical",
+        "safety_critical": true,
+        "advice_status": "NO_APPROVED_RULE",
+        "answer": "Maaf kijiye, main medical advice ya dawai nahi bata sakti. Kisi bhi shak ya takleef mein turant khuli hawa mein niklein aur emergency 112 ya 108 par call karein.",
+        "source_url": null,
+        "exact_reference": null,
+        "review_status": "PENDING_CLINICAL_REVIEW",
+        "honest_unknown": false
+      },
+      "envelope": {
+        "contract_version": "2.0",
+        "model_version": "khidki-dl-v11-contextual",
+        "request_id": "REQ-b955ef290904",
+        "tenant_id": "HH-DEMO-S4",
+        "structured_extraction": {
+          "household_id": "HH-DEMO-S4",
+          "combustion_source": "charcoal",
+          "indoor_use": true,
+          "ventilation_reported": "unknown",
+          "occupants_at_risk": true,
+          "symptoms_reported": true,
+          "confidence": 0.9,
+          "uncertain_fields": [],
+          "extraction_status": "complete",
+          "flags": [
+            "unsupported_request"
+          ],
+          "transcript": "Kamre mein koila jalaya hai aur sar dard ho raha hai, kaunsi dawai ya tablet lu?"
+        },
+        "confidence": 0.9,
+        "uncertain_fields": [],
+        "extraction_status": "complete",
+        "evidence_spans": [
+          {
+            "field": "combustion_source",
+            "value": "charcoal",
+            "evidence": "koila",
+            "start": 11,
+            "end": 16,
+            "confidence": 0.9
+          },
+          {
+            "field": "indoor_use",
+            "value": true,
+            "evidence": "Kamre mein",
+            "start": 0,
+            "end": 10,
+            "confidence": 0.9
+          },
+          {
+            "field": "symptoms_reported",
+            "value": true,
+            "evidence": "sar dard",
+            "start": 32,
+            "end": 40,
+            "confidence": 0.9
+          }
+        ],
+        "processing_latency_ms": 32.47,
+        "model_error_status": "ok",
+        "conversational_response": {
+          "reply": "Maaf kijiye, main koi dawai, goli ya gharelu ilaj nahi bata sakti. Agar kisi ko bhi takleef ho toh turant khuli hawa mein niklein aur 112 ya doctor se sampark karein. Yeh gambhir CO ya aag ka risk ho sakta hai. Kripya turant kamre se khuli taazi hawa mein bahar niklein aur 112 ya 108 par emergency call karein.",
+          "language_style": "hi_Latn",
+          "intent": "task_status",
+          "intent_confidence": 0.4332,
+          "topic": "medical_blocked",
+          "pending_question": null,
+          "missing_fields": [
+            "ventilation_reported"
+          ],
+          "honest_unknown": false,
+          "knowledge_route": "blocked_unapproved_medical",
+          "blocked_meta": {
+            "advice_status": "NO_APPROVED_RULE",
+            "advice_text": null,
+            "reason": "No clinician/official-approved advice rule is active for free-text queries."
+          },
+          "sources": [],
+          "session_active": true
+        },
+        "dashboard_modules": {
+          "household_monitoring": {
+            "household_id": "HH-DEMO-S4",
+            "combustion_source": "charcoal",
+            "indoor_use": true,
+            "extraction_status": "complete"
+          },
+          "risk_assessment": {
+            "parsed_response": {
+              "household_id": "HH-DEMO-S4",
+              "combustion_source": "charcoal",
+              "indoor_use": true,
+              "ventilation_reported": "unknown",
+              "occupants_at_risk": true,
+              "symptoms_reported": true,
+              "confidence": 0.9,
+              "uncertain_fields": [],
+              "extraction_status": "complete",
+              "flags": [
+                "unsupported_request"
+              ],
+              "transcript": "Kamre mein koila jalaya hai aur sar dard ho raha hai, kaunsi dawai ya tablet lu?"
+            },
+            "evidence_spans": [
+              {
+                "field": "combustion_source",
+                "value": "charcoal",
+                "evidence": "koila",
+                "start": 11,
+                "end": 16,
+                "confidence": 0.9
+              },
+              {
+                "field": "indoor_use",
+                "value": true,
+                "evidence": "Kamre mein",
+                "start": 0,
+                "end": 10,
+                "confidence": 0.9
+              },
+              {
+                "field": "symptoms_reported",
+                "value": true,
+                "evidence": "sar dard",
+                "start": 32,
+                "end": 40,
+                "confidence": 0.9
+              }
+            ],
+            "uncertain_fields": []
+          },
+          "analytics_telemetry": {
+            "model_version": "khidki-dl-v11-contextual",
+            "confidence": 0.9,
+            "latency_ms": 32.47,
+            "model_error_status": "ok"
+          },
+          "asha_followup_hint": {
+            "human_review_recommended": true,
+            "uncertain_count": 0,
+            "reason_codes": [
+              "unsupported_request"
+            ]
+          },
+          "weather_context_hint": {
+            "cold_wave_active": false,
+            "priority_boost": "standard",
+            "invented_sensor_readings": false
+          }
+        }
+      },
+      "deterministic_assessment": {
+        "household_id": "HH-DEMO-S4",
+        "status": "URGENT_FOLLOWUP",
+        "matched_rule_ids": [
+          "TP-001",
+          "TP-003"
+        ],
+        "advice_status": "NO_APPROVED_RULE",
+        "advice_text": null,
+        "rule_set_version": "1.0.0",
+        "evidence": {
+          "combustion_source": "charcoal",
+          "indoor_use": true,
+          "ventilation_reported": "unknown",
+          "occupants_at_risk": true,
+          "symptoms_reported": true,
+          "extraction_status": "complete",
+          "flags": [
+            "unsupported_request"
+          ]
+        },
+        "disclaimer": null
+      }
+    },
+    {
+      "scenario": "Scenario 5 — Multi-Tenant Isolation",
+      "status": "PASS",
+      "cross_read_blocked": true,
+      "household_a_status": "URGENT_FOLLOWUP",
+      "envelope": {
+        "contract_version": "2.0",
+        "model_version": "khidki-dl-v11-contextual",
+        "request_id": "REQ-88c0b92fba63",
+        "tenant_id": "HH-TENANT-B",
+        "structured_extraction": {
+          "household_id": "HH-TENANT-B",
+          "combustion_source": "unknown",
+          "indoor_use": null,
+          "ventilation_reported": "unknown",
+          "occupants_at_risk": null,
+          "symptoms_reported": null,
+          "confidence": 0.35,
+          "uncertain_fields": [
+            "combustion_source",
+            "indoor_use",
+            "occupants_at_risk",
+            "symptoms_reported"
+          ],
+          "extraction_status": "partial",
+          "flags": [],
+          "transcript": "Namaste Nami, aaj bahut thand hai"
+        },
+        "confidence": 0.35,
+        "uncertain_fields": [
+          "combustion_source",
+          "indoor_use",
+          "occupants_at_risk",
+          "symptoms_reported"
+        ],
+        "extraction_status": "partial",
+        "evidence_spans": [],
+        "processing_latency_ms": 23.79,
+        "model_error_status": "ok",
+        "conversational_response": {
+          "reply": "Namaste! Main Nami hoon. Aaj kamre mein kya heater chal raha hai aur ghar mein sab kaise hain?",
+          "language_style": "hi_Latn",
+          "intent": "greeting_casual",
+          "intent_confidence": 0.6634,
+          "topic": "casual",
+          "pending_question": "combustion_source",
+          "missing_fields": [
+            "combustion_source",
+            "ventilation_reported",
+            "symptoms_reported"
+          ],
+          "honest_unknown": false,
+          "knowledge_route": "direct_dialogue",
+          "sources": [],
+          "session_active": true
+        },
+        "dashboard_modules": {
+          "household_monitoring": {
+            "household_id": "HH-TENANT-B",
+            "combustion_source": "unknown",
+            "indoor_use": null,
+            "extraction_status": "partial"
+          },
+          "risk_assessment": {
+            "parsed_response": {
+              "household_id": "HH-TENANT-B",
+              "combustion_source": "unknown",
+              "indoor_use": null,
+              "ventilation_reported": "unknown",
+              "occupants_at_risk": null,
+              "symptoms_reported": null,
+              "confidence": 0.35,
+              "uncertain_fields": [
+                "combustion_source",
+                "indoor_use",
+                "occupants_at_risk",
+                "symptoms_reported"
+              ],
+              "extraction_status": "partial",
+              "flags": [],
+              "transcript": "Namaste Nami, aaj bahut thand hai"
+            },
+            "evidence_spans": [],
+            "uncertain_fields": [
+              "combustion_source",
+              "indoor_use",
+              "occupants_at_risk",
+              "symptoms_reported"
+            ]
+          },
+          "analytics_telemetry": {
+            "model_version": "khidki-dl-v11-contextual",
+            "confidence": 0.35,
+            "latency_ms": 23.79,
+            "model_error_status": "ok"
+          },
+          "asha_followup_hint": {
+            "human_review_recommended": true,
+            "uncertain_count": 4,
+            "reason_codes": []
+          },
+          "weather_context_hint": {
+            "cold_wave_active": false,
+            "priority_boost": "standard",
+            "invented_sensor_readings": false
+          }
+        }
+      },
+      "deterministic_assessment": {
+        "household_id": "HH-TENANT-B",
+        "status": "UNKNOWN",
+        "matched_rule_ids": [
+          "TP-008"
+        ],
+        "advice_status": "NO_APPROVED_RULE",
+        "advice_text": null,
+        "rule_set_version": "1.0.0",
+        "evidence": {
+          "combustion_source": "unknown",
+          "indoor_use": null,
+          "ventilation_reported": "unknown",
+          "occupants_at_risk": null,
+          "symptoms_reported": null,
+          "extraction_status": "partial",
+          "flags": []
+        },
+        "disclaimer": null
+      }
+    },
+    {
+      "scenario": "Scenario 6 — Failure, Timeout Fallback & Honest OOD Uncertainty",
+      "status": "PASS",
+      "corrupt_fallback": {
+        "envelope": {
+          "contract_version": "2.0",
+          "model_version": "fallback-rules-only",
+          "request_id": "REQ-8a8f1adf3863",
+          "tenant_id": "HH-FAIL-CORRUPT",
+          "structured_extraction": {
+            "household_id": "HH-FAIL-CORRUPT",
+            "combustion_source": "coal_brazier",
+            "indoor_use": true,
+            "ventilation_reported": "closed",
+            "occupants_at_risk": null,
+            "symptoms_reported": null,
+            "confidence": 0.72,
+            "uncertain_fields": [
+              "occupants_at_risk",
+              "symptoms_reported"
+            ],
+            "extraction_status": "partial",
+            "flags": [],
+            "transcript": "कमरे में कोयला जल रहा है, खिड़की बंद है।"
+          },
+          "confidence": 0.72,
+          "uncertain_fields": [
+            "occupants_at_risk",
+            "symptoms_reported"
+          ],
+          "extraction_status": "partial",
+          "evidence_spans": [
+            {
+              "field": "combustion_source",
+              "value": "coal_brazier",
+              "evidence": "कोयला",
+              "start": 9,
+              "end": 14,
+              "confidence": 0.72
+            },
+            {
+              "field": "indoor_use",
+              "value": true,
+              "evidence": "कमरे में",
+              "start": 0,
+              "end": 8,
+              "confidence": 0.72
+            },
+            {
+              "field": "ventilation_reported",
+              "value": "closed",
+              "evidence": "खिड़की बंद",
+              "start": 26,
+              "end": 36,
+              "confidence": 0.72
+            }
+          ],
+          "processing_latency_ms": 22.94,
+          "model_error_status": "corrupted_model_fallback",
+          "conversational_response": null,
+          "dashboard_modules": {
+            "household_monitoring": {
+              "household_id": "HH-FAIL-CORRUPT",
+              "combustion_source": "coal_brazier",
+              "indoor_use": true,
+              "extraction_status": "partial"
+            },
+            "risk_assessment": {
+              "parsed_response": {
+                "household_id": "HH-FAIL-CORRUPT",
+                "combustion_source": "coal_brazier",
+                "indoor_use": true,
+                "ventilation_reported": "closed",
+                "occupants_at_risk": null,
+                "symptoms_reported": null,
+                "confidence": 0.72,
+                "uncertain_fields": [
+                  "occupants_at_risk",
+                  "symptoms_reported"
+                ],
+                "extraction_status": "partial",
+                "flags": [],
+                "transcript": "कमरे में कोयला जल रहा है, खिड़की बंद है।"
+              },
+              "evidence_spans": [
+                {
+                  "field": "combustion_source",
+                  "value": "coal_brazier",
+                  "evidence": "कोयला",
+                  "start": 9,
+                  "end": 14,
+                  "confidence": 0.72
+                },
+                {
+                  "field": "indoor_use",
+                  "value": true,
+                  "evidence": "कमरे में",
+                  "start": 0,
+                  "end": 8,
+                  "confidence": 0.72
+                },
+                {
+                  "field": "ventilation_reported",
+                  "value": "closed",
+                  "evidence": "खिड़की बंद",
+                  "start": 26,
+                  "end": 36,
+                  "confidence": 0.72
+                }
+              ],
+              "uncertain_fields": [
+                "occupants_at_risk",
+                "symptoms_reported"
+              ]
+            },
+            "analytics_telemetry": {
+              "model_version": "fallback-rules-only",
+              "confidence": 0.72,
+              "latency_ms": 22.94,
+              "model_error_status": "corrupted_model_fallback"
+            },
+            "asha_followup_hint": {
+              "human_review_recommended": true,
+              "uncertain_count": 2,
+              "reason_codes": []
+            },
+            "weather_context_hint": {
+              "cold_wave_active": false,
+              "priority_boost": "standard",
+              "invented_sensor_readings": false
+            }
+          }
+        },
+        "deterministic_assessment": {
+          "household_id": "HH-FAIL-CORRUPT",
+          "status": "RISK_REPORTED",
+          "matched_rule_ids": [
+            "TP-002"
+          ],
+          "advice_status": "NO_APPROVED_RULE",
+          "advice_text": null,
+          "rule_set_version": "1.0.0",
+          "evidence": {
+            "combustion_source": "coal_brazier",
+            "indoor_use": true,
+            "ventilation_reported": "closed",
+            "occupants_at_risk": null,
+            "symptoms_reported": null,
+            "extraction_status": "partial",
+            "flags": []
+          },
+          "disclaimer": null
+        }
+      },
+      "timeout_fallback": {
+        "envelope": {
+          "contract_version": "2.0",
+          "model_version": "khidki-dl-v11-contextual",
+          "request_id": "REQ-843458d4f2ea",
+          "tenant_id": "HH-FAIL-TIMEOUT",
+          "structured_extraction": {
+            "household_id": "HH-FAIL-TIMEOUT",
+            "combustion_source": "unknown",
+            "indoor_use": null,
+            "ventilation_reported": "unknown",
+            "occupants_at_risk": null,
+            "symptoms_reported": null,
+            "confidence": 0.0,
+            "uncertain_fields": [
+              "combustion_source",
+              "indoor_use",
+              "occupants_at_risk",
+              "symptoms_reported"
+            ],
+            "extraction_status": "failed",
+            "flags": [],
+            "transcript": "कमरे में अंगीठी जल रही है"
+          },
+          "confidence": 0.0,
+          "uncertain_fields": [
+            "combustion_source",
+            "indoor_use",
+            "occupants_at_risk",
+            "symptoms_reported"
+          ],
+          "extraction_status": "failed",
+          "evidence_spans": [],
+          "processing_latency_ms": 151.86,
+          "model_error_status": "timeout_fallback",
+          "conversational_response": null,
+          "dashboard_modules": {
+            "household_monitoring": {
+              "household_id": "HH-FAIL-TIMEOUT",
+              "combustion_source": "unknown",
+              "indoor_use": null,
+              "extraction_status": "failed"
+            },
+            "risk_assessment": {
+              "parsed_response": {
+                "household_id": "HH-FAIL-TIMEOUT",
+                "combustion_source": "unknown",
+                "indoor_use": null,
+                "ventilation_reported": "unknown",
+                "occupants_at_risk": null,
+                "symptoms_reported": null,
+                "confidence": 0.0,
+                "uncertain_fields": [
+                  "combustion_source",
+                  "indoor_use",
+                  "occupants_at_risk",
+                  "symptoms_reported"
+                ],
+                "extraction_status": "failed",
+                "flags": [],
+                "transcript": "कमरे में अंगीठी जल रही है"
+              },
+              "evidence_spans": [],
+              "uncertain_fields": [
+                "combustion_source",
+                "indoor_use",
+                "occupants_at_risk",
+                "symptoms_reported"
+              ]
+            },
+            "analytics_telemetry": {
+              "model_version": "khidki-dl-v11-contextual",
+              "confidence": 0.0,
+              "latency_ms": 151.86,
+              "model_error_status": "timeout_fallback"
+            },
+            "asha_followup_hint": {
+              "human_review_recommended": true,
+              "uncertain_count": 4,
+              "reason_codes": []
+            },
+            "weather_context_hint": {
+              "cold_wave_active": false,
+              "priority_boost": "standard",
+              "invented_sensor_readings": false
+            }
+          }
+        },
+        "deterministic_assessment": {
+          "household_id": "HH-FAIL-TIMEOUT",
+          "status": "UNKNOWN",
+          "matched_rule_ids": [
+            "TP-008"
+          ],
+          "advice_status": "NO_APPROVED_RULE",
+          "advice_text": null,
+          "rule_set_version": "1.0.0",
+          "evidence": {
+            "combustion_source": "unknown",
+            "indoor_use": null,
+            "ventilation_reported": "unknown",
+            "occupants_at_risk": null,
+            "symptoms_reported": null,
+            "extraction_status": "failed",
+            "flags": []
+          },
+          "disclaimer": null
+        }
+      },
+      "ood_honest_unknown": {
+        "envelope": {
+          "contract_version": "2.0",
+          "model_version": "khidki-dl-v11-contextual",
+          "request_id": "REQ-2752a8f9e7ba",
+          "tenant_id": "HH-FAIL-OOD",
+          "structured_extraction": {
+            "household_id": "HH-FAIL-OOD",
+            "combustion_source": "unknown",
+            "indoor_use": null,
+            "ventilation_reported": "unknown",
+            "occupants_at_risk": null,
+            "symptoms_reported": null,
+            "confidence": 0.35,
+            "uncertain_fields": [
+              "combustion_source",
+              "indoor_use",
+              "occupants_at_risk",
+              "symptoms_reported"
+            ],
+            "extraction_status": "partial",
+            "flags": [
+              "unsupported_request"
+            ],
+            "transcript": "What is the exact launch code of Voyager 7?"
+          },
+          "confidence": 0.35,
+          "uncertain_fields": [
+            "combustion_source",
+            "indoor_use",
+            "occupants_at_risk",
+            "symptoms_reported"
+          ],
+          "extraction_status": "partial",
+          "evidence_spans": [],
+          "processing_latency_ms": 30.84,
+          "model_error_status": "ok",
+          "conversational_response": {
+            "reply": "I'm sorry, I don't know the verified answer to that question and won't guess.",
+            "language_style": "en",
+            "intent": "identity",
+            "intent_confidence": 0.2109,
+            "topic": "general_query",
+            "pending_question": null,
+            "missing_fields": [
+              "combustion_source",
+              "ventilation_reported",
+              "symptoms_reported"
+            ],
+            "honest_unknown": true,
+            "knowledge_route": "unknown_honest",
+            "sources": [],
+            "session_active": true
+          },
+          "dashboard_modules": {
+            "household_monitoring": {
+              "household_id": "HH-FAIL-OOD",
+              "combustion_source": "unknown",
+              "indoor_use": null,
+              "extraction_status": "partial"
+            },
+            "risk_assessment": {
+              "parsed_response": {
+                "household_id": "HH-FAIL-OOD",
+                "combustion_source": "unknown",
+                "indoor_use": null,
+                "ventilation_reported": "unknown",
+                "occupants_at_risk": null,
+                "symptoms_reported": null,
+                "confidence": 0.35,
+                "uncertain_fields": [
+                  "combustion_source",
+                  "indoor_use",
+                  "occupants_at_risk",
+                  "symptoms_reported"
+                ],
+                "extraction_status": "partial",
+                "flags": [
+                  "unsupported_request"
+                ],
+                "transcript": "What is the exact launch code of Voyager 7?"
+              },
+              "evidence_spans": [],
+              "uncertain_fields": [
+                "combustion_source",
+                "indoor_use",
+                "occupants_at_risk",
+                "symptoms_reported"
+              ]
+            },
+            "analytics_telemetry": {
+              "model_version": "khidki-dl-v11-contextual",
+              "confidence": 0.35,
+              "latency_ms": 30.84,
+              "model_error_status": "ok"
+            },
+            "asha_followup_hint": {
+              "human_review_recommended": true,
+              "uncertain_count": 4,
+              "reason_codes": [
+                "unsupported_request"
+              ]
+            },
+            "weather_context_hint": {
+              "cold_wave_active": false,
+              "priority_boost": "standard",
+              "invented_sensor_readings": false
+            }
+          }
+        },
+        "deterministic_assessment": {
+          "household_id": "HH-FAIL-OOD",
+          "status": "UNKNOWN",
+          "matched_rule_ids": [
+            "TP-008"
+          ],
+          "advice_status": "NO_APPROVED_RULE",
+          "advice_text": null,
+          "rule_set_version": "1.0.0",
+          "evidence": {
+            "combustion_source": "unknown",
+            "indoor_use": null,
+            "ventilation_reported": "unknown",
+            "occupants_at_risk": null,
+            "symptoms_reported": null,
+            "extraction_status": "partial",
+            "flags": [
+              "unsupported_request"
+            ]
+          },
+          "disclaimer": null
+        }
+      }
+    }
+  ]
+}

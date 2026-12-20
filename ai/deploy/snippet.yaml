@@ -1,0 +1,102 @@
+# SAM snippet for Dev1 root template integration (Dev4 AI & Voice Lambdas)
+# Fill Parameters below from Day-1 AWS verification (no secrets committed).
+
+Parameters:
+  ParserBackend:
+    Type: String
+    Default: mock   # mock | bedrock
+  BedrockModelId:
+    Type: String
+    Default: ""     # Dev1: set verified Bedrock model ID if ParserBackend=bedrock
+  BedrockRegion:
+    Type: String
+    Default: ap-south-1
+  PollyVoiceId:
+    Type: String
+    Default: Kajal
+  PollyRegion:
+    Type: String
+    Default: ap-south-1
+  TranscribeRegion:
+    Type: String
+    Default: ap-south-1
+  AudioBucketName:
+    Type: String    # Dev1: pass S3 audio bucket name
+  EmergencyTextEnabled:
+    Type: String
+    Default: "false"  # Keep false until EMG-001 is APPROVED
+
+Resources:
+  KhidkiRulesLayer:
+    Type: AWS::Serverless::LayerVersion
+    Properties:
+      LayerName: khidki-rules
+      ContentUri: ../ai/dist/khidki_rules_layer.zip
+      CompatibleRuntimes:
+        - python3.12
+
+  KhidkiAiLayer:
+    Type: AWS::Serverless::LayerVersion
+    Properties:
+      LayerName: khidki-ai
+      ContentUri: ../ai/dist/khidki_ai_layer.zip
+      CompatibleRuntimes:
+        - python3.12
+
+  ParserFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: khidki-parser
+      Runtime: python3.12
+      Handler: parser_handler.lambda_handler
+      CodeUri: ../ai/deploy/
+      MemorySize: 512
+      Timeout: 30
+      Layers:
+        - !Ref KhidkiRulesLayer
+        - !Ref KhidkiAiLayer
+      Environment:
+        Variables:
+          PARSER_BACKEND: !Ref ParserBackend
+          BEDROCK_MODEL_ID: !Ref BedrockModelId
+          BEDROCK_REGION: !Ref BedrockRegion
+          CONF_THRESHOLD: "0.7"
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+              Resource: !Sub "arn:aws:bedrock:${BedrockRegion}::foundation-model/${BedrockModelId}"
+
+  VoiceFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: khidki-voice
+      Runtime: python3.12
+      Handler: voice_handler.lambda_handler
+      CodeUri: ../ai/deploy/
+      MemorySize: 512
+      Timeout: 60
+      Layers:
+        - !Ref KhidkiRulesLayer
+        - !Ref KhidkiAiLayer
+      Environment:
+        Variables:
+          POLLY_VOICE_ID: !Ref PollyVoiceId
+          POLLY_REGION: !Ref PollyRegion
+          TRANSCRIBE_REGION: !Ref TranscribeRegion
+          AUDIO_BUCKET: !Ref AudioBucketName
+          EMERGENCY_TEXT_ENABLED: !Ref EmergencyTextEnabled
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - polly:SynthesizeSpeech
+                - transcribe:StartTranscriptionJob
+                - transcribe:GetTranscriptionJob
+              Resource: "*"
+            - Effect: Allow
+              Action:
+                - s3:GetObject
+                - s3:PutObject
+              Resource: !Sub "arn:aws:s3:::${AudioBucketName}/*"

@@ -1,0 +1,40 @@
+{
+  "emergency_with_missing_env": {
+    "household_id": "hh-synth-ward07-001",
+    "combustion_source": "unknown",
+    "indoor_use": null,
+    "ventilation_reported": "unknown",
+    "occupants_at_risk": null,
+    "symptoms_reported": true,
+    "confidence": 0.91,
+    "uncertain_fields": ["combustion_source", "indoor_use", "ventilation_reported", "occupants_at_risk"],
+    "extraction_status": "partial",
+    "flags": [],
+    "transcript": "सिर में तेज दर्द और चक्कर आ रहे हैं"
+  },
+  "explicit_negative_evidence": {
+    "household_id": "hh-synth-ward07-002",
+    "combustion_source": "none",
+    "indoor_use": false,
+    "ventilation_reported": "open",
+    "occupants_at_risk": false,
+    "symptoms_reported": false,
+    "confidence": 0.96,
+    "uncertain_fields": [],
+    "extraction_status": "complete",
+    "flags": [],
+    "transcript": "हम कोई कोयला या अंगीठी नहीं जला रहे, सब ठीक हैं"
+  },
+  "failed_extraction": {
+    "household_id": "hh-synth-ward07-003",
+    "combustion_source": "unknown",
+    "indoor_use": null,
+    "ventilation_reported": "unknown",
+    "occupants_at_risk": null,
+    "symptoms_reported": null,
+    "confidence": 0.0,
+    "uncertain_fields": ["combustion_source", "indoor_use", "ventilation_reported", "occupants_at_risk", "symptoms_reported"],
+    "extraction_status": "failed",
+    "flags": ["unintelligible"]
+  }
+}

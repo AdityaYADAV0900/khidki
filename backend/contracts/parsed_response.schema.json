@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ParsedResponse v1.0",
+  "type": "object",
+  "required": [
+    "household_id",
+    "combustion_source",
+    "indoor_use",
+    "ventilation_reported",
+    "occupants_at_risk",
+    "symptoms_reported",
+    "confidence",
+    "uncertain_fields",
+    "extraction_status",
+    "flags"
+  ],
+  "properties": {
+    "household_id": {
+      "type": "string"
+    },
+    "combustion_source": {
+      "enum": [
+        "coal_brazier",
+        "wood_fire",
+        "charcoal",
+        "other_combustion",
+        "electric_heater",
+        "none",
+        "unknown"
+      ]
+    },
+    "indoor_use": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "ventilation_reported": {
+      "enum": [
+        "open",
+        "closed",
+        "unknown"
+      ]
+    },
+    "occupants_at_risk": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "symptoms_reported": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "uncertain_fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "extraction_status": {
+      "enum": [
+        "complete",
+        "partial",
+        "failed"
+      ]
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "contradiction",
+          "unsupported_request",
+          "myth_belief",
+          "no_response",
+          "unintelligible",
+          "dialect"
+        ]
+      }
+    },
+    "transcript": {
+      "type": "string"
+    }
+  }
+}

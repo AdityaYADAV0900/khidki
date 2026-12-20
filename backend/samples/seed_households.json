@@ -1,0 +1,52 @@
+[
+  {
+    "household_id": "DEMO-001",
+    "ward_id": "WARD-DEMO-1",
+    "consent": {
+      "call": true,
+      "neighbour": true,
+      "asha": true
+    },
+    "phone": "+91-00000-00001"
+  },
+  {
+    "household_id": "DEMO-002",
+    "ward_id": "WARD-DEMO-1",
+    "consent": {
+      "call": true,
+      "neighbour": false,
+      "asha": true
+    },
+    "phone": "+91-00000-00002"
+  },
+  {
+    "household_id": "DEMO-003",
+    "ward_id": "WARD-DEMO-1",
+    "consent": {
+      "call": true,
+      "neighbour": true,
+      "asha": true
+    },
+    "phone": "+91-00000-00003"
+  },
+  {
+    "household_id": "DEMO-004",
+    "ward_id": "WARD-DEMO-1",
+    "consent": {
+      "call": true,
+      "neighbour": false,
+      "asha": true
+    },
+    "phone": "+91-00000-00004"
+  },
+  {
+    "household_id": "DEMO-005",
+    "ward_id": "WARD-DEMO-1",
+    "consent": {
+      "call": true,
+      "neighbour": true,
+      "asha": true
+    },
+    "phone": "+91-00000-00005"
+  }
+]

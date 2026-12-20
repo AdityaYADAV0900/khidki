@@ -1,0 +1,134 @@
+{
+  "registry_version": "1.0",
+  "policy": "Only items with review_status == 'APPROVED' may be served as verified clinical/emergency guidance. Pending items remain audit-only until qualified reviewer sign-off.",
+  "items": [
+    {
+      "id": "FA-001",
+      "topic": "suspected_co_exposure_signs",
+      "source_url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+      "exact_reference": "CDC Carbon Monoxide Basics — Most common symptoms: headache, dizziness, weakness, upset stomach, vomiting, chest pain, confusion.",
+      "review_date": null,
+      "reviewer": null,
+      "review_status": "PENDING_CLINICAL_REVIEW",
+      "applicable_scenario": "Reported headache, dizziness, nausea, vomiting, or breathlessness in a room with fuel combustion.",
+      "permitted_response": {
+        "en": "Possible CO exposure signs include headache, dizziness, nausea, shortness of breath, or confusion. Move to fresh air immediately and call 112/108.",
+        "hi_Latn": "Sar dard, chakkar, ulti ya saans phoolna CO gas ke lakshan ho sakte hain. Turant khuli hawa mein jaayein aur 112/108 par call karein.",
+        "hi_Deva": "सिरदर्द, चक्कर, उल्टी या साँस फूलना कार्बन मोनोऑक्साइड के लक्षण हो सकते हैं। तुरंत खुली हवा में जाएँ और 112/108 पर कॉल करें।"
+      },
+      "prohibited_claims": ["Diagnose CO poisoning definitively", "Prescribe painkillers, pills, or home remedies"]
+    },
+    {
+      "id": "FA-002",
+      "topic": "immediate_evacuation",
+      "source_url": "https://www.mha.gov.in/en/commoncontent/emergency-response-support-system-erss",
+      "exact_reference": "ERSS-112 & WHO Indoor Air Quality Guidelines — Immediate removal from smoke/CO source to fresh open air.",
+      "review_date": null,
+      "reviewer": null,
+      "review_status": "PENDING_CLINICAL_REVIEW",
+      "applicable_scenario": "Active indoor charcoal, wood, or coal burning with closed doors/windows or symptoms.",
+      "permitted_response": {
+        "en": "Evacuate everyone to open fresh air immediately. Open windows and doors on your way out only if safe to do so, and stay outside.",
+        "hi_Latn": "Sabhi logon ko turant kamre se bahar khuli saaf hawa mein le jaayein. Surakshit ho toh bahar nikalte waqt darwaza-khidki khol dein aur bahar hi rahein.",
+        "hi_Deva": "सभी लोगों को तुरंत कमरे से बाहर खुली साफ़ हवा में ले जाएँ। सुरक्षित हो तो निकलते समय खिड़की-दरवाज़ा खोल दें और बाहर ही रहें।"
+      },
+      "prohibited_claims": ["Claim that cracking one small window makes indoor charcoal safe while sleeping"]
+    },
+    {
+      "id": "FA-003",
+      "topic": "contacting_emergency_services",
+      "source_url": "https://www.mha.gov.in/en/commoncontent/emergency-response-support-system-erss",
+      "exact_reference": "Ministry of Home Affairs India — National Emergency Helpline 112 and Ambulance 108.",
+      "review_date": null,
+      "reviewer": null,
+      "review_status": "PENDING_CLINICAL_REVIEW",
+      "applicable_scenario": "Any symptomatic exposure, unconscious resident, or unacknowledged escalation.",
+      "permitted_response": {
+        "en": "Dial emergency number 112 or ambulance 108 immediately and tell them indoor smoke or suspected gas exposure is involved.",
+        "hi_Latn": "Turant 112 ya ambulance 108 par call karein aur batayein ki kamre mein dhuan ya gas exposure ka sandeh hai.",
+        "hi_Deva": "तुरंत आपातकालीन नंबर 112 या एम्बुलेंस 108 पर कॉल करें और बताएँ कि कमरे में धुआँ या गैस के असर का संदेह है।"
+      },
+      "prohibited_claims": ["Replace emergency dispatch with automated check-in messages"]
+    },
+    {
+      "id": "FA-004",
+      "topic": "rescuer_safety",
+      "source_url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+      "exact_reference": "Emergency Response Guidance — Never enter or remain in a closed high-fume room alone without ventilation or backup.",
+      "review_date": null,
+      "reviewer": null,
+      "review_status": "PENDING_CLINICAL_REVIEW",
+      "applicable_scenario": "Neighbor or family member checking on an unresponsive household.",
+      "permitted_response": {
+        "en": "Before entering a closed smoky room to help someone, open doors from outside for cross-air and call 112 or a neighbor so no rescuer collapses inside.",
+        "hi_Latn": "Band dhuen wale kamre mein akele ghusne se pehle bahar se darwaza kholein aur 112 ya padosi ko saath bulayein taaki madad karne wala bhi behosh na ho.",
+        "hi_Deva": "बंद धुएँ वाले कमरे में अकेले जाने से पहले बाहर से दरवाज़ा खोलें और 112 या पड़ोसी को बुलाएँ ताकि मदद करने वाला भी बेहोश न हो।"
+      },
+      "prohibited_claims": ["Advise holding breath and staying inside enclosed CO chambers"]
+    },
+    {
+      "id": "FA-005",
+      "topic": "supporting_affected_person",
+      "source_url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "exact_reference": "NHS Carbon Monoxide First Aid — Move to fresh air, place drowsy/unresponsive breathing person on their side (recovery position) while awaiting ambulance.",
+      "review_date": null,
+      "reviewer": null,
+      "review_status": "PENDING_CLINICAL_REVIEW",
+      "applicable_scenario": "Drowsy or fainting resident already moved into fresh outdoor air while awaiting 112/108.",
+      "permitted_response": {
+        "en": "Once outside in fresh air, keep the person still and warm; if drowsy or unresponsive but breathing normally, place them on their side until 112/108 arrives.",
+        "hi_Latn": "Bahar khuli hawa mein laane ke baad vyakti ko shaant rakhein; agar behoshi jaisa lage par saans chal rahi ho toh karwat (side) par lita dein jab tak 112/108 na aaye.",
+        "hi_Deva": "बाहर खुली हवा में लाने के बाद व्यक्ति को शांत रखें; यदि बेहोशी जैसा लगे पर साँस चल रही हो तो करवट पर लिटा दें जब तक 112/108 न आ जाए।"
+      },
+      "prohibited_claims": ["Instruct CPR steps without live emergency dispatcher guidance", "Diagnose oxygen saturation"]
+    },
+    {
+      "id": "FA-006",
+      "topic": "what_not_to_do",
+      "source_url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+      "exact_reference": "General First Aid Safety — Do not give food, water, pills, or home remedies to a dizzy/drowsy person; never return indoors until fuel is out and cleared.",
+      "review_date": null,
+      "reviewer": null,
+      "review_status": "PENDING_CLINICAL_REVIEW",
+      "applicable_scenario": "User asks for water, lemon juice, headache tablets, or keeping a water bowl by coal.",
+      "permitted_response": {
+        "en": "Do not give pills, home remedies, or fluids to anyone feeling faint or dizzy, do not rely on a bowl of water to absorb gas, and do not go back to sleep indoors with burning coals.",
+        "hi_Latn": "Chakkar ya behoshi wale vyakti ko goli, dawai, pani ya gharelu nuskha na dein; pani ka katora gas nahi sokhta aur jalti aag ke saath andar na soyein.",
+        "hi_Deva": "चक्कर या बेहोशी वाले व्यक्ति को गोली, दवाई, पानी या घरेलू नुस्खा न दें; पानी का कटोरा गैस नहीं सोखता और जलती आग के साथ अंदर न सोएँ।"
+      },
+      "prohibited_claims": ["Endorse folk remedies"]
+    },
+    {
+      "id": "FA-007",
+      "topic": "medical_evaluation",
+      "source_url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "exact_reference": "Clinical Evaluation — Suspected CO exposure requires hospital/medical evaluation even if headache improves outdoors.",
+      "review_date": null,
+      "reviewer": null,
+      "review_status": "PENDING_CLINICAL_REVIEW",
+      "applicable_scenario": "Symptoms appeared indoors during fuel combustion.",
+      "permitted_response": {
+        "en": "Even if someone feels better in fresh air, get a prompt medical check-up at a nearby hospital or doctor (especially for children, elderly, or pregnant family members).",
+        "hi_Latn": "Khuli hawa mein thoda aaram lagne par bhi doctor ya nazdiki hospital mein check-up zaroor karwayein, khaaskar bachchon aur bujurgon ke liye.",
+        "hi_Deva": "खुली हवा में थोड़ा आराम लगने पर भी डॉक्टर या नज़दीकी अस्पताल में जाँच ज़रूर करवाएँ, ख़ासकर बच्चों और बुज़ुर्गों के लिए।"
+      },
+      "prohibited_claims": ["Confirm recovery without medical exam"]
+    },
+    {
+      "id": "FA-008",
+      "topic": "emergency_communication",
+      "source_url": "https://www.mha.gov.in/en/commoncontent/emergency-response-support-system-erss",
+      "exact_reference": "Emergency Coordination — Alert nearby family/neighbors immediately with address and active fuel type.",
+      "review_date": null,
+      "reviewer": null,
+      "review_status": "PENDING_CLINICAL_REVIEW",
+      "applicable_scenario": "Escalation to family, neighbor, or ASHA worker.",
+      "permitted_response": {
+        "en": "Alert your nearby family member or neighbor immediately with your address so someone can reach the home quickly alongside calling 112/108.",
+        "hi_Latn": "Turant apne paas ke family member ya padosi ko apna pata batakar bula lein aur 112/108 par call karein.",
+        "hi_Deva": "तुरंत अपने पास के परिवारजन या पड़ोसी को अपना पता बताकर बुला लें और 112/108 पर कॉल करें।"
+      },
+      "prohibited_claims": ["Delay dialing 112 while waiting for neighbors"]
+    }
+  ]
+}

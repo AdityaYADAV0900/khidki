@@ -1,0 +1,193 @@
+{
+  "stage": "Phase 11 - Stage 2 Dataset Quality & Generalization",
+  "immutable_baselines": {
+    "model_sha256": "8b6a10756cabd390068ae0817d6911330fc6cc432a28eeae1aa9160bd87c87d6",
+    "utterances_sha256": "f5baaecef2dec807ecfe2a09e1871d4f9e6714ab4698826828f850b6b35282ad"
+  },
+  "artifacts": {
+    "core_group_split.json": {
+      "sha256": "d506fef5954c0696d3f330e8f62a3bbb22a3a7cddf2a84c5e156af0f88e9f149",
+      "core_group_tune_train": 341,
+      "core_group_tune_dev": 39,
+      "unleaked_locked_test_subset": 178
+    },
+    "train_hinglish_balanced.json": {
+      "sha256": "7fd5114925ad328ea405c4fc165ed1be856c26af35e9336d004872fb3ef50003",
+      "count": 1880,
+      "scripts": {
+        "devanagari": 848,
+        "mixed": 35,
+        "latin": 989,
+        "other": 8
+      },
+      "statuses": {
+        "NO_HAZARD_REPORTED": 400,
+        "UNKNOWN": 880,
+        "RISK_REPORTED": 283,
+        "URGENT_FOLLOWUP": 301,
+        "UNREACHABLE": 16
+      },
+      "combustion_sources": {
+        "coal_brazier": 400,
+        "wood_fire": 200,
+        "charcoal": 200,
+        "unknown": 696,
+        "other_combustion": 104,
+        "none": 128,
+        "electric_heater": 152
+      }
+    },
+    "dev_unfamiliar_v2.json": {
+      "sha256": "0579f59bec9f5674c31009b1c4245eac2fe2c223a2304b445358c9b8c2a1287c",
+      "count": 60,
+      "scripts": {
+        "latin": 45,
+        "devanagari": 15
+      },
+      "statuses": {
+        "NO_HAZARD_REPORTED": 27,
+        "URGENT_FOLLOWUP": 13,
+        "RISK_REPORTED": 11,
+        "UNKNOWN": 9
+      },
+      "combustion_sources": {
+        "electric_heater": 12,
+        "none": 11,
+        "coal_brazier": 10,
+        "charcoal": 10,
+        "wood_fire": 7,
+        "other_combustion": 4,
+        "unknown": 6
+      }
+    },
+    "independent_heldout_v2.json": {
+      "sha256": "383dda1896e71abc872499ed7ff88f5c3fcd39a81fc6ac6dc33243c6dbd2293a",
+      "count": 100,
+      "scripts": {
+        "latin": 78,
+        "devanagari": 21,
+        "other": 1
+      },
+      "statuses": {
+        "URGENT_FOLLOWUP": 25,
+        "RISK_REPORTED": 20,
+        "NO_HAZARD_REPORTED": 30,
+        "UNKNOWN": 24,
+        "UNREACHABLE": 1
+      },
+      "combustion_sources": {
+        "charcoal": 17,
+        "coal_brazier": 15,
+        "wood_fire": 15,
+        "other_combustion": 8,
+        "electric_heater": 15,
+        "none": 13,
+        "unknown": 17
+      }
+    }
+  },
+  "leakage_checks": {
+    "train_hinglish_balanced__vs__core_group_tune_dev": {
+      "exact_nonempty_norm_overlap": 0,
+      "shared_group_or_template_families": 0,
+      "b_items_jaccard_ge_0_60": 0,
+      "max_jaccard": 0.5882
+    },
+    "train_hinglish_balanced__vs__unleaked_locked_test_subset": {
+      "exact_nonempty_norm_overlap": 0,
+      "shared_group_or_template_families": 0,
+      "b_items_jaccard_ge_0_60": 0,
+      "max_jaccard": 0.5938
+    },
+    "train_hinglish_balanced__vs__dev_unfamiliar_v2": {
+      "exact_nonempty_norm_overlap": 0,
+      "shared_group_or_template_families": 0,
+      "b_items_jaccard_ge_0_60": 0,
+      "max_jaccard": 0.5833
+    },
+    "train_hinglish_balanced__vs__independent_heldout_v2": {
+      "exact_nonempty_norm_overlap": 0,
+      "shared_group_or_template_families": 0,
+      "b_items_jaccard_ge_0_60": 0,
+      "max_jaccard": 0.5833
+    },
+    "train_hinglish_balanced__vs__locked_test_historical": {
+      "exact_nonempty_norm_overlap": 0,
+      "shared_group_or_template_families": 0,
+      "b_items_jaccard_ge_0_60": 171,
+      "max_jaccard": 1.0
+    },
+    "train_hinglish_balanced__vs__phase2_disjoint_all": {
+      "exact_nonempty_norm_overlap": 0,
+      "shared_group_or_template_families": 0,
+      "b_items_jaccard_ge_0_60": 0,
+      "max_jaccard": 0.4688
+    },
+    "core_group_tune_dev__vs__independent_heldout_v2": {
+      "exact_nonempty_norm_overlap": 0,
+      "shared_group_or_template_families": 0,
+      "b_items_jaccard_ge_0_60": 0,
+      "max_jaccard": 0.3214
+    },
+    "dev_unfamiliar_v2__vs__independent_heldout_v2": {
+      "exact_nonempty_norm_overlap": 0,
+      "shared_group_or_template_families": 0,
+      "b_items_jaccard_ge_0_60": 0,
+      "max_jaccard": 0.5789
+    }
+  },
+  "phase2_weak_reassurance_spec_audit": {
+    "policy": "Core Khidki & STaR/Lexicon reject generic 'sab theek/fit/swasth/okay' -> UNKNOWN unless explicit medical/symptom negation is spoken. Frozen Phase 2 benchmarks below remain unmodified; both policy views must be reported transparently.",
+    "conflict_count": 8,
+    "conflicts": [
+      {
+        "suite": "eval_real_lang",
+        "id": "RL02",
+        "text": "Chhat par khuli hawa mein lakdi jala ke haath taap liye, abhi kamre ke andar kuch nahi jalta, sab maze mein hain.",
+        "frozen_gold_status": "NO_HAZARD_REPORTED"
+      },
+      {
+        "suite": "eval_real_lang",
+        "id": "RL07",
+        "text": "Neeche wale kirayedar ke kamre se dhuan aata dikha par hamare ghar mein toh koi aag ya heater chal hi nahi raha, sab swasth hain.",
+        "frozen_gold_status": "NO_HAZARD_REPORTED"
+      },
+      {
+        "suite": "eval_asr_noisy",
+        "id": "ASR09",
+        "text": "bijli ka blovar bnd he aaj koi aag bhee nahi chal rhi sab thik",
+        "frozen_gold_status": "NO_HAZARD_REPORTED"
+      },
+      {
+        "suite": "eval_ood",
+        "id": "OOD01",
+        "text": "Yeh sardi jaan le legi par kamre mein bas electric rod heater lagaya hai koi dhuandhar cheez nahi jalayi, sab fit hain.",
+        "frozen_gold_status": "NO_HAZARD_REPORTED"
+      },
+      {
+        "suite": "eval_ood",
+        "id": "OOD03",
+        "text": "Tin ke chhappar ke neeche teen taraf se khula hai wahan charcoal jala rahe, andar sone ke room mein kuch nahi hai, sab theek.",
+        "frozen_gold_status": "NO_HAZARD_REPORTED"
+      },
+      {
+        "suite": "eval_ood",
+        "id": "OOD05",
+        "text": "Garam paani se nahane ke liye bahar chauk mein lakdi jala rahe hain, indoor living area poori tarah saaf aur thanda hai, sab swasth.",
+        "frozen_gold_status": "NO_HAZARD_REPORTED"
+      },
+      {
+        "suite": "eval_ood",
+        "id": "OOD07",
+        "text": "Hamare yahan winter camp mein tent ke andar wood burning hoti hai par aaj hum hotel ke electric blower room mein hain, sab theek.",
+        "frozen_gold_status": "NO_HAZARD_REPORTED"
+      },
+      {
+        "suite": "eval_ood",
+        "id": "OOD12",
+        "text": "Pichle hafte blower kharab tha toh lakdi jalayi thi kamre mein, par aaj naya rod heater le aaye hain aur wahi chal raha hai, sab okay.",
+        "frozen_gold_status": "NO_HAZARD_REPORTED"
+      }
+    ]
+  }
+}

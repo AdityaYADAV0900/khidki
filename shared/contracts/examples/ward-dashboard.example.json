@@ -1,0 +1,23 @@
+{
+  "ward_id": "ward-07",
+  "risk_counts": {
+    "EMERGENCY_PATHWAY": 1,
+    "HIGH_RISK": 1,
+    "NEEDS_CLARIFICATION_CAUTION": 0,
+    "LOW_REPORTED_RISK_UNVERIFIED": 1,
+    "PENDING_OR_FAILED": 0
+  },
+  "notification_counts": {
+    "NOT_REQUIRED": 1,
+    "DISPATCH_PENDING": 0,
+    "DISPATCH_IN_PROGRESS": 0,
+    "DISPATCH_ATTEMPTED": 2,
+    "DISPATCH_FAILED": 0,
+    "DISPATCH_UNKNOWN": 0
+  },
+  "active_emergencies": [],
+  "recent_checkins": [],
+  "next_cursor": null,
+  "generated_at": "2026-12-19T18:35:00Z",
+  "non_detector_disclaimer": "Khidki is not a carbon monoxide detector and cannot verify household safety."
+}

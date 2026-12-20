@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://khidki.local/schemas/api-requests-responses.schema.json",
+  "title": "KhidkiApiPayloads",
+  "description": "Consolidated request and response schemas for all seven MVP endpoints.",
+  "$defs": {
+    "OperatorLoginRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["username", "password"],
+      "properties": {
+        "username": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "password": { "type": "string", "minLength": 8, "maxLength": 128 }
+      }
+    },
+    "OperatorSessionResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["session_id", "operator_id", "role", "access_token", "token_type", "expires_at"],
+      "properties": {
+        "session_id": { "type": "string", "minLength": 8 },
+        "operator_id": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "const": "OPERATOR" },
+        "access_token": { "type": "string", "minLength": 16 },
+        "token_type": { "type": "string", "const": "Bearer" },
+        "expires_at": { "$ref": "common-enums.schema.json#/$defs/UtcTimestamp" }
+      }
+    },
+    "OperatorLogoutResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["revoked", "session_id", "revoked_at"],
+      "properties": {
+        "revoked": { "type": "boolean", "const": true },
+        "session_id": { "type": "string", "minLength": 8 },
+        "revoked_at": { "$ref": "common-enums.schema.json#/$defs/UtcTimestamp" }
+      }
+    },
+    "ColdWaveTriggerRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ward_id", "simulated_temp_c"],
+      "properties": {
+        "ward_id": { "type": "string", "pattern": "^ward-[a-z0-9-]{1,24}$" },
+        "simulated_temp_c": { "type": "number", "minimum": -15.0, "maximum": 25.0 },
+        "household_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": { "type": "string", "pattern": "^hh-synth-[a-z0-9-]{3,32}$" }
+        }
+      }
+    },
+    "TriggeredCheckInItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["checkin_id", "household_id", "processing_state", "household_token", "token_expires_at"],
+      "properties": {
+        "checkin_id": { "type": "string", "pattern": "^chk-[a-z0-9-]{6,40}$" },
+        "household_id": { "type": "string", "pattern": "^hh-synth-[a-z0-9-]{3,32}$" },
+        "processing_state": { "$ref": "common-enums.schema.json#/$defs/ProcessingState" },
+        "household_token": { "type": "string", "minLength": 16 },
+        "token_expires_at": { "$ref": "common-enums.schema.json#/$defs/UtcTimestamp" }
+      }
+    },
+    "ColdWaveTriggerResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ward_id", "simulated_temp_c", "trigger_id", "created_checkins", "triggered_at"],
+      "properties": {
+        "ward_id": { "type": "string", "pattern": "^ward-[a-z0-9-]{1,24}$" },
+        "simulated_temp_c": { "type": "number" },
+        "trigger_id": { "type": "string", "minLength": 6 },
+        "created_checkins": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/TriggeredCheckInItem" }
+        },
+        "triggered_at": { "$ref": "common-enums.schema.json#/$defs/UtcTimestamp" }
+      }
+    },
+    "UploadUrlRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["content_type", "content_length", "duration_seconds"],
+      "properties": {
+        "content_type": {
+          "type": "string",
+          "enum": ["audio/webm", "audio/ogg", "audio/wav", "audio/mp4"]
+        },
+        "content_length": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5242880
+        },
+        "duration_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 30
+        }
+      }
+    },
+    "UploadUrlResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checkin_id",
+        "upload_attempt_id",
+        "upload_url",
+        "method",
+        "required_headers",
+        "expires_in_seconds",
+        "expires_at"
+      ],
+      "properties": {
+        "checkin_id": { "type": "string", "pattern": "^chk-[a-z0-9-]{6,40}$" },
+        "upload_attempt_id": { "type": "string", "pattern": "^att-[a-z0-9-]{6,40}$" },
+        "upload_url": { "type": "string", "format": "uri" },
+        "method": { "type": "string", "const": "PUT" },
+        "required_headers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["Content-Type", "If-None-Match"],
+          "properties": {
+            "Content-Type": { "type": "string", "enum": ["audio/webm", "audio/ogg", "audio/wav", "audio/mp4"] },
+            "If-None-Match": { "type": "string", "const": "*" }
+          }
+        },
+        "expires_in_seconds": { "type": "integer", "const": 300 },
+        "expires_at": { "$ref": "common-enums.schema.json#/$defs/UtcTimestamp" }
+      }
+    },
+    "RespondTextRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input_mode", "text"],
+      "properties": {
+        "input_mode": { "type": "string", "const": "text" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 }
+      }
+    },
+    "RespondVoiceRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input_mode", "upload_attempt_id"],
+      "properties": {
+        "input_mode": { "type": "string", "const": "voice" },
+        "upload_attempt_id": { "type": "string", "pattern": "^att-[a-z0-9-]{6,40}$" }
+      }
+    },
+    "RespondAsyncAcceptedResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checkin_id",
+        "upload_attempt_id",
+        "processing_state",
+        "processing_deadline_at",
+        "poll_after_seconds",
+        "max_poll_seconds",
+        "emergency_help",
+        "non_detector_disclaimer"
+      ],
+      "properties": {
+        "checkin_id": { "type": "string", "pattern": "^chk-[a-z0-9-]{6,40}$" },
+        "upload_attempt_id": { "type": "string", "pattern": "^att-[a-z0-9-]{6,40}$" },
+        "processing_state": { "type": "string", "const": "TRANSCRIBING" },
+        "processing_deadline_at": { "$ref": "common-enums.schema.json#/$defs/UtcTimestamp" },
+        "poll_after_seconds": { "type": "integer", "const": 3 },
+        "max_poll_seconds": { "type": "integer", "const": 90 },
+        "emergency_help": { "$ref": "common-enums.schema.json#/$defs/StaticEmergencyHelp" },
+        "non_detector_disclaimer": { "type": "string", "minLength": 1 }
+      }
+    },
+    "WardDashboardResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ward_id",
+        "risk_counts",
+        "notification_counts",
+        "active_emergencies",
+        "recent_checkins",
+        "generated_at",
+        "non_detector_disclaimer"
+      ],
+      "properties": {
+        "ward_id": { "type": "string", "minLength": 1, "pattern": "^(?:all|ward-[a-z0-9-]{1,24})$" },
+        "risk_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "EMERGENCY_PATHWAY",
+            "HIGH_RISK",
+            "NEEDS_CLARIFICATION_CAUTION",
+            "LOW_REPORTED_RISK_UNVERIFIED",
+            "PENDING_OR_FAILED"
+          ],
+          "properties": {
+            "EMERGENCY_PATHWAY": { "type": "integer", "minimum": 0 },
+            "HIGH_RISK": { "type": "integer", "minimum": 0 },
+            "NEEDS_CLARIFICATION_CAUTION": { "type": "integer", "minimum": 0 },
+            "LOW_REPORTED_RISK_UNVERIFIED": { "type": "integer", "minimum": 0 },
+            "PENDING_OR_FAILED": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "notification_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "NOT_REQUIRED",
+            "DISPATCH_PENDING",
+            "DISPATCH_IN_PROGRESS",
+            "DISPATCH_ATTEMPTED",
+            "DISPATCH_FAILED",
+            "DISPATCH_UNKNOWN"
+          ],
+          "properties": {
+            "NOT_REQUIRED": { "type": "integer", "minimum": 0 },
+            "DISPATCH_PENDING": { "type": "integer", "minimum": 0 },
+            "DISPATCH_IN_PROGRESS": { "type": "integer", "minimum": 0 },
+            "DISPATCH_ATTEMPTED": { "type": "integer", "minimum": 0 },
+            "DISPATCH_FAILED": { "type": "integer", "minimum": 0 },
+            "DISPATCH_UNKNOWN": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "active_emergencies": {
+          "type": "array",
+          "items": { "$ref": "checkin.schema.json" }
+        },
+        "recent_checkins": {
+          "type": "array",
+          "items": { "$ref": "checkin.schema.json" }
+        },
+        "next_cursor": { "type": ["string", "null"] },
+        "generated_at": { "$ref": "common-enums.schema.json#/$defs/UtcTimestamp" },
+        "non_detector_disclaimer": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

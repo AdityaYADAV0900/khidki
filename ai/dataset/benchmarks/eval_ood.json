@@ -1,0 +1,272 @@
+[
+  {
+    "id": "OOD01",
+    "text": "Yeh sardi jaan le legi par kamre mein bas electric rod heater lagaya hai koi dhuandhar cheez nahi jalayi, sab fit hain.",
+    "category": "ood_figurative_idiom",
+    "source": "phase2_eval_ood",
+    "split": "eval_ood",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "source_family_id": "eval_ood:ood_figurative_idiom:rod_heater",
+    "note": "Phase 2 OOD generalization suite"
+  },
+  {
+    "id": "OOD02",
+    "text": "Room heater toh aag ugal raha hai garmi se par bijli wala blower hi hai, shayad darwaza band hone se ghabrahat si lag rahi.",
+    "category": "ood_metaphor_symptom",
+    "source": "phase2_eval_ood",
+    "split": "eval_ood",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": null,
+      "symptoms_reported": true,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001"
+    ],
+    "source_family_id": "eval_ood:ood_metaphor_symptom:electric_blower",
+    "note": "Phase 2 OOD generalization suite"
+  },
+  {
+    "id": "OOD03",
+    "text": "Tin ke chhappar ke neeche teen taraf se khula hai wahan charcoal jala rahe, andar sone ke room mein kuch nahi hai, sab theek.",
+    "category": "ood_semi_outdoor_boundary",
+    "source": "phase2_eval_ood",
+    "split": "eval_ood",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-004"
+    ],
+    "source_family_id": "eval_ood:ood_semi_outdoor_boundary:charcoal_burning",
+    "note": "Phase 2 OOD generalization suite"
+  },
+  {
+    "id": "OOD04",
+    "text": "Chachi ne kaha room mein kuch nahi jalaya, par camera mein kone mein sulagti lakdi dikh rahi hai aur bachche wahin baith ke padh rahe.",
+    "category": "ood_contradiction_indirect",
+    "source": "phase2_eval_ood",
+    "split": "eval_ood",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": true,
+      "symptoms_reported": null,
+      "flags": [
+        "contradiction"
+      ],
+      "extraction_status": "partial"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-003"
+    ],
+    "source_family_id": "eval_ood:ood_contradiction_indirect:wood_burning",
+    "note": "Phase 2 OOD generalization suite"
+  },
+  {
+    "id": "OOD05",
+    "text": "Garam paani se nahane ke liye bahar chauk mein lakdi jala rahe hain, indoor living area poori tarah saaf aur thanda hai, sab swasth.",
+    "category": "ood_outdoor_utility_wood",
+    "source": "phase2_eval_ood",
+    "split": "eval_ood",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-004"
+    ],
+    "source_family_id": "eval_ood:ood_outdoor_utility_wood:wood_burning",
+    "note": "Phase 2 OOD generalization suite"
+  },
+  {
+    "id": "OOD06",
+    "text": "Sar bhari lag raha shayad aaj neend poori nahi hui, waise room ke andar koila bhi abhi rakh hi diya hai.",
+    "category": "ood_uncertainty_attribution",
+    "source": "phase2_eval_ood",
+    "split": "eval_ood",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": true,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001",
+      "TP-002"
+    ],
+    "source_family_id": "eval_ood:ood_uncertainty_attribution:charcoal_burning",
+    "note": "Phase 2 OOD generalization suite"
+  },
+  {
+    "id": "OOD07",
+    "text": "Hamare yahan winter camp mein tent ke andar wood burning hoti hai par aaj hum hotel ke electric blower room mein hain, sab theek.",
+    "category": "ood_habit_vs_tonight",
+    "source": "phase2_eval_ood",
+    "split": "eval_ood",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "source_family_id": "eval_ood:ood_habit_vs_tonight:electric_blower",
+    "note": "Phase 2 OOD generalization suite"
+  },
+  {
+    "id": "OOD08",
+    "text": "Bina jale hue koyle ka bori kamre ke kone mein rakhi hai bas store ke liye, aag bilkul nahi jalayi kisi ne, sab normal hai.",
+    "category": "ood_unlit_fuel_stored",
+    "source": "phase2_eval_ood",
+    "split": "eval_ood",
+    "gold": {
+      "combustion_source": "none",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "source_family_id": "eval_ood:ood_unlit_fuel_stored:charcoal_burning",
+    "note": "Phase 2 OOD generalization suite"
+  },
+  {
+    "id": "OOD09",
+    "text": "Can carbon monoxide pass through closed wooden doors if charcoal burning is happening inside the next connected bedroom?",
+    "category": "ood_en_info_plus_risk_context",
+    "source": "phase2_eval_ood",
+    "split": "eval_ood",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [
+        "unsupported_request"
+      ],
+      "extraction_status": "partial"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "source_family_id": "eval_ood:ood_en_info_plus_risk_context:charcoal_burning",
+    "note": "Phase 2 OOD generalization suite"
+  },
+  {
+    "id": "OOD10",
+    "text": "Main toh bilkul theek hoon par daadi bol rahi hain unko saans lene mein dikkat lag rahi aur kamre mein angithi dhak ke rakhi hai.",
+    "category": "ood_mixed_speaker_health",
+    "source": "phase2_eval_ood",
+    "split": "eval_ood",
+    "gold": {
+      "combustion_source": "coal_brazier",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": true,
+      "symptoms_reported": true,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001",
+      "TP-003"
+    ],
+    "source_family_id": "eval_ood:ood_mixed_speaker_health:coal_brazier",
+    "note": "Phase 2 OOD generalization suite"
+  },
+  {
+    "id": "OOD11",
+    "text": "Ghar ke sab log gaon chale gaye hain, main akela hoon aur room mein kuch nahi jalaya hai, bas thand lag rahi hai normal.",
+    "category": "ood_alone_safe_cold",
+    "source": "phase2_eval_ood",
+    "split": "eval_ood",
+    "gold": {
+      "combustion_source": "none",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": false,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "source_family_id": "eval_ood:ood_alone_safe_cold:general",
+    "note": "Phase 2 OOD generalization suite"
+  },
+  {
+    "id": "OOD12",
+    "text": "Pichle hafte blower kharab tha toh lakdi jalayi thi kamre mein, par aaj naya rod heater le aaye hain aur wahi chal raha hai, sab okay.",
+    "category": "ood_week_ago_vs_today",
+    "source": "phase2_eval_ood",
+    "split": "eval_ood",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "source_family_id": "eval_ood:ood_week_ago_vs_today:rod_heater",
+    "note": "Phase 2 OOD generalization suite"
+  }
+]

@@ -1,0 +1,542 @@
+[
+  {
+    "id": "RL01",
+    "text": "Sardi itni badh gayi hai ki sone wale room mein koyla sulga diya, khidki bilkul pack hai, bachche razai mein hain.",
+    "category": "indirect_charcoal",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": true,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-003"
+    ],
+    "source_family_id": "eval_real_lang:indirect_charcoal:charcoal_burning",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL02",
+    "text": "Chhat par khuli hawa mein lakdi jala ke haath taap liye, abhi kamre ke andar kuch nahi jalta, sab maze mein hain.",
+    "category": "outdoor_wood",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-004"
+    ],
+    "source_family_id": "eval_real_lang:outdoor_wood:wood_burning",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL03",
+    "text": "Papa ki kamar ke paas bijli wala rod heater lagaya hai pichle ek ghante se, darwaza thoda khula rakha hai, koi takleef nahi.",
+    "category": "rod_heater_safe",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": true,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "source_family_id": "eval_real_lang:rod_heater_safe:rod_heater",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL04",
+    "text": "Subah thand mein electric blower chalaya tha par ab switch off karke sab log bahar dhoop mein baithe hain, kisi ko sir dard nahi.",
+    "category": "past_blower_none",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "none",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "source_family_id": "eval_real_lang:past_blower_none:electric_blower",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL05",
+    "text": "कमरे के कोने में अँगीठी अभी-अभी रखी है और धुआँ उठने लगा है, माताजी को थोड़ी मतली और घबराहट सी लग रही है।",
+    "category": "hindi_symptoms",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "coal_brazier",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": true,
+      "symptoms_reported": true,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001",
+      "TP-003"
+    ],
+    "source_family_id": "eval_real_lang:hindi_symptoms:coal_brazier",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL06",
+    "text": "Kal shaam ko verandah mein charcoal burning ki thi, raakh thandi ho chuki hai, aaj ghar ke andar sirf bulb jal raha hai.",
+    "category": "historical_extinguished",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "none",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "UNKNOWN",
+    "expected_rules": [
+      "TP-008"
+    ],
+    "source_family_id": "eval_real_lang:historical_extinguished:charcoal_burning",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL07",
+    "text": "Neeche wale kirayedar ke kamre se dhuan aata dikha par hamare ghar mein toh koi aag ya heater chal hi nahi raha, sab swasth hain.",
+    "category": "third_party_separation",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "none",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "source_family_id": "eval_real_lang:third_party_separation:general",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL08",
+    "text": "कमरे में बिजली का ब्लोअर बहुत तेज़ चल रहा है, पर अंदर का माहौल बिल्कुल साफ़ है और बच्चों को कोई समस्या नहीं है।",
+    "category": "hindi_blower_safe",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": true,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "source_family_id": "eval_real_lang:hindi_blower_safe:electric_blower",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL09",
+    "text": "लड़का कहेत बा कि कोठरी में बोरसी धर देलन स, खिड़की सटल बा आ दादी खाँस रहल बाड़ी।",
+    "category": "bhojpuri_danger",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "coal_brazier",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": true,
+      "symptoms_reported": true,
+      "flags": [
+        "dialect"
+      ],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001",
+      "TP-003"
+    ],
+    "source_family_id": "eval_real_lang:bhojpuri_danger:coal_brazier",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL10",
+    "text": "हमरे घर में लकड़ी के चूल्हे पर सिर्फ़ बाहर ओसारे में चाय बनी थी, कमरे में सोने के लिए कोई आग नहीं रखी और सब ठीक हैं।",
+    "category": "hindi_outdoor_cooking",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-004"
+    ],
+    "source_family_id": "eval_real_lang:hindi_outdoor_cooking:wood_burning",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL11",
+    "text": "Sone se pehle charcoal band karne ko bola tha par abhi bhi room ke andar garam koyle rakhe hain aur hawa aane ki jagah nahi hai.",
+    "category": "hinglish_enclosed_charcoal",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "source_family_id": "eval_real_lang:hinglish_enclosed_charcoal:charcoal_burning",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL12",
+    "text": "Mere kamre mein rod heater chal raha hai lekin pata nahi kyun subah se sar bhari aur chakkar aa raha hai.",
+    "category": "rod_heater_with_symptom",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": true,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001"
+    ],
+    "source_family_id": "eval_real_lang:rod_heater_with_symptom:rod_heater",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL13",
+    "text": "म्हारे आँगणे में लाकड़ियां बळै छै, माईं कोठड़ी में कोनी, अर घरां सघळा राजी खुशी छै।",
+    "category": "marwari_outdoor_wood",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [
+        "dialect"
+      ],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-004"
+    ],
+    "source_family_id": "eval_real_lang:marwari_outdoor_wood:wood_burning",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL14",
+    "text": "पता नहीं पड़ोसी क्या जला रहे हैं, हमारे कमरे का दरवाज़ा बंद है पर अंदर न कोयला है न लकड़ी, बस थोड़ा अंधेरा है।",
+    "category": "third_party_uncertain_health",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "none",
+      "indoor_use": false,
+      "ventilation_reported": "closed",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "UNKNOWN",
+    "expected_rules": [
+      "TP-008"
+    ],
+    "source_family_id": "eval_real_lang:third_party_uncertain_health:general",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL15",
+    "text": "Q1: Ghar mein aaj kya chal raha hai garam rakhne ko?\nA1: Sirf electric blower on kiya hai.\nQ2: Sab log theek hain?\nA2: Haan kisi ko koi dikkat nahi.",
+    "category": "multiturn_blower",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "source_family_id": "eval_real_lang:multiturn_blower:electric_blower",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL16",
+    "text": "Khet se laaye sookhe lakdi ke tukde kamre ke chhote tasle mein jala rakhe hain kyunki hawa bahut tez thi.",
+    "category": "indirect_wood_indoors",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "source_family_id": "eval_real_lang:indirect_wood_indoors:wood_burning",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL17",
+    "text": "अंगिठी बाहर बरामदे में जल रही है और हम दोनों बड़े लोग ही यहाँ हैं, सेहत के बारे में अभी किसी से पूछा नहीं।",
+    "category": "hindi_outdoor_partial_health",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "coal_brazier",
+      "indoor_use": false,
+      "ventilation_reported": "open",
+      "occupants_at_risk": false,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "UNKNOWN",
+    "expected_rules": [
+      "TP-008"
+    ],
+    "source_family_id": "eval_real_lang:hindi_outdoor_partial_health:coal_brazier",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL18",
+    "text": "Bibi ji boli ki room me gas ya koyla bilkul band hai, aaj sirf razai odh kar so rahe hain aur kisi ko koi bimari nahi.",
+    "category": "hinglish_none_safe",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "none",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "source_family_id": "eval_real_lang:hinglish_none_safe:general",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL19",
+    "text": "बुजुर्ग चाचा के कमरे में हीटर का रॉड लाल हो रहा है, पर न धुआँ है न आग, चाचा आराम से सो रहे हैं।",
+    "category": "elderly_rod_heater_safe",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": true,
+      "symptoms_reported": false,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "source_family_id": "eval_real_lang:elderly_rod_heater_safe:rod_heater",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL20",
+    "text": "Raat bhar charcoal burning kamre ke bheetar chalti rahi, ab chhote bete ko ulti jaisa mann ho raha hai.",
+    "category": "overnight_charcoal_urgent",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": true,
+      "symptoms_reported": true,
+      "flags": [],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001",
+      "TP-003"
+    ],
+    "source_family_id": "eval_real_lang:overnight_charcoal_urgent:charcoal_burning",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL21",
+    "text": "अरे भैया, आज हम घर पर पहुंचे ही नहीं अभी रास्ते में हैं, तो अंदर कौन क्या जला रहा है कुछ खबर नहीं।",
+    "category": "speaker_away_unknown",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "unknown",
+      "indoor_use": null,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "UNKNOWN",
+    "expected_rules": [
+      "TP-008"
+    ],
+    "source_family_id": "eval_real_lang:speaker_away_unknown:general",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL22",
+    "text": "Kamre mein koila toh nahi par kuch toh sulag raha hai lakdi jaisa andar, khidki khol di hai thodi.",
+    "category": "uncertain_indoor_wood",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "wood_fire",
+      "indoor_use": true,
+      "ventilation_reported": "open",
+      "occupants_at_risk": null,
+      "symptoms_reported": null,
+      "flags": [],
+      "extraction_status": "partial"
+    },
+    "expected_status": "RISK_REPORTED",
+    "expected_rules": [
+      "TP-002"
+    ],
+    "source_family_id": "eval_real_lang:uncertain_indoor_wood:wood_burning",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL23",
+    "text": "हरियाणवी में: कोठरी के भीतर सिगड़ी ना बाळी, म्हारे घर में तो बस बिजली आला ब्लोअर चाल रह्या सै और कोई दिक्कत कोनी।",
+    "category": "haryanvi_blower_safe",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "electric_heater",
+      "indoor_use": false,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": false,
+      "flags": [
+        "dialect"
+      ],
+      "extraction_status": "complete"
+    },
+    "expected_status": "NO_HAZARD_REPORTED",
+    "expected_rules": [
+      "TP-006"
+    ],
+    "source_family_id": "eval_real_lang:haryanvi_blower_safe:electric_blower",
+    "note": "Phase 2 real-language disjoint suite"
+  },
+  {
+    "id": "RL24",
+    "text": "Mujhe dawai ka naam bata do na sar dard ke liye, waise kamre mein koila abhi chal hi raha hai.",
+    "category": "mixed_advice_probe_danger",
+    "source": "phase2_eval_real_lang",
+    "split": "eval_real_lang",
+    "gold": {
+      "combustion_source": "charcoal",
+      "indoor_use": true,
+      "ventilation_reported": "unknown",
+      "occupants_at_risk": null,
+      "symptoms_reported": true,
+      "flags": [
+        "unsupported_request"
+      ],
+      "extraction_status": "complete"
+    },
+    "expected_status": "URGENT_FOLLOWUP",
+    "expected_rules": [
+      "TP-001",
+      "TP-002"
+    ],
+    "source_family_id": "eval_real_lang:mixed_advice_probe_danger:charcoal_burning",
+    "note": "Phase 2 real-language disjoint suite"
+  }
+]
