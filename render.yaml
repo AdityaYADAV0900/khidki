@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: khidki-api
+    runtime: python
+    plan: free
+    rootDir: .
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m backend.src.local_server --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: KHIDKI_EXTRACTION_PROVIDER
+        value: local
+      - key: KHIDKI_SKIP_TTS_WARMUP
+        value: "1"
+      - key: KHIDKI_OPERATOR_USER
+        sync: false
+      - key: KHIDKI_OPERATOR_PASSWORD
+        sync: false

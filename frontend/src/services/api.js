@@ -1,8 +1,24 @@
-// Live Khidki Backend API Client (proxied via Vite /api -> http://127.0.0.1:8000)
+// Live Khidki Backend API Client
+// Uses VITE_API_BASE_URL in production (e.g. https://khidki-api.onrender.com)
+// and falls back to the Vite /api dev proxy locally. Never duplicates /api/v1.
+function resolveApiBase() {
+  const raw = (import.meta.env?.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+  if (!raw) return '/api/v1';
+  if (raw.endsWith('/api/v1')) return raw;
+  return `${raw}/api/v1`;
+}
+
+function resolveConsoleUrl() {
+  const raw = (import.meta.env?.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+  if (!raw) return 'http://127.0.0.1:8000/';
+  const origin = raw.replace(/\/api\/v1$/, '');
+  return `${origin}/`;
+}
+
 export const API_CONFIG = {
-  MODE: 'LIVE_LOCAL_PROXY',
-  BASE_URL: '/api/v1',
-  BACKEND_CONSOLE_URL: 'http://127.0.0.1:8000/',
+  MODE: import.meta.env?.VITE_API_BASE_URL ? 'LIVE_PRODUCTION' : 'LIVE_LOCAL_PROXY',
+  BASE_URL: resolveApiBase(),
+  BACKEND_CONSOLE_URL: resolveConsoleUrl(),
 };
 
 function defaultHeaders(extra = {}) {

@@ -82,16 +82,17 @@ def make_handler(store: InMemoryKhidkiStore):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--host", default="127.0.0.1")
-    ap.add_argument("--port", type=int, default=8000)
+    ap.add_argument("--host", default=os.getenv("HOST", "0.0.0.0"))
+    ap.add_argument("--port", type=int, default=int(os.getenv("PORT", "8000")))
     ap.add_argument("--db", default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tmp", "khidki_local.db"))
     args = ap.parse_args()
     st = create_app_store(args.db)
     warm_ai_pipeline()
-    try:
-        synthesize_neural_speech("Hello, how can I help you?", voice="auto")
-    except Exception:
-        pass
+    if os.getenv("KHIDKI_SKIP_TTS_WARMUP", "0") != "1":
+        try:
+            synthesize_neural_speech("Hello, how can I help you?", voice="auto")
+        except Exception:
+            pass
     srv = ThreadingHTTPServer((args.host, args.port), make_handler(st))
-    print(f"Khidki local backend listening on http://{args.host}:{args.port} (db={args.db})", flush=True)
+    print(f"Khidki backend listening on http://{args.host}:{args.port} (db={args.db})", flush=True)
     srv.serve_forever()

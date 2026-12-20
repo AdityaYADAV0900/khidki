@@ -1,0 +1,5 @@
+# Runtime dependencies for Render deployment (Free 512 MB tier).
+# Heavy optional voice/training packages (faster-whisper, edge-tts, torch) are
+# intentionally excluded so startup stays fast and within 512 MB RAM.
+jsonschema>=4.20
+boto3>=1.34
